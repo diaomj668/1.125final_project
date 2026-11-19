@@ -6,10 +6,10 @@
 The loop stops after max_attempts. The log records every attempt, so the
 checker output can be shown to the user.
 """
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from .checker import check_itinerary
-from .planner import build_plan
+from .planner import DAYS, build_plan
 
 
 @dataclass
@@ -19,8 +19,29 @@ class PlanResult:
     excluded: frozenset = frozenset()
 
 
-def plan_with_checks(businesses, catalog, req, max_attempts=5):
-    excluded = set()
+def trip_days(start_day, n_days):
+    """Consecutive weekday names starting at start_day, wrapping after Sunday."""
+    i = DAYS.index(start_day)
+    return [DAYS[(i + k) % len(DAYS)] for k in range(n_days)]
+
+
+def plan_trip(businesses, catalog, req, n_days, max_attempts=5):
+    """Plan n_days in a row, starting on req.day. Each day uses req.budget and
+    req.max_stops. A place is used at most once across the whole trip.
+    Returns a list of (day, PlanResult)."""
+    used = set()
+    out = []
+    for day in trip_days(req.day, n_days):
+        result = plan_with_checks(businesses, catalog, replace(req, day=day),
+                                  max_attempts=max_attempts, initial_exclude=frozenset(used))
+        out.append((day, result))
+        if result.itinerary is not None:
+            used |= {s.business.gmap_id for s in result.itinerary.stops}
+    return out
+
+
+def plan_with_checks(businesses, catalog, req, max_attempts=5, initial_exclude=frozenset()):
+    excluded = set(initial_exclude)
     attempts = []
     for n in range(1, max_attempts + 1):
         itin = build_plan(businesses, req, exclude=frozenset(excluded))

@@ -101,6 +101,9 @@
   .empty { padding: 28px; text-align: center; color: var(--muted); }
   .foot { margin-top: 18px; font-size: 12.5px; color: var(--muted); text-align: center; }
 
+.day { margin-top: 22px; }
+  .day-head { display: flex; align-items: center; gap: 8px; font-size: 15px; margin: 0 2px 10px; }
+  .day-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
   .pin { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700;
          display: grid; place-items: center; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,.3); font-size: 13px; }
   .map-btn { font: inherit; font-size: 13px; font-weight: 600; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
@@ -122,10 +125,13 @@
 <main class="wrap">
   <form id="form" class="panel controls" autocomplete="off">
     <div class="row">
-      <label class="field">Day
+      <label class="field">Start day
         <select id="day"></select>
       </label>
-      <label class="field">Budget (USD, per person)
+      <label class="field">Days
+        <select id="nDays"></select>
+      </label>
+      <label class="field">Budget per day (USD)
         <input id="budget" type="number" min="0" step="5" value="80">
       </label>
       <label class="field">Start
@@ -338,8 +344,25 @@
     return out;
   }
 
-  function planWithChecks(places, catalog, req) {
+  function planTrip(places, catalog, req, nDays) {
+    var used = {}, days = [];
+    var start = DAYS.indexOf(req.day);
+    for (var k = 0; k < nDays; k++) {
+      var day = DAYS[(start + k) % DAYS.length];
+      var dayReq = {
+        day: day, interests: req.interests, budget: req.budget, startMin: req.startMin,
+        endMin: req.endMin, maxStops: req.maxStops, anchor: req.anchor, radiusKm: req.radiusKm
+      };
+      var r = planWithChecks(places, catalog, dayReq, used);
+      days.push({ day: day, result: r });
+      if (r.stops) r.stops.forEach(function (s) { used[s.p.id] = true; });
+    }
+    return days;
+  }
+
+  function planWithChecks(places, catalog, req, usedIds) {
     var exclude = {}, attempts = [];
+    Object.keys(usedIds || {}).forEach(function (id) { exclude[id] = true; });
     for (var n = 1; n <= MAX_ATTEMPTS; n++) {
       var stops = buildPlan(places, req, exclude);
       if (!stops.length) { attempts.push({ n: n, stops: 0, violations: [], note: "no feasible stops with these constraints" }); break; }
@@ -366,9 +389,9 @@
   });
   var catalog = {}; places.forEach(function (p) { catalog[p.id] = p; });
 
-  // ---- Map ----
-  var map = null, layer = null, markers = {}, area = null, lastStops = [];
-  function stopsCenter() { return L.latLngBounds(lastStops.map(function (x) { return [x.p.lat, x.p.lon]; })).getCenter(); }
+  // ---- Map: numbered stops across all days, one route line per day ----
+  var DAY_COLORS = ["#0d7377", "#e8a33d", "#7c5cc4", "#c0527a", "#3a8fd1", "#5b8c2a", "#b5651d"];
+  var map = null, layer = null;
   function initMap() {
     if (typeof L === "undefined") return false;
     map = L.map("map", { scrollWheelZoom: false }).setView(ANCHOR, 12);
@@ -376,67 +399,40 @@
       maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
-    // Planning area: places farther than RADIUS_KM from the start are never planned.
-    area = L.circle(ANCHOR, {
-      radius: RADIUS_KM * 1000, color: "#0d7377", weight: 2, dashArray: "8 6",
-      fillColor: "#0d7377", fillOpacity: 0.06, interactive: false
-    }).bindTooltip("Planning area: " + RADIUS_KM + " km from Boston Common", { sticky: true }).addTo(map);
-    // Button to switch between the whole planning area and a close-up of the stops.
-    var Toggle = L.Control.extend({
-      options: { position: "topright" },
-      onAdd: function () {
-        var b = L.DomUtil.create("button", "map-btn");
-        b.type = "button"; b.textContent = "Zoom to stops";
-        L.DomEvent.disableClickPropagation(b);
-        b.addEventListener("click", function () {
-          if (lastStops.length) map.setView(stopsCenter(), 13, { animate: true });
-        });
-        return b;
-      }
-    });
-    new Toggle().addTo(map);
-    map.fitBounds(area.getBounds(), { animate: false });
     layer = L.layerGroup().addTo(map);
-    L.marker(ANCHOR, {
-      icon: L.divIcon({ className: "", html: '<div class="pin dim" style="width:22px;height:22px;font-size:11px">★</div>',
-                        iconSize: [22, 22], iconAnchor: [11, 11] }),
-      title: "Start: Boston Common"
-    }).bindTooltip("Start: Boston Common").addTo(layer);
     return true;
   }
-  function drawMap(stops) {
+  function drawMap(days) {
     if (!map) return;
-    layer.clearLayers(); markers = {};
-    var pts = [ANCHOR];
-    L.marker(ANCHOR, { icon: L.divIcon({ className: "", html: '<div class="pin dim" style="width:22px;height:22px;font-size:11px">★</div>', iconSize: [22, 22], iconAnchor: [11, 11] }) })
+    layer.clearLayers();
+    var all = [ANCHOR], n = 0;
+    L.marker(ANCHOR, { icon: L.divIcon({ className: "", html: '<div class="pin dim" style="width:22px;height:22px;font-size:11px">★</div>',
+                       iconSize: [22, 22], iconAnchor: [11, 11] }) })
       .bindTooltip("Start: Boston Common").addTo(layer);
-    stops.forEach(function (s, i) {
-      var ll = [s.p.lat, s.p.lon]; pts.push(ll);
-      var m = L.marker(ll, {
-        icon: L.divIcon({ className: "", html: '<div class="pin">' + (i + 1) + '</div>', iconSize: [30, 30], iconAnchor: [15, 15] })
-      }).bindTooltip(i + 1 + ". " + s.p.name + " · " + fmt(s.start) + "–" + fmt(s.end), { direction: "top", offset: [0, -14] })
-        .addTo(layer);
-      m.on("click", function () { highlight(i); });
-      markers[i] = m;
+    days.forEach(function (d, di) {
+      if (!d.result.stops) return;
+      var pts = [ANCHOR];
+      d.result.stops.forEach(function (s) {
+        n += 1;
+        var ll = [s.p.lat, s.p.lon]; pts.push(ll); all.push(ll);
+        L.marker(ll, { icon: L.divIcon({ className: "", html: '<div class="pin" style="background:' + DAY_COLORS[di % DAY_COLORS.length] + '">' + n + '</div>',
+                       iconSize: [30, 30], iconAnchor: [15, 15] }) })
+          .bindTooltip(n + ". " + s.p.name + " · " + d.day + " " + fmt(s.start) + "–" + fmt(s.end), { direction: "top", offset: [0, -14] })
+          .addTo(layer);
+      });
+      L.polyline(pts, { color: DAY_COLORS[di % DAY_COLORS.length], weight: 4, opacity: 0.7, dashArray: "6 8" }).addTo(layer);
     });
-    if (pts.length > 1) L.polyline(pts, { color: "#0d7377", weight: 4, opacity: 0.75, dashArray: "6 8" }).addTo(layer);
-    // Show the whole planning area by default; "Zoom to stops" gives a close-up.
-    lastStops = stops;
-    map.fitBounds(area.getBounds(), { animate: false });
+    if (all.length > 1) map.fitBounds(L.latLngBounds(all).pad(0.2), { maxZoom: 14, animate: false });
+    else map.setView(ANCHOR, 12, { animate: false });
     setTimeout(function () { map.invalidateSize(); }, 0);
-  }
-  function highlight(i) {
-    document.querySelectorAll(".stop").forEach(function (el, j) { el.classList.toggle("active", j === i); });
-    var m = markers[i];
-    if (m && map) map.panTo(m.getLatLng(), { animate: true });
-    var el = document.querySelectorAll(".stop")[i];
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   // ---- Form ----
-  var daySel = document.getElementById("day");
+  var daySel = document.getElementById("day"), nSel = document.getElementById("nDays");
   DAYS.forEach(function (d) { var o = document.createElement("option"); o.textContent = d;
     if (d === "Saturday") o.selected = true; daySel.appendChild(o); });
+  for (var nd = 1; nd <= 7; nd++) { var no = document.createElement("option"); no.textContent = nd;
+    if (nd === 1) no.selected = true; nSel.appendChild(no); }
   var box = document.getElementById("interests");
   INTEREST_NAMES.forEach(function (name) {
     var l = document.createElement("label"); l.className = "chip";
@@ -447,53 +443,62 @@
 
   var summary = document.getElementById("summary"), result = document.getElementById("result");
 
-  function render(req, r) {
-    var log = r.attempts.map(function (a) {
+  function attemptLog(r) {
+    return r.attempts.map(function (a) {
       if (a.note) return "attempt " + a.n + ": " + a.note;
       if (a.violations.length) return "attempt " + a.n + ": " + a.violations.length + " violation(s)\n" +
         a.violations.map(function (v) { return "    - [" + v[1] + "] " + v[2]; }).join("\n");
       return "attempt " + a.n + ": " + a.stops + " stop(s), all checks passed";
     }).join("\n");
-    var logHtml = '<details class="log panel" style="margin-top:14px;padding:4px 14px 14px"><summary>Checker log (' +
-      r.attempts.length + " attempt" + (r.attempts.length === 1 ? "" : "s") + ')</summary><pre class="log">' + esc(log) + "</pre></details>";
+  }
 
-    if (!r.stops) {
-      summary.innerHTML = '<span class="pill bad"><b>No checked plan</b> for this request</span>';
-      result.innerHTML = '<div class="panel empty">No checked plan found. Try more interests, a bigger budget, or a later end time.</div>' + logHtml;
-      drawMap([]);
-      return;
-    }
-    var total = r.stops.reduce(function (t, s) { return t + s.cost; }, 0);
-    var totalMinutes = r.stops.reduce(function (t, s) { return t + (s.end - s.start); }, 0);
+  function render(req, days) {
+    var planned = days.filter(function (d) { return d.result.stops; });
+    var grand = 0, stopCount = 0;
+    planned.forEach(function (d) { d.result.stops.forEach(function (s) { grand += s.cost; stopCount += 1; }); });
+
     summary.innerHTML =
-      '<span class="pill ok"><b>✓ Checked plan</b></span>' +
-      '<span class="pill"><b>' + r.stops.length + '</b> stops</span>' +
-      '<span class="pill"><b>' + esc(req.day) + '</b></span>' +
-      '<span class="pill"><b>$' + total + '</b> of $' + req.budget + ' budget</span>';
+      (planned.length === days.length ? '<span class="pill ok"><b>✓ Checked trip</b></span>' :
+        '<span class="pill bad"><b>' + (days.length - planned.length) + '</b> day(s) without a checked plan</span>') +
+      '<span class="pill"><b>' + days.length + '</b> day' + (days.length === 1 ? "" : "s") + '</span>' +
+      '<span class="pill"><b>' + stopCount + '</b> stops</span>' +
+      '<span class="pill"><b>$' + grand + '</b> total · budget $' + req.budget + ' per day</span>';
 
-    var cards = r.stops.map(function (s, i) {
-      var p = s.p;
-      return '<article class="panel stop" data-i="' + i + '">' +
-        '<div class="num">' + (i + 1) + '</div><div>' +
-        '<div class="stop-top"><span class="time">' + fmt(s.start) + ' – ' + fmt(s.end) + '</span>' +
-        '<span class="tag">' + esc(s.interest) + '</span></div>' +
-        '<div class="stop-name">' + esc(p.name) + '</div>' +
-        '<div class="meta"><div>' + esc(p.address) + '</div>' +
-        '<div>★ ' + p.rating + ' · ' + p.n + ' reviews · Hours ' + esc(p.hours[req.day]) + '</div>' +
-        '<div><a href="' + esc(placeUrl(p)) + '" target="_blank" rel="noopener">Google Maps record →</a></div></div>' +
-        '<div class="stats">' +
-          '<div class="stat"><small>Travel</small><b>' + s.travel + ' min</b></div>' +
-          '<div class="stat"><small>Est. cost</small><b>$' + s.cost + '</b></div>' +
-          '<div class="stat"><small>Visit</small><b>' + (s.end - s.start) + ' min</b></div>' +
-        '</div></div></article>';
+    var num = 0;
+    var html = days.map(function (d, di) {
+      var head = '<div class="day-head"><span class="day-dot" style="background:' + DAY_COLORS[di % DAY_COLORS.length] +
+        '"></span><b>Day ' + (di + 1) + '</b> · ' + esc(d.day) + '</div>';
+      var log = '<details class="log"><summary>Checker log for ' + esc(d.day) + '</summary><pre class="log">' +
+        esc(attemptLog(d.result)) + "</pre></details>";
+      if (!d.result.stops) {
+        return '<section class="day">' + head + '<div class="panel empty">No checked plan for ' + esc(d.day) +
+          '. Try more interests, a bigger budget, or a later end time.</div>' + log + '</section>';
+      }
+      var cards = d.result.stops.map(function (s) {
+        num += 1;
+        var p = s.p;
+        return '<article class="panel stop"><div class="num" style="background:' + DAY_COLORS[di % DAY_COLORS.length] + '">' + num + '</div><div>' +
+          '<div class="stop-top"><span class="time">' + fmt(s.start) + ' – ' + fmt(s.end) + '</span>' +
+          '<span class="tag">' + esc(s.interest) + '</span></div>' +
+          '<div class="stop-name">' + esc(p.name) + '</div>' +
+          '<div class="meta"><div>' + esc(p.address) + '</div>' +
+          '<div>★ ' + p.rating + ' · ' + p.n + ' reviews · Hours ' + esc(p.hours[d.day]) + '</div>' +
+          '<div><a href="' + esc(placeUrl(p)) + '" target="_blank" rel="noopener">Google Maps record →</a></div></div>' +
+          '<div class="stats">' +
+            '<div class="stat"><small>Travel</small><b>' + s.travel + ' min</b></div>' +
+            '<div class="stat"><small>Est. cost</small><b>$' + s.cost + '</b></div>' +
+            '<div class="stat"><small>Visit</small><b>' + (s.end - s.start) + ' min</b></div>' +
+          '</div></div></article>';
+      }).join("");
+      var dayCost = d.result.stops.reduce(function (t, s) { return t + s.cost; }, 0);
+      return '<section class="day">' + head + '<div class="timeline">' + cards + '</div>' +
+        '<div class="total"><span>Day total</span><span>$' + dayCost + ' of $' + req.budget + '</span></div>' + log + '</section>';
     }).join("");
-
-    result.innerHTML = '<div class="timeline">' + cards + '</div>' +
-      '<div class="total"><span>Estimated total</span><span>$' + total + ' of $' + req.budget + '</span></div>' + logHtml;
-    result.querySelectorAll(".stop").forEach(function (el) {
-      el.addEventListener("click", function () { highlight(parseInt(el.getAttribute("data-i"), 10)); });
+    result.innerHTML = html;
+    result.querySelectorAll(".stop").forEach(function (el, i) {
+      el.addEventListener("click", function () { /* stops are numbered across days */ });
     });
-    drawMap(r.stops);
+    drawMap(days);
   }
 
   document.getElementById("form").addEventListener("submit", function (e) {
@@ -508,7 +513,8 @@
       startMin: parseTime(document.getElementById("start").value), endMin: parseTime(document.getElementById("end").value),
       maxStops: parseInt(document.getElementById("maxStops").value, 10), anchor: ANCHOR, radiusKm: RADIUS_KM
     };
-    render(req, planWithChecks(places, catalog, req));
+    var nDays = parseInt(nSel.value, 10) || 1;
+    render(req, planTrip(places, catalog, req, nDays));
   });
 
   initMap();

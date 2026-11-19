@@ -90,7 +90,7 @@ cd 1.125final_project
 python -m planner --data data/raw --day Saturday --interests food,culture --budget 80
 ```
 
-Options: `--day`, `--interests` (comma list), `--budget` (USD per person), `--start` and `--end`
+Options: `--day` (first day), `--days` (1–7 consecutive days; a place is used at most once across the trip), `--interests` (comma list), `--budget` (USD per person per day), `--start` and `--end`
 (24-hour HH:MM), `--max-stops`, `--anchor lat,lon` (default: Boston Common), `--radius-km`,
 `--json plan.json`.
 
