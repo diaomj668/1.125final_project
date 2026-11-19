@@ -103,6 +103,7 @@
 
   .pin { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700;
          display: grid; place-items: center; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,.3); font-size: 13px; }
+  .map-btn { font: inherit; font-size: 13px; font-weight: 600; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
   .pin.dim { background: var(--accent-2); color: #1b1b1b; }
   @media (max-width: 480px) {
     .hero { padding: 22px 16px 76px; } .hero h1 { font-size: 24px; } .wrap { padding: 0 12px 36px; }
@@ -369,7 +370,8 @@ window.PLACES = [{"id":"0x89e3706a62ba248f:0xdd2878d145d53400","name":"La Sanghi
   var catalog = {}; places.forEach(function (p) { catalog[p.id] = p; });
 
   // ---- Map ----
-  var map = null, layer = null, markers = {};
+  var map = null, layer = null, markers = {}, area = null, lastStops = [];
+  function stopsCenter() { return L.latLngBounds(lastStops.map(function (x) { return [x.p.lat, x.p.lon]; })).getCenter(); }
   function initMap() {
     if (typeof L === "undefined") return false;
     map = L.map("map", { scrollWheelZoom: false }).setView(ANCHOR, 12);
@@ -378,10 +380,25 @@ window.PLACES = [{"id":"0x89e3706a62ba248f:0xdd2878d145d53400","name":"La Sanghi
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
     // Planning area: places farther than RADIUS_KM from the start are never planned.
-    L.circle(ANCHOR, {
+    area = L.circle(ANCHOR, {
       radius: RADIUS_KM * 1000, color: "#0d7377", weight: 2, dashArray: "8 6",
       fillColor: "#0d7377", fillOpacity: 0.06, interactive: false
     }).bindTooltip("Planning area: " + RADIUS_KM + " km from Boston Common", { sticky: true }).addTo(map);
+    // Button to switch between the whole planning area and a close-up of the stops.
+    var Toggle = L.Control.extend({
+      options: { position: "topright" },
+      onAdd: function () {
+        var b = L.DomUtil.create("button", "map-btn");
+        b.type = "button"; b.textContent = "Zoom to stops";
+        L.DomEvent.disableClickPropagation(b);
+        b.addEventListener("click", function () {
+          if (lastStops.length) map.setView(stopsCenter(), 13, { animate: true });
+        });
+        return b;
+      }
+    });
+    new Toggle().addTo(map);
+    map.fitBounds(area.getBounds(), { animate: false });
     layer = L.layerGroup().addTo(map);
     L.marker(ANCHOR, {
       icon: L.divIcon({ className: "", html: '<div class="pin dim" style="width:22px;height:22px;font-size:11px">★</div>',
@@ -406,9 +423,9 @@ window.PLACES = [{"id":"0x89e3706a62ba248f:0xdd2878d145d53400","name":"La Sanghi
       markers[i] = m;
     });
     if (pts.length > 1) L.polyline(pts, { color: "#0d7377", weight: 4, opacity: 0.75, dashArray: "6 8" }).addTo(layer);
-    // Centre on the stops at a zoom where they stay apart, with the planning-area circle edges visible.
-    var c = L.latLngBounds(pts).getCenter();
-    map.setView(c, 12, { animate: false });
+    // Show the whole planning area by default; "Zoom to stops" gives a close-up.
+    lastStops = stops;
+    map.fitBounds(area.getBounds(), { animate: false });
     setTimeout(function () { map.invalidateSize(); }, 0);
   }
   function highlight(i) {
