@@ -25,7 +25,7 @@ def trip_days(start_day, n_days):
     return [DAYS[(i + k) % len(DAYS)] for k in range(n_days)]
 
 
-def plan_trip(businesses, catalog, req, n_days, max_attempts=5):
+def plan_trip(businesses, catalog, req, n_days, max_attempts=5, router=None):
     """Plan n_days in a row, starting on req.day. Each day uses req.budget and
     req.max_stops. A place is used at most once across the whole trip.
     Returns a list of (day, PlanResult)."""
@@ -33,23 +33,23 @@ def plan_trip(businesses, catalog, req, n_days, max_attempts=5):
     out = []
     for day in trip_days(req.day, n_days):
         result = plan_with_checks(businesses, catalog, replace(req, day=day),
-                                  max_attempts=max_attempts, initial_exclude=frozenset(used))
+                                  max_attempts=max_attempts, initial_exclude=frozenset(used), router=router)
         out.append((day, result))
         if result.itinerary is not None:
             used |= {s.business.gmap_id for s in result.itinerary.stops}
     return out
 
 
-def plan_with_checks(businesses, catalog, req, max_attempts=5, initial_exclude=frozenset()):
+def plan_with_checks(businesses, catalog, req, max_attempts=5, initial_exclude=frozenset(), router=None):
     excluded = set(initial_exclude)
     attempts = []
     for n in range(1, max_attempts + 1):
-        itin = build_plan(businesses, req, exclude=frozenset(excluded))
+        itin = build_plan(businesses, req, exclude=frozenset(excluded), router=router)
         if not itin.stops:
             attempts.append({"attempt": n, "stops": 0, "violations": [],
                              "note": "no feasible stops with these constraints"})
             break
-        violations = check_itinerary(itin, catalog)
+        violations = check_itinerary(itin, catalog, router)
         attempts.append({"attempt": n, "stops": len(itin.stops), "violations": violations})
         if not violations:
             return PlanResult(itin, attempts, frozenset(excluded))

@@ -9,17 +9,15 @@ gmap_id, re-parses the recorded hours for the trip day, and checks:
   open_hours     the whole visit fits inside recorded opening hours
   within_day     the plan starts and ends inside the requested day window
   duration       visit length matches the interest's standard length
-  travel_time    the traveler has time to reach the stop from the previous one
+  travel_time    the traveler has time to reach the stop from the previous one (road time)
   budget         estimated total cost is within budget
 """
-import math
 from dataclasses import dataclass
 from typing import Optional
 
-from .geo import travel_minutes
 from .hours import is_open, parse_day_hours
 from .interests import visit_minutes
-from .planner import estimate_cost
+from .planner import estimate_cost, travel_lookup
 
 
 @dataclass(frozen=True)
@@ -29,8 +27,9 @@ class Violation:
     message: str
 
 
-def check_itinerary(itin, catalog):
-    """catalog: dict gmap_id -> Business. Returns a list of Violation (empty = pass)."""
+def check_itinerary(itin, catalog, router=None):
+    """catalog: dict gmap_id -> Business. Returns a list of Violation (empty = pass).
+    router: same Router the planner used (road times); None = straight-line."""
     req = itin.request
     out = []
     seen = set()
@@ -66,7 +65,7 @@ def check_itinerary(itin, catalog):
             origin, depart = req.anchor, req.start_min
         else:
             origin, depart = (prev.business.lat, prev.business.lon), prev.end_min
-        needed = math.ceil(travel_minutes(origin[0], origin[1], b.lat, b.lon))
+        needed = travel_lookup(router, origin, [(b.lat, b.lon)])[0][0]
         if s.start_min < depart + needed:
             out.append(Violation(i, "travel_time",
                                  f"not enough travel time to reach {b.name!r}"))

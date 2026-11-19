@@ -3,26 +3,30 @@
 The planner only uses places whose recorded hours cover the visit, so most
 checks pass by construction. The independent checker (checker.py) re-verifies
 the final plan from the raw records.
+
+Travel times come from a Router (road driving times). Without a router, the
+straight-line estimate is used.
 """
 import math
 from dataclasses import dataclass, field
 
+from .data import Business
 from .geo import haversine_km, travel_minutes
 from .hours import earliest_start, parse_day_hours
 from .interests import interests_for, visit_minutes
-from .data import Business
 
 DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 PRICE_ESTIMATE = {"$": 12, "$$": 25, "$$$": 50, "$$$$": 90}  # USD per person, estimates
 MISSING_PRICE_ESTIMATE = 15
 BOSTON_ANCHOR = (42.3601, -71.0589)  # Boston Common; override with --anchor
+SHORTLIST = 25  # candidates per step that get a road-time lookup
 
 
 @dataclass(frozen=True)
 class Request:
     day: str
     interests: tuple
-    budget: float                 # total estimated spend, USD per person
+    budget: float                 # estimated spend for the day, USD per person
     start_min: int = 10 * 60
     end_min: int = 20 * 60
     max_stops: int = 4
@@ -42,6 +46,7 @@ class Stop:
     travel_min: int    # travel from the previous stop (or the anchor)
     cost: float
     cost_source: str
+    travel_source: str = "straight-line"  # 'road' or 'straight-line'
 
 
 @dataclass
@@ -60,7 +65,15 @@ def estimate_cost(b):
     return MISSING_PRICE_ESTIMATE, "no price recorded (default estimate)"
 
 
-def build_plan(businesses, req, exclude=frozenset()):
+def travel_lookup(router, origin, dest_list):
+    """(minutes, source) for each (lat, lon) in dest_list, from origin."""
+    if router is None:
+        return [(math.ceil(travel_minutes(origin[0], origin[1], la, lo)), "straight-line")
+                for la, lo in dest_list]
+    return router.minutes(origin, dest_list)
+
+
+def build_plan(businesses, req, exclude=frozenset(), router=None):
     if req.day not in DAYS:
         raise ValueError(f"unknown day: {req.day}")
     if not req.interests:
@@ -92,7 +105,8 @@ def build_plan(businesses, req, exclude=frozenset()):
     used = set()
 
     while len(stops) < req.max_stops:
-        best = None
+        # Step 1: cheap shortlist by straight-line distance from where we are now.
+        cands = []
         for b, matched, parsed in pool:
             if b.gmap_id in used:
                 continue
@@ -100,7 +114,19 @@ def build_plan(businesses, req, exclude=frozenset()):
             if not open_interests:
                 continue
             interest = min(open_interests, key=lambda i: counts[i])
-            travel = math.ceil(travel_minutes(cur_loc[0], cur_loc[1], b.lat, b.lon))
+            km = haversine_km(cur_loc[0], cur_loc[1], b.lat, b.lon)
+            cands.append((km, b.gmap_id, b, interest, parsed))
+        if not cands:
+            break
+        cands.sort(key=lambda c: (c[0], c[1]))
+        shortlist = cands[:SHORTLIST]
+
+        # Step 2: road travel times for the shortlist only.
+        times = travel_lookup(router, cur_loc, [(c[2].lat, c[2].lon) for c in shortlist])
+
+        # Step 3: pick the feasible candidate that wastes the least time.
+        best = None
+        for (km, _, b, interest, parsed), (travel, tsrc) in zip(shortlist, times):
             arrival = cur_time + travel
             duration = visit_minutes(interest)
             start = earliest_start(parsed, arrival, duration)
@@ -114,12 +140,12 @@ def build_plan(businesses, req, exclude=frozenset()):
                 continue
             key = (start - cur_time, -b.rating, -b.n_reviews, b.gmap_id)
             if best is None or key < best[0]:
-                best = (key, b, interest, arrival, start, end, travel, cost, source)
+                best = (key, b, interest, arrival, start, end, travel, tsrc, cost, source)
 
         if best is None:
             break
-        _, b, interest, arrival, start, end, travel, cost, source = best
-        stops.append(Stop(b, interest, arrival, start, end, travel, cost, source))
+        _, b, interest, arrival, start, end, travel, tsrc, cost, source = best
+        stops.append(Stop(b, interest, arrival, start, end, travel, cost, source, tsrc))
         used.add(b.gmap_id)
         counts[interest] += 1
         spent += cost

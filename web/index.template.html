@@ -149,7 +149,7 @@
       <div class="chips" id="interests"></div>
     </div>
     <div class="actions">
-      <span class="hint">Starts at Boston Common · travel is estimated from straight-line distance</span>
+      <span class="hint">Starts at Boston Common · driving times from OpenStreetMap roads (OSRM), straight-line if offline</span>
       <button class="go" type="submit">Build plan</button>
     </div>
   </form>
@@ -188,7 +188,7 @@
   var PRICE_ESTIMATE = { "$": 12, "$$": 25, "$$$": 50, "$$$$": 90 };
   var MISSING_PRICE = 15;
   var ANCHOR = [42.3601, -71.0589];
-  var RADIUS_KM = 20, MIN_RATING = 4.0, MIN_REVIEWS = 5, MAX_ATTEMPTS = 5;
+  var RADIUS_KM = 20, MIN_RATING = 4.0, MIN_REVIEWS = 5, MAX_ATTEMPTS = 5, SHORTLIST = 25;
   var DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   var INTEREST_NAMES = Object.keys(INTEREST_CATEGORIES);
   var URL_PREFIX = "https://www.google.com/maps/place//data=!4m2!3m1!1s";
@@ -261,8 +261,36 @@
   }
   function placeUrl(p) { return p.url || (URL_PREFIX + p.id + URL_SUFFIX); }
 
+  // ---- Road travel times (planner/routing.py): OSRM public server, with straight-line fallback ----
+  var OSRM_URL = "https://router.project-osrm.org/table/v1/driving/";
+  var routeCache = {}, routeOffline = false;
+  function routeKey(o, d) {
+    return o[0].toFixed(5) + "," + o[1].toFixed(5) + ">" + d[0].toFixed(5) + "," + d[1].toFixed(5);
+  }
+  // Returns [minutes, source] for each destination; source is "road" or "straight-line".
+  async function travelLookup(origin, dests) {
+    var missing = dests.filter(function (d) { return routeCache[routeKey(origin, d)] === undefined; });
+    if (missing.length && !routeOffline) {
+      try {
+        var coords = [origin].concat(missing).map(function (c) {
+          return c[1].toFixed(6) + "," + c[0].toFixed(6); }).join(";");
+        var resp = await fetch(OSRM_URL + coords + "?sources=0&annotations=duration");
+        var data = await resp.json();
+        if (data.code !== "Ok") throw new Error(data.code);
+        data.durations[0].slice(1).forEach(function (sec, i) {
+          if (sec !== null) routeCache[routeKey(origin, missing[i])] = sec / 60;
+        });
+      } catch (e) { routeOffline = true; }
+    }
+    return dests.map(function (d) {
+      var m = routeCache[routeKey(origin, d)];
+      return m !== undefined ? [Math.ceil(m), "road"]
+                             : [Math.ceil(travelMinutes(origin[0], origin[1], d[0], d[1])), "straight-line"];
+    });
+  }
+
   // ---- Planner (planner/planner.py build_plan) ----
-  function buildPlan(places, req, exclude) {
+  async function buildPlan(places, req, exclude) {
     var pool = [];
     places.forEach(function (p) {
       if (exclude[p.id]) return;
@@ -280,27 +308,38 @@
     var cap = Math.ceil(req.maxStops / req.interests.length);
 
     while (stops.length < req.maxStops) {
-      var best = null;
-      for (var k = 0; k < pool.length; k++) {
-        var c = pool[k], p = c.p;
-        if (used[p.id]) continue;
+      var cands = [];
+      pool.forEach(function (c) {
+        var p = c.p;
+        if (used[p.id]) return;
         var open = c.matched.filter(function (i) { return counts[i] < cap; });
-        if (!open.length) continue;
+        if (!open.length) return;
         var interest = open[0];
         open.forEach(function (i) { if (counts[i] < counts[interest]) interest = i; });
-        var travel = Math.ceil(travelMinutes(curLoc[0], curLoc[1], p.lat, p.lon));
+        var km = haversineKm(curLoc[0], curLoc[1], p.lat, p.lon);
+        cands.push({ km: km, id: p.id, c: c, interest: interest });
+      });
+      if (!cands.length) break;
+      cands.sort(function (a, b) { return a.km - b.km || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
+      var shortlist = cands.slice(0, SHORTLIST);
+      var times = await travelLookup(curLoc, shortlist.map(function (x) { return [x.c.p.lat, x.c.p.lon]; }));
+
+      var best = null;
+      shortlist.forEach(function (x, idx) {
+        var p = x.c.p, interest = x.interest;
+        var travel = times[idx][0], tsrc = times[idx][1];
         var arrival = curTime + travel, duration = VISIT_MINUTES[interest];
-        var start = earliestStart(c.parsed, arrival, duration);
-        if (start === null) continue;
+        var start = earliestStart(x.c.parsed, arrival, duration);
+        if (start === null) return;
         var end = start + duration;
-        if (end > req.endMin) continue;
+        if (end > req.endMin) return;
         var price = estimateCost(p);
-        if (spent + price.cost > req.budget) continue;
+        if (spent + price.cost > req.budget) return;
         var key = [start - curTime, -p.rating, -p.n, p.id];
         if (best === null || keyLess(key, best.key))
           best = { key: key, p: p, interest: interest, arrival: arrival, start: start, end: end,
-                   travel: travel, cost: price.cost, source: price.source };
-      }
+                   travel: travel, tsrc: tsrc, cost: price.cost, source: price.source };
+      });
       if (best === null) break;
       stops.push(best);
       used[best.p.id] = true;
@@ -320,11 +359,12 @@
   }
 
   // ---- Checker (planner/checker.py), re-reads the raw record by id ----
-  function checkPlan(stops, req, catalog) {
+  async function checkPlan(stops, req, catalog) {
     var out = [], seen = {}, prev = null, total = 0;
-    stops.forEach(function (s, i) {
+    for (var i = 0; i < stops.length; i++) {
+      var s = stops[i];
       var b = catalog[s.p.id];
-      if (!b) { out.push([i, "record_exists", s.p.name + " is not in the data"]); prev = s; return; }
+      if (!b) { out.push([i, "record_exists", s.p.name + " is not in the data"]); prev = s; continue; }
       if (seen[b.id]) out.push([i, "duplicate", b.name + " is visited twice"]);
       seen[b.id] = true;
       if (placeUrl(s.p) !== placeUrl(b)) out.push([i, "traceability", "link does not match the record"]);
@@ -335,16 +375,32 @@
       else if (!isOpen(parsed, s.start, s.end)) out.push([i, "open_hours", b.name + " is not open for the whole visit"]);
       var origin = prev ? [prev.p.lat, prev.p.lon] : req.anchor;
       var depart = prev ? prev.end : req.startMin;
-      var needed = Math.ceil(travelMinutes(origin[0], origin[1], b.lat, b.lon));
+      var needed = (await travelLookup(origin, [[b.lat, b.lon]]))[0][0];
       if (s.start < depart + needed) out.push([i, "travel_time", "not enough travel time to reach " + b.name]);
       total += estimateCost(b).cost;
       prev = s;
-    });
+    }
     if (total > req.budget) out.push([null, "budget", "estimated total $" + total + " is over budget $" + req.budget]);
     return out;
   }
 
-  function planTrip(places, catalog, req, nDays) {
+  async function planWithChecks(places, catalog, req, usedIds) {
+    var exclude = {}, attempts = [];
+    Object.keys(usedIds || {}).forEach(function (id) { exclude[id] = true; });
+    for (var n = 1; n <= MAX_ATTEMPTS; n++) {
+      var stops = await buildPlan(places, req, exclude);
+      if (!stops.length) { attempts.push({ n: n, stops: 0, violations: [], note: "no feasible stops with these constraints" }); break; }
+      var violations = await checkPlan(stops, req, catalog);
+      attempts.push({ n: n, stops: stops.length, violations: violations });
+      if (!violations.length) return { stops: stops, attempts: attempts };
+      var bad = false;
+      violations.forEach(function (v) { if (v[0] !== null) { exclude[stops[v[0]].p.id] = true; bad = true; } });
+      if (!bad) break;
+    }
+    return { stops: null, attempts: attempts };
+  }
+
+  async function planTrip(places, catalog, req, nDays) {
     var used = {}, days = [];
     var start = DAYS.indexOf(req.day);
     for (var k = 0; k < nDays; k++) {
@@ -353,27 +409,11 @@
         day: day, interests: req.interests, budget: req.budget, startMin: req.startMin,
         endMin: req.endMin, maxStops: req.maxStops, anchor: req.anchor, radiusKm: req.radiusKm
       };
-      var r = planWithChecks(places, catalog, dayReq, used);
+      var r = await planWithChecks(places, catalog, dayReq, used);
       days.push({ day: day, result: r });
       if (r.stops) r.stops.forEach(function (s) { used[s.p.id] = true; });
     }
     return days;
-  }
-
-  function planWithChecks(places, catalog, req, usedIds) {
-    var exclude = {}, attempts = [];
-    Object.keys(usedIds || {}).forEach(function (id) { exclude[id] = true; });
-    for (var n = 1; n <= MAX_ATTEMPTS; n++) {
-      var stops = buildPlan(places, req, exclude);
-      if (!stops.length) { attempts.push({ n: n, stops: 0, violations: [], note: "no feasible stops with these constraints" }); break; }
-      var violations = checkPlan(stops, req, catalog);
-      attempts.push({ n: n, stops: stops.length, violations: violations });
-      if (!violations.length) return { stops: stops, attempts: attempts };
-      var bad = false;
-      violations.forEach(function (v) { if (v[0] !== null) { exclude[stops[v[0]].p.id] = true; bad = true; } });
-      if (!bad) break;
-    }
-    return { stops: null, attempts: attempts };
   }
 
   // ---- Page helpers ----
@@ -485,7 +525,7 @@
           '<div>★ ' + p.rating + ' · ' + p.n + ' reviews · Hours ' + esc(p.hours[d.day]) + '</div>' +
           '<div><a href="' + esc(placeUrl(p)) + '" target="_blank" rel="noopener">Google Maps record →</a></div></div>' +
           '<div class="stats">' +
-            '<div class="stat"><small>Travel</small><b>' + s.travel + ' min</b></div>' +
+            '<div class="stat"><small>Travel</small><b>' + s.travel + ' min' + (s.tsrc === "road" ? "" : " (est.)") + '</b></div>' +
             '<div class="stat"><small>Est. cost</small><b>$' + s.cost + '</b></div>' +
             '<div class="stat"><small>Visit</small><b>' + (s.end - s.start) + ' min</b></div>' +
           '</div></div></article>';
@@ -514,7 +554,8 @@
       maxStops: parseInt(document.getElementById("maxStops").value, 10), anchor: ANCHOR, radiusKm: RADIUS_KM
     };
     var nDays = parseInt(nSel.value, 10) || 1;
-    render(req, planTrip(places, catalog, req, nDays));
+    summary.innerHTML = '<span class="pill"><b>Finding road times…</b></span>';
+    planTrip(places, catalog, req, nDays).then(function (days) { render(req, days); });
   });
 
   initMap();

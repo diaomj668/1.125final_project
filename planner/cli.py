@@ -7,8 +7,10 @@ Examples:
 import argparse
 import json
 import sys
+from pathlib import Path
 
 from .agent import plan_trip
+from .routing import Router
 from .data import load_businesses
 from .interests import INTEREST_NAMES
 from .planner import BOSTON_ANCHOR, DAYS, Request
@@ -41,6 +43,8 @@ def main(argv=None):
     p.add_argument("--max-stops", type=int, default=4, help="stops per day")
     p.add_argument("--anchor", default=f"{BOSTON_ANCHOR[0]},{BOSTON_ANCHOR[1]}", help="lat,lon of the start")
     p.add_argument("--radius-km", type=float, default=20.0)
+    p.add_argument("--travel", choices=["road", "straight"], default="road",
+                   help="road: driving times from OSRM (cached); straight: straight-line estimate")
     p.add_argument("--json", metavar="PATH", help="also write the trip as JSON")
     args = p.parse_args(argv)
 
@@ -61,7 +65,10 @@ def main(argv=None):
     print(f"Data: {stats['kept']} businesses kept "
           f"({stats['permanently_closed']} permanently closed and {stats['out_of_state']} "
           f"out-of-state removed).")
-    trip = plan_trip(businesses, catalog, req, args.days)
+    router = Router(cache_path=Path(args.data).parent / "route_cache.json") if args.travel == "road" else None
+    trip = plan_trip(businesses, catalog, req, args.days, router=router)
+    if router is not None and router.offline:
+        print("Note: road routing server unreachable; straight-line estimates used where no road time is cached.")
 
     any_failed = False
     total_cost = 0.0
@@ -91,7 +98,7 @@ def main(argv=None):
             b = s.business
             print(f"{k}. {fmt(s.start_min)}–{fmt(s.end_min)}  {b.name}  [{s.interest}]")
             print(f"     {b.address}")
-            print(f"     travel {s.travel_min} min · est. ${s.cost:.0f} ({s.cost_source})"
+            print(f"     travel {s.travel_min} min ({s.travel_source}) · est. ${s.cost:.0f} ({s.cost_source})"
                   f" · rating {b.rating} ({b.n_reviews} reviews)")
             print(f"     hours {day}: {b.hours.get(day)}")
             print(f"     record: {b.url}")

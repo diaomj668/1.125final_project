@@ -49,7 +49,12 @@ re-planning when a stop closes, and LLM-written plan text. See [Roadmap](#roadma
 - **Prices are estimates.** Price tiers map to fixed USD values (`$`=12, `$$`=25, `$$$`=50, `$$$$`=90).
   Places with no price get a default of $15. The output labels which estimate was used. Only about
   20% of records have a price.
-- **Travel time is an estimate.** It is straight-line distance × 1.3 at 25 km/h, not a routing API.
+- **Travel time is driving time on roads.** It comes from the public OSRM server (OpenStreetMap roads, typical
+  speeds, no live traffic). The planner looks up road times for the 25 nearest candidates at each step, and the
+  checker re-checks each leg. Results are cached in `data/route_cache.json`. If the server is unreachable, the
+  straight-line estimate (distance × 1.3 at 25 km/h) is used and labelled "est." Pass `--travel straight` to
+  skip the network entirely.
+- **Google Maps times** would need a Google Distance Matrix API key (billed per request); not used here.
 - **Quality filter:** rating ≥ 4.0 and at least 5 reviews, so the planner does not pick
   low-information places.
 - **Data age:** the snapshot is from September 2021, so some places may have closed since.
@@ -98,7 +103,7 @@ Options: `--day` (first day), `--days` (1–7 consecutive days; a place is used 
 
 `web/index.html` is a single file you can open in a browser. It contains the same planning and
 checking rules in JavaScript, plus the Boston-area place data (5,754 places, 2.3 MB), so it needs
-no server. The map uses Leaflet (cdnjs) and OpenStreetMap tiles, so it needs an internet connection; the plan itself works offline. Open it directly, or serve the folder with `python -m http.server` and visit
+no server. The map uses Leaflet (cdnjs) and OpenStreetMap tiles, so it needs an internet connection. Road times also come from the internet (OSRM); without it the page falls back to straight-line estimates. Open it directly, or serve the folder with `python -m http.server` and visit
 `http://127.0.0.1:8000`. The page covers Boston and a 20 km radius only. To rebuild it after changing
 the data or rules:
 
