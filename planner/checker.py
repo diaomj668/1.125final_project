@@ -74,6 +74,11 @@ def check_itinerary(itin, catalog, router=None):
         total += cost
         prev = s
 
+    if req.end_point and prev is not None:
+        back = travel_lookup(router, req.end_point, [(prev.business.lat, prev.business.lon)])[0][0]
+        if prev.end_min + back > req.end_min:
+            out.append(Violation(len(itin.stops) - 1, "end_leg",
+                                 "not enough time to reach the end point before the day ends"))
     if total > req.budget:
         out.append(Violation(None, "budget",
                              f"estimated total ${total:.0f} is over budget ${req.budget:.0f}"))

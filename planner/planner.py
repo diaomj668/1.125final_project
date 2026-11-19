@@ -34,6 +34,7 @@ class Request:
     radius_km: float = 20.0
     min_rating: float = 4.0
     min_reviews: int = 5
+    end_point: tuple = None      # optional (lat, lon); the day must end with a drive there
 
 
 @dataclass(frozen=True)
@@ -123,10 +124,14 @@ def build_plan(businesses, req, exclude=frozenset(), router=None):
 
         # Step 2: road travel times for the shortlist only.
         times = travel_lookup(router, cur_loc, [(c[2].lat, c[2].lon) for c in shortlist])
+        # Step 2b: if the day must end at a point, time from each candidate to that point.
+        # Driving is treated as symmetric, so the lookup runs from the end point.
+        back = (travel_lookup(router, req.end_point, [(c[2].lat, c[2].lon) for c in shortlist])
+                if req.end_point else None)
 
         # Step 3: pick the feasible candidate that wastes the least time.
         best = None
-        for (km, _, b, interest, parsed), (travel, tsrc) in zip(shortlist, times):
+        for idx, ((km, _, b, interest, parsed), (travel, tsrc)) in enumerate(zip(shortlist, times)):
             arrival = cur_time + travel
             duration = visit_minutes(interest)
             start = earliest_start(parsed, arrival, duration)
@@ -135,6 +140,8 @@ def build_plan(businesses, req, exclude=frozenset(), router=None):
             end = start + duration
             if end > req.end_min:
                 continue
+            if back is not None and end + back[idx][0] > req.end_min:
+                continue  # cannot get to the end point before the day ends
             cost, source = estimate_cost(b)
             if spent + cost > req.budget:
                 continue

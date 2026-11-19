@@ -99,20 +99,29 @@ Options: `--day` (first day), `--days` (1–7 consecutive days; a place is used 
 (24-hour HH:MM), `--max-stops`, `--anchor lat,lon` (default: Boston Common), `--radius-km`,
 `--json plan.json`.
 
-### Web page
+### Web page with chat (local server)
 
-`web/index.html` is a single file you can open in a browser. It contains the same planning and
-checking rules in JavaScript, plus the Boston-area place data (5,754 places, 2.3 MB), so it needs
-no server. The map uses Leaflet (cdnjs) and OpenStreetMap tiles, so it needs an internet connection. Road times also come from the internet (OSRM); without it the page falls back to straight-line estimates. Open it directly, or serve the folder with `python -m http.server` and visit
-`http://127.0.0.1:8000`. The page covers Boston and a 20 km radius only. To rebuild it after changing
-the data or rules:
+The page is served by a small local server. It has a chat box where you can describe a trip in your own words
+(start, end, days, interests, budget, what to avoid). Claude turns that into the form fields, and the planner
+builds the checked plan.
+
+Set your own Anthropic API key in the terminal (do not put it in any file):
 
 ```bash
-python scripts/export_web_data.py --data data/raw
+export ANTHROPIC_API_KEY=your-key-here      # macOS / Linux
+python -m planner.server --data data/raw
 ```
 
-This writes `web/index.html` from `web/index.template.html`. Check the JavaScript against the Python
-planner after any rule change: for the same request, both should give the same stops and times.
+Then open the address it prints (http://127.0.0.1:8000).
+
+- The chat needs `ANTHROPIC_API_KEY`. Without it, the rest of the page still works (fill in the form instead).
+  Optional: `ANTHROPIC_MODEL` to choose a model (default `claude-sonnet-5-5`).
+- Start and end places are looked up with OpenStreetMap's Nominatim service, limited to Massachusetts. Any
+  Massachusetts place can be the start or the end. If no start is given, the day starts at Boston Common.
+- An end place means the day must finish with a drive there in time.
+- Planning uses all Massachusetts places in the data; the earlier 20 km limit applies only around the start.
+- The map and road times need an internet connection. Without road times, the planner uses straight-line
+  estimates and says so.
 
 Tests and evaluation:
 
