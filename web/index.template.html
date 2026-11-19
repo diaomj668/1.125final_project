@@ -403,7 +403,9 @@
       markers[i] = m;
     });
     if (pts.length > 1) L.polyline(pts, { color: "#0d7377", weight: 4, opacity: 0.75, dashArray: "6 8" }).addTo(layer);
-    map.fitBounds(L.latLngBounds(pts).pad(0.25), { maxZoom: 14 });
+    // Zoom out enough to show the planning-area circle; stops stay near the centre.
+    var c = L.latLngBounds(pts).getCenter();
+    map.setView(c, 11, { animate: false });
     setTimeout(function () { map.invalidateSize(); }, 0);
   }
   function highlight(i) {
