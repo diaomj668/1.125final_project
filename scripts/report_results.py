@@ -72,6 +72,18 @@ def main():
         'Human completed pairs: '+str(sum(s['complete_human_pairs'] for s in summaries.values()))+'. Reviewer bundles are in deliverables/review-plain.zip and deliverables/review-grounded.zip. The private identity keys stay outside Git. Do not give reviewers the named planner/baseline outputs or private keys.', '',
         'Run compare.py summarize for each track, then report_results.py after importing actual human CSVs. Frozen requests, prompts, candidate catalogs, model responses and per-case flags support reproduction. Model variability, live routing, chat parsing accuracy and current venue availability are outside this benchmark.', '',
         'Synthetic recovery evidence is separate: 9/9 deliberate disruption/fault-injection scenarios. The automated test suite passed in fresh local and Docker environments. This does not convert synthetic cases into real-world success-rate evidence.']
+    ai_path=args.root.parent/'ai_review_grounded_v2/summary.json'
+    if ai_path.exists():
+        ai=json.loads(ai_path.read_text())
+        lines+=['', '## Separate blinded AI review (not human ratings)', '',
+                f"An external Claude API judge rated {ai['completed_pairs']}/20 shared-catalog A/B pairs without system identities or checker verdicts. It used the same model ID as the baseline; this is not an independent model-family or human assessment.", '',
+                '| System | Mean AI feasibility (1–5) | Mean AI usefulness (1–5) |', '|---|---:|---:|']
+        for name in ('planner','baseline'):
+            m=ai['means'][name];lines.append(f"| {name} | {m['feasibility']} | {m['usefulness']} |")
+        w=ai['preferred_usefulness'];lines+=['', f"Usefulness preferences: planner {w['planner']}, baseline {w['baseline']}, ties {w['tie']}. These are model preferences, not human votes or real-trip success rates.", '',
+            'A spot check found an AI judge error: case 01 received feasibility 5 despite a breakfast ending 11:06, beyond the stated 10:30 window. The model checked its start only. The unmodified score is retained. No live facts or judge reliability were validated. See [AI review methods, all ratings and limitations](ai_review_grounded_v2/REPORT.md). Human score sheets remain untouched. This review concerns the frozen benchmark, not the subsequent recovery/UI revision.']
+        summaries['ai_review']=ai
+        args.out.with_suffix('.json').write_text(json.dumps(summaries,indent=2)+'\n')
     args.out.write_text('\n'.join(lines)+'\n')
     print(json.dumps(summaries,indent=2))
 

@@ -83,3 +83,7 @@ python3 scripts/report_results.py
 ```
 
 The report separates strict internal-policy flags from a post-hoc sensitivity check of disclosed numeric, timing and explicitly labelled meal-window constraints. Unlabelled food/snack stops remain unverified in that weaker check. Internal meal/category compatibility, interest mappings and exact URL-string equality were not fully specified in the frozen prompt, so strict differences alone should not be presented as evidence of superior planning. Raw outputs and original flags remain unchanged. No-plan responses are a separate outcome rather than evidence of fabricated recommendations.
+
+## Additional AI review (not human review)
+
+At the owner’s request, a separate Claude API judge rated the existing 20 shared-catalog anonymous pairs. Inputs were frozen before collection, and neither checker verdicts nor the private identity key were supplied. Scripts: `python3 scripts/ai_review.py prepare`, `collect --limit 20` (paid), and `summarize`. Collection resumes by skipping saved responses and does not retry failures automatically. Outputs are separate in `ai_review_grounded_v2`; never import its CSV into human score sheets. The first truncated setup attempt is preserved in `ai_review_grounded`. See the AI report for all results and the observed judge error. Model family is shared with the baseline and only one judgment is available per case, so do not describe this as independent human review or validated real-world feasibility.

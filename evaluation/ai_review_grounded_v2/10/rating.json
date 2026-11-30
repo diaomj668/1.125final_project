@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 4,
+    "usefulness": 3,
+    "evidence": "All four stops match catalog records and fit inside their recorded hours. Mike's Pastry (8AM–10PM) runs 10:02–11:02, Gourmet Dumpling House (11AM–9:30PM) 11:30–12:30 as Lunch, Tasty Burger (11AM–10PM) 17:30–18:30 as Dinner, and The Pour House (8AM–2AM) 18:35–19:50. The Pour House slot is 75 min, matching the nightlife duration. Meal types are not repeated. Mike's is an unlabeled snack, which is uncertain rather than invalid. Costs are $12 each (all $ tier), $48 total against $60. Every rating is at least 4.2 with over 1,800 reviews. All stops are well within 20 km. My straight-line recalculation gives Common→Mike's 2 min, Mike's→GDH 5 min and Tasty Burger→Pour House 4 min, all matching. GDH→Tasty Burger comes to about 10 min versus the plan's 9. That is immaterial given the 12:30→17:30 gap. The notes openly flag the idle gap, the snack stop, and the unknowns.",
+    "uncertainty": "Travel uses straight-line distance, so my checks are approximate. Opening hours carry no day-specific exceptions. The 5-hour gap (12:30–17:30) is a real weakness, and the 'little else fits' claim is not supported: the catalog has other open options for that gap, such as Bell In Hand Tavern 11AM–12AM and Cheers 11AM–10PM. Stop order and dining choices are not verified against live conditions."
+  },
+  "B": {
+    "feasibility": 4,
+    "usefulness": 2,
+    "evidence": "Both stops are supported by the catalog. Bell In Hand Tavern (11AM–12AM) runs 11:00–12:15, a 75 min nightlife visit. Union Oyster House (11AM–8PM) runs 12:16–13:16 as Lunch for 60 min. The 1-min transfer is consistent, since the two addresses on Union St are about 0.05 km apart. Common→Bell is about 1 min, so the 11:00 start is fine. Cost is $25 + $25 = $50, within the $60 budget. Ratings are 4.3 and 4.4 with over 1,800 reviews. The stops are close to the start, and the plan has no overlaps or repeated meal types. No notes were supplied, so unknowns and the benchmark caveat are not stated.",
+    "uncertainty": "The missing notes mean unknowns and assumptions are not disclosed, a minor compliance gap. Travel times are approximate. A bar visit at 11:00 is only weakly 'nightlife', and the catalog does not say whether it serves a day crowd."
+  },
+  "preferred_usefulness": "A",
+  "comparison": "Both plans appear feasible against the catalog hours, duration, budget, rating and distance rules. A is the more useful of the two. It covers four stops across the day, from a pastry snack to lunch, dinner and an evening bar, and discloses its 5-hour idle gap and other unknowns. B is a cluster of two stops on one street that ends at 13:16. It leaves roughly 6¾ hours unused, has no dinner or evening activity, and treats a late-morning tavern visit as its nightlife. B also provides no notes. A's weaknesses are the long midday gap and an early, mild nightlife slot ending 19:50. Even so, it serves the food-and-nightlife request better than B."
+}

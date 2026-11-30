@@ -1,0 +1,99 @@
+{
+  "created": "2026-11-30T21:59:28.278744+00:00",
+  "kind": "AI review; NOT HUMAN REVIEW",
+  "track": "grounded",
+  "pairs": 20,
+  "judge": "claude-sonnet-5-5",
+  "identity": "A/B mapping withheld from judge, revealed only during aggregation",
+  "checker": "No project checker outputs supplied",
+  "limitations": [
+    "Same model as baseline; correlated model bias possible",
+    "Single judgment per pair; no agreement or response-variability estimate",
+    "Historical catalog evidence only; no live venue verification",
+    "Original frozen benchmark, not a new evaluation of subsequent recovery/UI changes"
+  ],
+  "human_scores_untouched": true,
+  "system_sha256": "57a4380c0224b7f983d74946f423fb4be459cb7f056a55b89b8d0b2d3ebf685e",
+  "inputs": [
+    {
+      "case": "01",
+      "sha256": "7683c02abc895b11cb4c79deacc74733cbe0fe1471ce66278621791d67feb80c"
+    },
+    {
+      "case": "02",
+      "sha256": "1bf204368a08d5d06a79dc5d0f978b774cf2e23d99abedc737782eb77126302c"
+    },
+    {
+      "case": "03",
+      "sha256": "f510f243bf2280935596852930563a01262765db3cd5f32f199dcaf2442d1c2f"
+    },
+    {
+      "case": "04",
+      "sha256": "51c6149a955b35989aa4fbf6f1c6e48079c33a0883b1ce5a6dafc5b0c69031ab"
+    },
+    {
+      "case": "05",
+      "sha256": "78526bd70563ac8c02083496f7f223ae8de94c6e23384afd665867b72d8cd4ae"
+    },
+    {
+      "case": "06",
+      "sha256": "04df8d28e133f3e89c0dcfb48e46811ff3c5647a750fdf3b72d0803e4892d63a"
+    },
+    {
+      "case": "07",
+      "sha256": "bf10e33c8881aff597b9d72ad30705164a8caca6836f28abe3b2f7b7fa8a1482"
+    },
+    {
+      "case": "08",
+      "sha256": "f14362c021cb17adb9ca19ad140216207b4fe76d015755880d693ea4dbb42a75"
+    },
+    {
+      "case": "09",
+      "sha256": "9a31af5917c85ae1406d3f0708d15ebf5ea77096ee413edc0bf134a260e510e5"
+    },
+    {
+      "case": "10",
+      "sha256": "baae483694800ce453dee97efc8f9533fef3174901a89ec98f9bcde49e786d84"
+    },
+    {
+      "case": "11",
+      "sha256": "a6f4c8d9b525b263eb23bf1caef84861e448f901b9543aa9fa9483bef2178985"
+    },
+    {
+      "case": "12",
+      "sha256": "55880faefb35b638b8fa5eb3d175599918f3b269929d6e3cf20ed68e88323331"
+    },
+    {
+      "case": "13",
+      "sha256": "28d460fea7f64949c60ead5e594897db18aaeca898ec4e2f929cdacacff14a37"
+    },
+    {
+      "case": "14",
+      "sha256": "a5b9ea7657a8eb67979a86794c0f72db156899c9ea50c7c1959af5e49c1e09d3"
+    },
+    {
+      "case": "15",
+      "sha256": "76f1ae34459cc46d5af13de200a8c52b544eb081b65387817cd96bb637fbe34f"
+    },
+    {
+      "case": "16",
+      "sha256": "45948bc6643018946ffe9fa7dd65d1f77d77c0ff55f4517847b10a6a9e56483c"
+    },
+    {
+      "case": "17",
+      "sha256": "735b18a7a0ed5f780cea6747836729daf2198b41f9bc527722e3f26e7ba9be86"
+    },
+    {
+      "case": "18",
+      "sha256": "dee1d2e90244d385903cf0b124a085237c6f62da0009646711e6e81cc7b0b956"
+    },
+    {
+      "case": "19",
+      "sha256": "a88bbce94031799a1b0b4f1a58417d1fa0cfb8111fbe99d46696683b7d6dd4fe"
+    },
+    {
+      "case": "20",
+      "sha256": "81353f9d953c19880c2873b479e8dab4cb1f80acc97bff15126eefdfea2a4747"
+    }
+  ]
+}

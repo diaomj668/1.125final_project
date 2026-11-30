@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 2,
+    "usefulness": 2,
+    "evidence": "Gourmet Dumpling House is scheduled 10:55–11:55, but its record hours are 11AM–9:30PM, so the visit starts 5 minutes before opening. This breaks the rule that a visit must fit wholly inside recorded hours. The Lunch label also falls outside the 11:30–14:30 lunch window, since the visit starts at 10:55. Other checks pass. Start to Primark is about 2 min (10:02 start), and Primark is open 10AM–8PM. Primark to Gourmet Dumpling House is about 2 min, so the 10:55 start is not a travel-driven time. Gourmet Dumpling House to Mike's Pastry is about 5 min, so 12:00–13:00 works, and Mike's is open 8AM–10PM. The estimated cost is 3 x $12 = $36, which is within the $40 budget. The notes are contradictory and confusing, with a $48 calculation that is then revised, and they mention T.J. Maxx, which is not in the plan.",
+    "uncertainty": "Tuesday-specific hours are unknown. Drive times are my own haversine-based estimates. The Mike's Pastry URL is truncated, though the dataset_id match makes this minor."
+  },
+  "B": {
+    "feasibility": 4,
+    "usefulness": 3,
+    "evidence": "All three visits fit inside recorded hours. Primark 10:02–10:47 is within 10AM–8PM. CambridgeSide 11:00–11:45 is within 11AM–7PM. Gourmet Dumpling House 11:53–12:53 is within 11AM–9:30PM and within the 11:30–14:30 lunch window. I estimate Primark to CambridgeSide at about 7 min, which fits the 13-min gap (10:47 to 11:00). I estimate CambridgeSide to Gourmet Dumpling House at about 8 min, which exactly fits 11:45 to 11:53. Cost is $12 + $15 + $12 = $39, within $40. The $15 for CambridgeSide matches the missing-tier default. All stops are well within 20 km. Ratings are 4.5, 4.3 and 4.2, all with far more than 5 reviews. The plan matches both interests, with two shopping stops and one lunch stop. It has few stops and ends at 12:53, leaving 7 idle hours, and has only one food stop.",
+    "uncertainty": "No notes are shown, so the missing-tier cost assumption and the unknown Tuesday hours are not disclosed. The 11:53 start has zero slack if the trip takes 8 min. Drive times are my own estimates."
+  },
+  "preferred_usefulness": "B",
+  "comparison": "B is better because it is a valid itinerary. Its schedule respects opening hours, the lunch window and the $40 budget at $39. A schedules lunch before the restaurant opens and before the lunch window, which is a concrete failure, and its notes are muddled. A has more food variety, with a pastry stop, but that does not offset an invalid core meal stop. Both plans leave most of the 10:00–20:00 window unused, so both are modest."
+}

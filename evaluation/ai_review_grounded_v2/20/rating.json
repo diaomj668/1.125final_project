@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 4,
+    "usefulness": 3,
+    "evidence": "The catalog hours and the stated rules support every stop. Bell In Hand (hours 9AM–2AM) runs 10:01–11:16, which is 75 min with about 1 min of drive from Boston Common. Union Oyster House (11AM–9PM) runs 11:30–12:30 and is labelled Lunch, inside the 11:30–14:30 window. Yvonne's (4PM–2AM) runs 16:00–17:15, also 75 min. The estimated costs are $25 + $25 + $50 = $100, exactly at the $100 cap. There are 3 stops, under the cap of 4. The stops are all within about 1 km of the start, and the drives are short by my own check.",
+    "uncertainty": "No notes were supplied. The plan does not disclose the assumption that the generic catalog hours apply on Saturday, and it does not disclose the unknowns. The cost sits exactly at the budget limit with no margin. The drive times are my own spot calculations."
+  },
+  "B": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Every stop fits inside its catalog hours. Mike's Pastry (8AM–10PM) runs 10:02–11:02. Union Oyster House (11AM–9PM) runs 11:30–12:30 and is labelled Lunch. Regina Pizzeria (11AM–10PM) runs 17:30–18:30 and is labelled Dinner, inside the 17:30–20:30 window, so no meal type repeats. Bell In Hand (9AM–2AM) runs 18:32–19:47, a 75 min nightlife slot, and the plan ends before 20:00. The estimated costs are $12 + $25 + $25 + $25 = $87, under the $100 cap. By my checks the drives are about 1–2 min each, which matches the 2 min gaps shown. The notes disclose the Saturday-hours assumption, the roughly 5 hour gap from 12:30 to 17:30, and the unconfirmed live entertainment at the bar.",
+    "uncertainty": "The generic hours are assumed to hold on Saturday. There is a large idle gap from 12:30 to 17:30. Only one stop is nightlife, and it is a plain bar. The 10:02–11:02 pastry visit overlaps the end of the breakfast window, but the meal label is empty, so this is uncertain rather than invalid."
+  },
+  "preferred_usefulness": "B",
+  "comparison": "B serves the food and nightlife interests better. It has a lunch, a dinner and a pastry stop, and it puts the bar in the evening, ending at 19:47. A spends its first stop on a bar at 10:00, ends at 17:15 with 2h45 of the window unused, and has no dinner. A also gives no notes, which leaves its assumptions undisclosed, and its cost is exactly $100. B's cost is $87, with notes that disclose its assumptions and its gap. Both plans have a long midday gap, but B's is stated openly and its evening is better used."
+}

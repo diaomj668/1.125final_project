@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Every stop fits inside its recorded hours, and I recomputed the driving legs from the catalog coordinates. Primark is 10:02–10:47 (hours 10AM–8PM), with about 0.5 km from the start giving 2 min. Union Oyster House is 11:30–12:30 (11AM–9PM), about 0.7 km from Primark giving 3 min, and the Lunch window is respected. T.J. Maxx is 12:32–13:17 (9:30AM–9PM), about 0.6 km away giving 2 min. Regina Pizzeria is 17:30–18:30 (11AM–10PM) and sits inside the Dinner window. All stops are within about 1.5 km of the start, and all ratings are ≥4.0 with ≥5 reviews. Cost is 12+25+12+25 = $74, within $80, using the tier rules. The plan has 4 stops, no repeated meal type, and the notes state the main assumptions.",
+    "uncertainty": "The notes say the catalog gives no per-day hours, but the catalog header says hours are for the requested weekday. This is a minor mismatch and does not break the plan. Real prices, waits and live availability are unknown. The 13:17–17:30 gap is over 4 hours, and there is a 43-minute wait before lunch."
+  },
+  "B": {
+    "feasibility": 4,
+    "usefulness": 4,
+    "evidence": "Every stop fits recorded hours and the arithmetic holds. Primark is 10:02–10:47 (10AM–8PM). CambridgeSide is 11:00–11:45 (11AM–8PM); the drive is about 1.9 km, giving 7 min, so arrival at 10:54 leaves a 6-minute wait. Cheers is 11:50–12:50 (11AM–10PM); the drive is about 1.4 km, giving 5 min, which is exactly feasible. It is a Lunch stop inside the window. The Friendly Toast is 17:30–18:30 (8AM–8PM) and is a Dinner stop inside the window. Costs are 12+15+25+15 = $67, using the missing-tier default of $15 for CambridgeSide and The Friendly Toast, which is within budget. Ratings are ≥4.3 with large review counts. There are 4 stops and no repeated meal type, all within about 3 km of the start. Mixing a department store and a mall serves shopping better than two adjacent stores.",
+    "uncertainty": "No notes or unknowns are stated, although the request asked for them. Examples are the default $15 pricing and the 4.7-hour idle gap from 12:50 to 17:30. The Friendly Toast is a breakfast and brunch diner used for dinner, which is allowed but not an ideal match. Cheers is a tourist bar and pub, and its food quality is uncertain. Live availability is unverified."
+  },
+  "preferred_usefulness": "tie",
+  "comparison": "Both plans are valid on hours, travel, budget, meal windows and stop count, and both leave a long afternoon gap. A is cleaner and better documented: it has full notes, iconic food stops and the lower wait risk. Its two shopping stops are near-duplicate, adjacent big-box and department stores, and it has a 43-minute wait. B has more varied shopping, with CambridgeSide mall plus Primark, but it uses a breakfast diner for dinner and gives no notes, so unknowns are undisclosed. Overall usefulness is about equal."
+}

@@ -42,3 +42,16 @@ Human completed pairs: 0. Reviewer bundles are in deliverables/review-plain.zip 
 Run compare.py summarize for each track, then report_results.py after importing actual human CSVs. Frozen requests, prompts, candidate catalogs, model responses and per-case flags support reproduction. Model variability, live routing, chat parsing accuracy and current venue availability are outside this benchmark.
 
 Synthetic recovery evidence is separate: 9/9 deliberate disruption/fault-injection scenarios. The automated test suite passed in fresh local and Docker environments. This does not convert synthetic cases into real-world success-rate evidence.
+
+## Separate blinded AI review (not human ratings)
+
+An external Claude API judge rated 20/20 shared-catalog A/B pairs without system identities or checker verdicts. It used the same model ID as the baseline; this is not an independent model-family or human assessment.
+
+| System | Mean AI feasibility (1–5) | Mean AI usefulness (1–5) |
+|---|---:|---:|
+| planner | 4.0 | 2.85 |
+| baseline | 4.35 | 3.8 |
+
+Usefulness preferences: planner 1, baseline 17, ties 2. These are model preferences, not human votes or real-trip success rates.
+
+A spot check found an AI judge error: case 01 received feasibility 5 despite a breakfast ending 11:06, beyond the stated 10:30 window. The model checked its start only. The unmodified score is retained. No live facts or judge reliability were validated. See [AI review methods, all ratings and limitations](ai_review_grounded_v2/REPORT.md). Human score sheets remain untouched. This review concerns the frozen benchmark, not the subsequent recovery/UI revision.

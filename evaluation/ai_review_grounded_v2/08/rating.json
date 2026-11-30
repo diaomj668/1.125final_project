@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 3,
+    "evidence": "The timeline and costs check out against the stated formula, but this is my own straight-line estimate and I treat it as unverified. Start to Faneuil Hall is about 0.3 km, so 1 min, giving 10:01–11:31. Faneuil Hall's record hours are 10AM–7PM. Faneuil to the Aquarium is about 0.5 km, so 2 min, giving 11:33–13:03. The Aquarium's record hours are 10AM–5PM. Aquarium to Boston Common is about 1.4 km, so 5 min, giving 13:08–14:08. Boston Common's record hours are 6AM–11:30PM. Common to Public Garden is about 0.4 km, so 2 min, giving 14:10–15:10. The Garden's record hours are open 24 hours. Costs follow the missing-tier rule: $15 + $25 + $15 + $15 = $70, under the $100 budget. There are 4 stops, all within 20 km, and ratings and review counts pass. Durations are 90 min for culture and 60 min for outdoors, as required. No meals are included, which is allowed because meals are optional.",
+    "uncertainty": "The plan gives no notes, so it does not state that Monday hours are unverified or that availability is unchecked. Travel times are my own haversine estimates. The catalog labels Faneuil Hall as a shopping mall and food court, so counting it as 'culture' is debatable."
+  },
+  "B": {
+    "feasibility": 4,
+    "usefulness": 4,
+    "evidence": "My own straight-line estimates support the legs. Start to Tea Party Ships is about 1.1 km, so 4 min, giving 10:04–11:34 against record hours of 10AM–4PM. Tea Party to Public Garden is about 1.6 km, so 5 min, giving 11:39–12:39. Garden to Gardner Museum is about 3.0 km, so 10 min, giving 12:49–14:19 against record hours of 11AM–5PM. Gardner to Esplanade is about 2.6 km, so 8 min, giving 14:27–15:27 (24-hour). All visits fit wholly inside the recorded hours, and all stops are within 20 km. The 4 stops give a good mix of 2 culture and 2 outdoors. The Gardner Museum (4.7) and the Esplanade (4.8) are strong picks. The notes are candid about unknowns and about skipped places with closed or unknown hours, such as the MFA and USS Constitution Museum. The one flaw is that the parks are costed at $0 even though the missing-tier rule says $15 each. The notes admit this deviation. The rule-based total would be $70, not the stated $40, so the budget is still met.",
+    "uncertainty": "The $0 park costs break the stated price rule. Travel times are my own estimates, and the 5-min leg to the Garden rounds up from about 4.96. The notes say Monday hours are assumed, while the catalog header says its hours are for the requested weekday. Ticket availability is unverified."
+  },
+  "preferred_usefulness": "B",
+  "comparison": "Both plans are time-feasible, within budget and honest about meals. A follows the cost rule more strictly. B deviates by charging the parks $0, but that error is small and disclosed, and it never threatens the $100 budget. B serves the culture-and-outdoors request better. It pairs two distinct museums with two distinct green spaces and has a sensible geographic flow. A spends its time on Faneuil Hall (mostly shopping and food), revisits the start point (Boston Common), and then adds the adjacent Public Garden, so its outdoors stops are redundant."
+}

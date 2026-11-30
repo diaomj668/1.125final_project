@@ -72,5 +72,31 @@
       "open_hours": 1,
       "budget": 1
     }
+  },
+  "ai_review": {
+    "kind": "AI REVIEW ONLY",
+    "completed_pairs": 20,
+    "expected_pairs": 20,
+    "missing_pairs": 0,
+    "means": {
+      "planner": {
+        "feasibility": 4.0,
+        "usefulness": 2.85
+      },
+      "baseline": {
+        "feasibility": 4.35,
+        "usefulness": 3.8
+      }
+    },
+    "preferred_usefulness": {
+      "planner": 1,
+      "baseline": 17,
+      "tie": 2
+    },
+    "usage": {
+      "input_tokens": 267730,
+      "output_tokens": 54297
+    },
+    "human_completed_pairs": 0
   }
 }

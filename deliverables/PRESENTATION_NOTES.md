@@ -20,7 +20,7 @@ I evaluated the original 20 requests under two information conditions using clau
 
 ## 5. Recovery and rejection tests
 
-The project passes 59 automated tests and nine separate synthetic disruption cases. These exercise closure recovery, late starts, impossible budget or required-meal timing, unreachable routes, service outages and rejection of a stale draft before rebuilding. Synthetic cases provide reproducible behavior evidence, not real-world success-rate estimates. Tests also pass in an isolated virtual environment and Docker Python 3.12.
+The project now passes 66 automated tests and nine separate synthetic disruption cases. These exercise closure recovery, late starts, impossible budget or required-meal timing, unreachable routes, service outages and rejection of a stale draft before rebuilding. Synthetic cases provide reproducible behavior evidence, not real-world success-rate estimates. The earlier 59-test version was verified in a fresh virtual environment and Docker Python 3.12. The current 66-test suite passed locally after adding cloud-state and recovery tests.
 
 ## 6. Shared-catalog results
 
@@ -28,8 +28,14 @@ The planner generates checked itineraries for all 20 requests. With the same ven
 
 Passing constraints does not prove a trip is enjoyable or useful. Independent reviewers still need to rate anonymous A/B plans for feasibility and usefulness. The forms are ready, and no human scores are filled in.
 
-## 7. Limits and remaining independent review
+## 7. AI review and limits
 
 The catalog is from September 2021. Hours and closures may be stale. Prices are explicit estimates and exclude transport, parking, tax and tip. The search is bounded and does not guarantee an optimal route. A no-plan result is not proof that no feasible itinerary exists. I prioritized the closure workflow, difficult cases and evaluation over taste personalization and joint multi-day clustering, following the midpoint feedback.
 
-Before submitting, independent reviewers should fill the provided forms, and I should update the final report with their actual scores. The public URL remains temporary, so the repository also provides Docker and a no-key synthetic fallback.
+Before submitting, independent reviewers should fill the provided forms, and I should update the final report with their actual scores. The public demo now runs on Google Cloud Run independently of the author’s computer. Docker and a no-key synthetic fallback remain available.
+
+## Additional blinded AI review
+
+A separate Claude API judge reviewed all 20 anonymous shared-catalog pairs with the full frozen shortlist and no project-checker verdicts or identity mapping. On a 1–5 scale, planner feasibility averaged 4.00 and usefulness 2.85; baseline Claude feasibility averaged 4.35 and usefulness 3.80. It preferred baseline Claude in 17 pairs, planner in 1, with 2 ties. Do not claim the planner is more useful from the original checker pass rates. AI comments often value fuller plans, pacing and explanation, which the checker does not measure. These are descriptive results from one judge call per pair, not human judgments or a reliable estimate of real-world feasibility.
+
+The judge uses the same model ID as the baseline. Labels were hidden, but authorship may still be inferred from style; baseline notes provide more explanation than planner packets. A project-side spot check found that the judge missed a breakfast ending at 11:06 after a 10:30 window and still gave feasibility 5. Preserve the score and disclose the mistake. Human ratings remain uncollected. The review evaluates the frozen original benchmark, not the later recovery changes. Sources: evaluation/ai_review_grounded_v2/REPORT.md, raw rating.json files and AUDIT_NOTES.md.

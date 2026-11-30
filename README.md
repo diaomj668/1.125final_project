@@ -30,7 +30,7 @@ An individual MIT 1.125 Agentic Engineering project. It builds one-day or multi-
 - A deterministic synthetic demo runs without a dataset or paid APIs: `python3 -m planner.server --demo --port 8001`.
 - [Final demo guide](FINAL_DEMO.md), [synthetic recovery evidence](evaluation/recovery.md), and [matched evaluation protocol](evaluation/PROTOCOL.md).
 
-The two matched tracks now contain **40 real Claude responses** from `claude-sonnet-5-5`. In the shared-catalog track, the planner passed project checks on **20/20** requests and Claude on **12/20**. Request-only Claude declined all 20 requests without catalog data, so that track cannot establish an architectural advantage. **Independent human ratings remain pending.** See [full results and caveats](evaluation/final_report.md) and [reviewer bundles](deliverables/README.md).
+The two matched tracks now contain **40 real Claude responses** from `claude-sonnet-5-5`. In the shared-catalog track, the planner passed project checks on **20/20** requests and Claude on **12/20**. Request-only Claude declined all 20 requests without catalog data, so that track cannot establish an architectural advantage. **Independent human ratings remain pending.** A separate blinded AI judge has rated the 20 shared-catalog pairs: mean usefulness 2.85/5 planner and 3.80/5 Claude, preferring Claude in 17 pairs (planner 1, ties 2). The judge shares the baseline model and made an observed meal-window mistake; this is not human validation or proof of overall superiority. See [AI review and caveats](evaluation/ai_review_grounded_v2/REPORT.md). See [full results and caveats](evaluation/final_report.md) and [reviewer bundles](deliverables/README.md).
 
 ## Install and run
 
@@ -92,16 +92,16 @@ See [evaluation results](evaluation/results.md) and [requirements audit](REQUIRE
 
 - Metadata is a September 2021 snapshot; opening hours, closures and prices are not live verified.
 - Prices are explicit assumptions: $ → 12, $$ → 25, $$$ → 50, $$$$ → 90 USD per person; missing price → 15. No current menu, admission, tax, tip, transit or parking charges are included.
-- Meals are optional Food stops. Limited stops/budget/hours may omit meals. Visit lengths and meal windows are fixed defaults.
+- Food stops are optional unless a meal is explicitly required. Required meals cannot be silently omitted. Visit lengths and meal windows are fixed defaults; the form explains the 60-minute requirement and time conflicts.
 - Multiple days are planned sequentially, each from the same starting point. There is no joint geographic clustering or hotel/continuous-trip model.
 - City matching uses address text; search radius is 20 km. Walking stop legs are capped at 45 minutes; the separate final endpoint leg can exceed that cap if the day deadline permits it.
-- Review-text taste personalization is deferred. User-triggered remaining-day replanning is implemented with in-memory snapshots; see FINAL_DEMO.md for its contract and limits.
+- Review-text taste personalization is deferred. User-triggered remaining-day replanning uses private two-hour Cloud Storage snapshots on Cloud Run and in-memory snapshots locally; see FINAL_DEMO.md for its contract and limits.
 - Real-data planner evidence, 40 real matched Claude responses and separate synthetic recovery evidence are saved. Independent human feasibility/usefulness ratings remain pending.
-- Python's development HTTP server, in-memory rate limits and temporary tunnel are demonstration infrastructure, not a hardened production service.
+- Cloud Run hosts the public demo with a private shared snapshot store, a persistent daily Claude quota and a dedicated runtime identity. The Python HTTP server and limited abuse controls remain demonstration infrastructure.
 
 
 ## Roadmap
 
 Completed: multi-day dataset-grounded planning, meal windows, city restrictions, Google route/map integration, independent checks, bounded route improvement and English documentation.
 
-Remaining for final evaluation: collect independent human ratings and add those results without replacing or rewriting the frozen model outputs. Deferred extensions: review-text taste personalization and joint multi-day geographic clustering. Long-term work: production hosting, persistent trip storage and API spending controls. Proposal scope changes are documented in REQUIREMENTS_AUDIT.md.
+Remaining for final evaluation: collect independent human ratings and add those results without replacing or rewriting the frozen model outputs. Deferred extensions: review-text taste personalization and joint multi-day geographic clustering. Long-term work: production hardening, durable user-managed trip storage and comprehensive API spending controls. Cloud hosting, two-hour snapshots and a persistent daily Claude call cap are implemented. Proposal scope changes are documented in REQUIREMENTS_AUDIT.md.

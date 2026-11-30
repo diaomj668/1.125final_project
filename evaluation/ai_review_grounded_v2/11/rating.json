@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "I recomputed the legs with the stated formula and all fit. Boston Common to Mike's Pastry is about 0.6 km, so 2 min, and the 10:02 start is inside its 8AM–10PM hours. Mike's to Union Oyster House is about 0.4 km, so 2 min. Union Oyster House (11:30–12:30, Lunch) is inside its 11AM–8PM hours and the 11:30–14:30 lunch window. Union Oyster to Toscanini's is about 1.8 km, so 6 min, giving 12:36–13:36 inside 12–11PM. Toscanini's to Santarpio's is about 3.6 km, so 12 min. Santarpio's runs 17:30–18:30, inside 11:30AM–9PM and the dinner window. All stops are within 20 km (Santarpio's is about 2.4 km out). Ratings are 4.4–4.7 with 2,500+ reviews. Cost is 12+25+25+12 = $74, within $80, and matches the price tiers. It has 4 stops, no repeated meal type, and empty meal labels on the two snack stops, which is acceptable. The notes disclose the unverified wait times and live availability.",
+    "uncertainty": "Travel times are my own approximations and the plan's rounding differs slightly (Union Oyster is about 1 min from the start). The notes call Thursday hours unverified, though the catalog says hours are for the requested weekday. Mike's at 10:02 followed by lunch at 11:30 is a heavy eating sequence. Toscanini's is a $$ ice cream stop, and 13:36–17:30 (about 3 h 54 min) is left idle."
+  },
+  "B": {
+    "feasibility": 4,
+    "usefulness": 3,
+    "evidence": "Union Oyster House, 11:30–12:30 Lunch, $25, fits its 11AM–8PM hours and the lunch window. Regina Pizzeria, 17:30–18:30 Dinner, $25, fits its 11AM–9PM hours and the dinner window. Rating is 4.6 with 4,045 reviews, and it is about 0.6 km from the start. Total cost is $50, within budget. The two stops are about 0.5 km apart, so travel is trivial and there are no constraint violations in what is shown.",
+    "uncertainty": "No status or notes are shown, so unknowns such as Thursday hours and availability are not stated. The plan leaves a 5-hour gap (12:30–17:30) and nothing before 11:30 or after 18:30. It uses only 2 of the 4 allowed stops and about $30 of budget headroom, so the 10:00–20:00 window is underused for a food-interest day."
+  },
+  "preferred_usefulness": "A",
+  "comparison": "Both plans appear feasible. A offers a fuller food day with two meals plus two snack and dessert stops at highly rated places, for $74 within budget, and it notes the long afternoon gap and the unverified hours. Its weaknesses are the 3 h 54 min idle block and a heavy eating sequence. B is a valid but thin itinerary with a 5-hour gap and no stated unknowns. A is more useful."
+}
