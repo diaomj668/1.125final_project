@@ -21,9 +21,14 @@ actual=hashlib.sha256(Path('data/raw/meta-Massachusetts.json.gz').read_bytes()).
 if actual!=expected: raise SystemExit('Dataset checksum differs from the evaluated dataset. Deployment stopped.')
 print('Dataset checksum verified.')
 PY
-gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
-docker build --platform linux/amd64 -f deploy/Dockerfile.cloud -t "$IMAGE" .
-docker push "$IMAGE"
+if [ "${BUILD_MODE:-managed}" = "local" ]; then
+  gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+  docker build --platform linux/amd64 -f deploy/Dockerfile.cloud -t "$IMAGE" .
+  docker push "$IMAGE"
+else
+  gcloud services enable cloudbuild.googleapis.com --project="$PROJECT_ID" --quiet
+  gcloud builds submit --config=deploy/cloudbuild.yaml --substitutions="_IMAGE=$IMAGE" --project="$PROJECT_ID" --quiet .
+fi
 python3 - "$PROJECT_ID" "$REGION" "$IMAGE" <<'PY'
 from pathlib import Path
 import json,sys

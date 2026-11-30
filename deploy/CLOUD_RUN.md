@@ -10,7 +10,7 @@ Preparation:
 bash deploy/prepare_cloud.sh
 ```
 
-This enables the needed APIs, creates a private Artifact Registry repository if absent, builds the image and pushes it. It does not upload any existing API keys or publish a public service. The resulting `cloud-deployment-plan.json` records the exact image and proposed resource limits.
+This enables the needed APIs, creates a private Artifact Registry repository if absent, uses managed Cloud Build to build and push the image (set `BUILD_MODE=local` to build with Docker in the current shell). It does not upload any existing API keys or publish a public service. The resulting `cloud-deployment-plan.json` records the exact image and proposed resource limits.
 
 Cloud configuration:
 
