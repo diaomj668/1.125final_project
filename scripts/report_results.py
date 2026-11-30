@@ -50,7 +50,7 @@ def main():
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.with_suffix('.json').write_text(json.dumps(summaries,indent=2)+'\n')
     with args.out.with_suffix('.csv').open('w',newline='') as out:
-        w=csv.DictWriter(out,fieldnames=case_rows[0].keys());w.writeheader();w.writerows(case_rows)
+        w=csv.DictWriter(out,fieldnames=case_rows[0].keys(),lineterminator='\n');w.writeheader();w.writerows(case_rows)
     lines=['# Final evaluation evidence', '',
         'Collected November 30, 2026. Single response per request from `claude-sonnet-5-5`. Each track uses the original 20 requests. All routing checks use offline driving estimates against September 2021 records. These are historical-catalog checks, not live feasibility judgments.', '',
         '| Track | Planner itineraries | Planner strict pass | Claude itineraries | Claude no-plan | Claude strict pass | Claude sensitivity-check pass |',

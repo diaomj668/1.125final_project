@@ -31,7 +31,7 @@ def main():
                 if identity in seen: p.error(f'{file.name}: duplicate rating; existing file was not changed')
                 seen.add(identity); rows.append(row)
     with target.open('w',newline='') as f:
-        writer=csv.DictWriter(f,fieldnames=FIELDS);writer.writeheader();writer.writerows(rows)
+        writer=csv.DictWriter(f,fieldnames=FIELDS,lineterminator='\n');writer.writeheader();writer.writerows(rows)
     print(f'Imported actual ratings; {len(rows)} rated options saved. Run compare.py summarize next.')
 
 

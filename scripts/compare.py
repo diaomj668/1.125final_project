@@ -194,7 +194,7 @@ def review(args):
         (dest/f'{folder.name}.md').write_text(packet)
     dump(args.out/'review_key_private.json', mapping)
     with (dest/'scores.csv').open('w', newline='') as out:
-        writer = csv.DictWriter(out, fieldnames=['case','variant','reviewer','feasibility','usefulness','evidence','minutes_spent'])
+        writer = csv.DictWriter(out, fieldnames=['case','variant','reviewer','feasibility','usefulness','evidence','minutes_spent'],lineterminator='\n')
         writer.writeheader(); writer.writerows(rows)
     print(f'Exported {len(rows)//2} blinded pairs. Do not give review_key_private.json to reviewers. Scores are intentionally empty.')
 
@@ -248,7 +248,7 @@ def baseline_check(raw, req, catalog):
                     passes=not unmatched and not violations and not mismatches,
                     disclosed_constraint_violations=common, unlabelled_food_stops=unlabelled_food,
                     disclosed_constraints_pass=not unmatched and not common and not mismatches,
-                    internal_policy_caveat='Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.', 
+                    internal_policy_caveat='Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.',
                     caveat='Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional.')
     except (ValueError, KeyError, TypeError, AttributeError):
         return dict(status='parse_error')
