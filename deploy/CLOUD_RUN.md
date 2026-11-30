@@ -24,3 +24,9 @@ Cloud configuration:
 - Configure the Maps JavaScript key for the resulting Cloud Run hostname. Catalog map fallback remains available if Google display authorization fails.
 
 Before public deployment, review the resource plan and explicitly authorize secret migration, runtime access and anonymous website access. The existing local/tunnel deployment remains available throughout preparation.
+
+## Verified deployment
+
+Live URL: https://massachusetts-trip-planner-687668765244.us-east1.run.app/. Revision `massachusetts-trip-planner-00001-nkr` uses the pinned image digest recorded in `evaluation/deployment.json`. The isolated managed container readiness build passed; the public homepage, actual Claude form filling, saved plans and closure recovery were verified. The public Google frontend returns 404 for `/healthz`; the container readiness probe succeeds internally, and external uptime checks should request `/`.
+
+The Maps display key is not authorized for the new hostname, so the interface uses the existing OpenStreetMap catalog fallback. Google Routes calculations and Google Maps navigation links remain available.

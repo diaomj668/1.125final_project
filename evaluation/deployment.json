@@ -1,7 +1,27 @@
 {
-  "public_url": "https://monday-exploration-cables-bookmark.trycloudflare.com",
-  "local_url": "http://127.0.0.1:8000",
-  "source": "This checkout, built into Docker image",
-  "credentials": "Inherited in memory; no secrets saved to this report",
-  "temporary_url": true
+  "public_url": "https://massachusetts-trip-planner-687668765244.us-east1.run.app",
+  "platform": "Google Cloud Run",
+  "project": "ma-trip-planner-md-2026",
+  "region": "us-east1",
+  "service": "massachusetts-trip-planner",
+  "revision": "massachusetts-trip-planner-00001-nkr",
+  "image_digest": "sha256:3c800d45dfefe14255ce46d624971ee7eefa6987602076947606c0ef83752dc6",
+  "temporary_url": false,
+  "runtime_identity": "planner-runtime@ma-trip-planner-md-2026.iam.gserviceaccount.com",
+  "secrets": "Secret Manager; dedicated runtime accessor on three named secrets",
+  "state": "Private Cloud Storage; snapshots expire after two hours; persisted atomic daily chat quota",
+  "limits": {
+    "max_instances": 1,
+    "min_instances": 0,
+    "cpu": 1,
+    "memory": "1Gi",
+    "chat_daily_cap": 20
+  },
+  "verified": [
+    "Managed image readiness HTTP 200, 87554 businesses loaded",
+    "Public homepage HTTP 200",
+    "Browser Claude request filled form including required lunch",
+    "Cloud plan saved; closure replan preserved two completed visits and $40 spent"
+  ],
+  "map": "OpenStreetMap catalog fallback; Google Routes calculations and external directions links remain available"
 }

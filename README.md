@@ -2,11 +2,11 @@
 
 ## Live Demo
 
-**[Open Massachusetts Trip Planner](https://monday-exploration-cables-bookmark.trycloudflare.com/)**
+**[Open Massachusetts Trip Planner](https://massachusetts-trip-planner-687668765244.us-east1.run.app/)**
 
 Open the link in a browser to try the planner. No installation or personal API key is required. Use the form or describe your trip in the chat, then click a recommended place to locate it on the map.
 
-This demonstration uses a temporary Cloudflare Tunnel. It is available only while the host computer, Docker containers and tunnel are running. The URL may change when the tunnel is recreated. If the demo is offline, follow the local setup instructions below.
+The demo runs on Google Cloud Run and does not depend on the author’s computer, Docker Desktop or a local tunnel. It can scale to zero while idle, so the first request may take longer. The public demo allows at most 20 Claude chat calls per UTC day. Form-based planning remains available when that chat allowance is exhausted. Historical data and estimated prices still require confirmation before travel. See [cloud deployment notes](deploy/CLOUD_RUN.md).
 
 
 An individual MIT 1.125 Agentic Engineering project. It builds one-day or multi-day itineraries from a local Massachusetts business dataset, checks constraints, and displays stops on an interactive map. Natural-language requests are translated into structured parameters by Claude; Python selects and checks the itinerary.
