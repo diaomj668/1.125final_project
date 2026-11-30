@@ -72,6 +72,12 @@
   .meal-options { min-width: 0; border: 0; margin: 0; padding: 0; }
   .meal-options legend { padding: 0; margin-bottom: 8px; color: var(--muted); font-size: 12px;
                          font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+  .meal-options .chip span { display: grid; grid-template-columns: 8px auto; gap: 2px 8px; border-radius: 14px; }
+  .meal-options .chip span::before { grid-row: 1 / 3; align-self: center; }
+  .meal-options .chip small { grid-column: 2; font-size: 11px; font-weight: 400; color: var(--muted); }
+  .meal-options .chip input:disabled + span { opacity: .55; cursor: not-allowed; }
+  #mealAvailability { margin-top: 6px; }
+  #mealAvailability[data-invalid="true"] { color: #a13b28; }
   .meal-options .hint { margin: 8px 0 0; font-size: 12px; line-height: 1.5; }
   .chip span { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
                border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; font-size: 14px; user-select: none; }
@@ -210,14 +216,16 @@
       <div class="field" style="margin-bottom:8px; font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase">Interests</div>
       <div class="chips" id="interests"></div>
     </div>
-    <fieldset id="requiredMeals" class="meal-options" aria-describedby="mealHint">
+    <fieldset id="requiredMeals" class="meal-options" aria-describedby="mealHint mealAvailability">
       <legend>Meals to include</legend>
       <div class="chips">
-        <label class="chip"><input type="checkbox" value="Breakfast"><span>Breakfast</span></label>
-        <label class="chip"><input type="checkbox" value="Lunch"><span>Lunch</span></label>
-        <label class="chip"><input type="checkbox" value="Dinner"><span>Dinner</span></label>
+        <label class="chip"><input type="checkbox" value="Breakfast"><span>Breakfast<small>07:00–10:30</small></span></label>
+        <label class="chip"><input type="checkbox" value="Lunch"><span>Lunch<small>11:30–14:30</small></span></label>
+        <label class="chip"><input type="checkbox" value="Dinner"><span>Dinner<small>17:30–20:30</small></span></label>
       </div>
-      <p id="mealHint" class="hint">Selected meals are required in your plan. Food is added automatically.</p>
+      <p id="mealHint" class="hint">Each meal needs 60 minutes entirely within its window, plus travel time. Selecting a meal makes it required and adds Food automatically.</p>
+      <p class="hint">Latest possible meal start: breakfast 09:30 · lunch 13:30 · dinner 19:30. Budget, restaurant hours and stop limits must also fit.</p>
+      <p id="mealAvailability" class="hint" aria-live="polite"></p>
     </fieldset>
     <div class="actions">
       <span class="hint">Travel times are from the previous stop. Public transit uses your departure date. Click a place to locate it on the map. Dashed lines show visit order.</span>
@@ -289,6 +297,30 @@
   $("tripDate").addEventListener("change", syncDate);
   syncDate();
 
+  var mealWindows = {Breakfast: [420, 630], Lunch: [690, 870], Dinner: [1050, 1230]};
+  function updateMealAvailability() {
+    function minutes(value) { var parts = value.split(':'); return Number(parts[0]) * 60 + Number(parts[1]); }
+    var start = minutes($("start").value), end = minutes($("end").value);
+    var invalid = [], unavailable = [];
+    document.querySelectorAll('#requiredMeals input').forEach(function (input) {
+      var window = mealWindows[input.value];
+      var fits = Number.isFinite(start) && Number.isFinite(end) && Math.min(end, window[1]) - Math.max(start, window[0]) >= 60;
+      // Keep an explicit obligation selected and removable when the user changes times.
+      input.disabled = !fits && !input.checked;
+      input.closest('label').title = fits ? 'Time window fits; travel, opening hours and budget still need checking.' : 'Not enough time for a 60-minute meal within this meal window. Change your start or end time.';
+      if (!fits) { unavailable.push(input.value); if (input.checked) invalid.push(input.value); }
+    });
+    var hint = $("mealAvailability");
+    hint.dataset.invalid = String(invalid.length > 0);
+    hint.textContent = invalid.length ? 'Cannot fit required ' + invalid.join(', ') + ' in your current time range. Change your start/end time or deselect the meal; requirements will not be removed automatically.' : unavailable.length ? unavailable.join(', ') + ' cannot fit your current start/end time and cannot be added. Change the time range to include a full 60-minute meal. Other meals still need travel and venue checks.' : 'All meal windows have room for 60 minutes. Allow extra time to reach a restaurant; availability is checked when you build the plan.';
+    return invalid;
+  }
+  [$("start"), $("end"), $("requiredMeals")].forEach(function (element) {
+    element.addEventListener('input', updateMealAvailability);
+    element.addEventListener('change', updateMealAvailability);
+  });
+  updateMealAvailability();
+
   function setForm(p) {
     if (!p) return;
     document.querySelectorAll('#requiredMeals input').forEach(function (x) { x.checked = (p.required_meals || []).indexOf(x.value) >= 0; });
@@ -304,6 +336,7 @@
     if (p.max_stops_per_day) $("maxStops").value = String(p.max_stops_per_day);
     $("startPlace").value = p.start_place || "";
     $("endPlace").value = p.end_place || "";
+    updateMealAvailability();
     if (Array.isArray(p.interests)) {
       Array.prototype.forEach.call(box.querySelectorAll("input"), function (x) { x.checked = p.interests.indexOf(x.value) >= 0; });
     }
@@ -683,6 +716,8 @@
   }
   async function runPlan() {
     if (!$("form").reportValidity()) return;
+    var invalidMeals = updateMealAvailability();
+    if (invalidMeals.length) { $("mealAvailability").scrollIntoView({block: "center"}); document.querySelector('#requiredMeals input:checked').focus(); return; }
     var f = readForm();
     if (!f.interests.length) { $("summary").innerHTML = '<span class="pill bad"><b>Pick at least one interest.</b></span>'; return; }
     var go = $("go"); go.disabled = true;
