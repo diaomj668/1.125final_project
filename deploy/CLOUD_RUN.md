@@ -27,6 +27,8 @@ Before public deployment, review the resource plan and explicitly authorize secr
 
 ## Verified deployment
 
-Live URL: https://massachusetts-trip-planner-687668765244.us-east1.run.app/. Revision `massachusetts-trip-planner-00001-nkr` uses the pinned image digest recorded in `evaluation/deployment.json`. The isolated managed container readiness build passed; the public homepage, actual Claude form filling, saved plans and closure recovery were verified. The public Google frontend returns 404 for `/healthz`; the container readiness probe succeeds internally, and external uptime checks should request `/`.
+Live URL: https://massachusetts-trip-planner-687668765244.us-east1.run.app/. Revision `massachusetts-trip-planner-00002-2d5` uses the pinned image digest recorded in `evaluation/deployment.json`. The isolated managed container readiness build passed; the public homepage, actual Claude form filling, saved plans and closure recovery were verified. The public Google frontend returns 404 for `/healthz`; the container readiness probe succeeds internally, and external uptime checks should request `/`.
 
 The Maps display key is not authorized for the new hostname, so the interface uses the existing OpenStreetMap catalog fallback. Google Routes calculations and Google Maps navigation links remain available.
+
+Recovery now explores up to two additional checked continuations excluding newly introduced restaurant choices when the first replacement shortens the day. It prefers retained original visits, then total visits, then lower estimated cost; no limits are relaxed and this remains a bounded search. The public Border Cafe scenario produced four stops for $67. The interface shows discarded original visits and search notes. Meal controls show 60-minute windows and flag time conflicts before planning.

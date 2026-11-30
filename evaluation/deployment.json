@@ -4,8 +4,8 @@
   "project": "ma-trip-planner-md-2026",
   "region": "us-east1",
   "service": "massachusetts-trip-planner",
-  "revision": "massachusetts-trip-planner-00001-nkr",
-  "image_digest": "sha256:3c800d45dfefe14255ce46d624971ee7eefa6987602076947606c0ef83752dc6",
+  "revision": "massachusetts-trip-planner-00002-2d5",
+  "image_digest": "sha256:e2fc70b4e415439e700a2d225f1a9e90ec2b6840e5cb1bb6dd8c3ad8cd152987",
   "temporary_url": false,
   "runtime_identity": "planner-runtime@ma-trip-planner-md-2026.iam.gserviceaccount.com",
   "secrets": "Secret Manager; dedicated runtime accessor on three named secrets",
@@ -21,7 +21,9 @@
     "Managed image readiness HTTP 200, 87554 businesses loaded",
     "Public homepage HTTP 200",
     "Browser Claude request filled form including required lunch",
-    "Cloud plan saved; closure replan preserved two completed visits and $40 spent"
+    "Cloud plan saved; closure replan preserved two completed visits and $40 spent",
+    "Meal time guidance and impossible-selection feedback verified in browser",
+    "Border Cafe closure: 4 checked stops, $67; retained Harvard Yard; recovery snapshot loaded across deployment"
   ],
   "map": "OpenStreetMap catalog fallback; Google Routes calculations and external directions links remain available"
 }
