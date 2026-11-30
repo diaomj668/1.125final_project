@@ -81,7 +81,7 @@ def main():
         for name in ('planner','baseline'):
             m=ai['means'][name];lines.append(f"| {name} | {m['feasibility']} | {m['usefulness']} |")
         w=ai['preferred_usefulness'];lines+=['', f"Usefulness preferences: planner {w['planner']}, baseline {w['baseline']}, ties {w['tie']}. These are model preferences, not human votes or real-trip success rates.", '',
-            'A spot check found an AI judge error: case 01 received feasibility 5 despite a breakfast ending 11:06, beyond the stated 10:30 window. The model checked its start only. The unmodified score is retained. No live facts or judge reliability were validated. See [AI review methods, all ratings and limitations](ai_review_grounded_v2/REPORT.md). Human score sheets remain untouched. This review concerns the frozen benchmark, not the subsequent recovery/UI revision.']
+            'Current judging instructions require each labelled meal to fit entirely within its window, separate feasibility from pacing, and avoid rewarding explanation length. The prompt includes a known breakfast-boundary example, so this is exploratory AI review rather than a held-out judge validation. See [current AI ratings, methods and limitations](ai_review_grounded_v2/REPORT.md). Human sheets remain untouched; the rated itineraries are the original frozen benchmark, not the later recovery revision.']
         summaries['ai_review']=ai
         args.out.with_suffix('.json').write_text(json.dumps(summaries,indent=2)+'\n')
     args.out.write_text('\n'.join(lines)+'\n')

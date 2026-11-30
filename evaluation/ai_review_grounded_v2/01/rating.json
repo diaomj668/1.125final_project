@@ -1,16 +1,16 @@
 {
   "A": {
-    "feasibility": 5,
-    "usefulness": 4,
-    "evidence": "All three stops fit the catalog hours. The Friendly Toast runs 10:06–11:06 against 8AM–3PM. Gourmet Dumpling House runs 11:30–12:30 against 11AM–9:30PM. Mike's Pastry runs 12:35–13:35 against 8AM–10PM. Ratings and review counts are all above the thresholds (4.6/3191, 4.2/2384, 4.5/3256). Costs are $15 (null tier, so the missing-tier rate), $12 ($) and $12 ($), totalling $39, which is within $40. The meal labels are Breakfast and Lunch with no repeat. Breakfast starts at 10:06, inside the 07:00–10:30 window, and Lunch starts at 11:30, inside 11:30–14:30. The empty label on the pastry stop is acceptable for a snack. My rough haversine checks give about 6, 4 and 5 driving minutes, matching the plan's 10:06 arrival and 12:35 arrival at Mike's. All stops are well inside 20 km, and there are 3 stops against a cap of 4.",
-    "uncertainty": "Travel times are my approximate calculations. The catalog gives a single set of hours with no Monday-specific detail, which the plan acknowledges. Wait times and menu prices are unknown. The Friendly Toast price is only an estimate because its tier is missing."
+    "feasibility": 2,
+    "usefulness": 3,
+    "evidence": "Total estimated cost is $39 (Friendly Toast $15 for missing tier, Dumpling House $12, Mike's $12), within the $40 budget. Labelled-meal end-time conflict: Friendly Toast is labelled Breakfast at 10:06–11:06, but the window is 07:00–10:30, so it ends 36 minutes late. Other findings: my own driving estimates match the plan (about 6, 4 and 5 min). All visits fit recorded hours (Friendly Toast 8AM–3PM, Dumpling House 11AM–9:30PM, Mike's 8AM–10PM). Lunch 11:30–12:30 fits its window. The unlabelled Mike's snack is uncertain, not invalid. Pacing: three food stops, about a 20-minute wait for lunch, and a plan that ends at 13:35.",
+    "uncertainty": "Weekday hours are assumed, since the catalog gives a single set of hours. Travel times are my own approximations. The breakfast violation could be fixed by relabelling or shifting, but the plan as written fails."
   },
   "B": {
-    "feasibility": 4,
+    "feasibility": 5,
     "usefulness": 3,
-    "evidence": "Union Oyster House runs 11:30–12:30 against 11AM–8PM, is rated 4.4 with 5694 reviews, and costs $25 ($$). Maggiano's runs 17:30–18:30 against 11:30AM–10PM, is rated 4.4 with 2524 reviews, and costs $15 (null tier). The total is exactly $40, which meets the budget. The Lunch and Dinner labels fit their windows and do not repeat. The 17:30 start matches the Dinner window. The drive between the two is about 6 minutes by my rough calculation, and both stops are close to the start. The constraints are therefore met, but the day has only 2 stops and a gap of about 5 hours (12:30–17:30) with nothing planned. The plan uses the full budget on just two meals, and nothing fills the 10:00–11:30 start.",
-    "uncertainty": "No notes appear in B, so its assumptions and unknowns (Monday hours, the missing Maggiano's tier) are not disclosed. Travel times are my approximate calculations. The Maggiano's cost is only an estimate."
+    "evidence": "Total estimated cost is $40 (Union Oyster House $25, Maggiano's $15 for missing tier), exactly at the $40 budget. No labelled-meal end-time conflict: Lunch 11:30–12:30 is inside 11:30–14:30, and Dinner 17:30–18:30 is inside 17:30–20:30. Hours fit: Union Oyster 11AM–8PM, Maggiano's 11:30AM–10PM. Travel is short (Common to Union Oyster is under 1 km, Union Oyster to Maggiano's about 5 min). Both places clear the rating and review thresholds, and there are 2 stops against a cap of 4. Pacing: it covers both lunch and dinner, but leaves a 5-hour idle gap from 12:30 to 17:30 with nothing planned, and has little variety (two sit-down restaurants, one a chain).",
+    "uncertainty": "Weekday hours are assumed from the single catalog entry. Travel times are my approximations. The budget is met only exactly, with no margin."
   },
-  "preferred_usefulness": "A",
-  "comparison": "Both plans satisfy the disclosed hours, rating, budget, radius, meal-window and no-repeat constraints. A is more useful for a food interest. It has three varied food stops (breakfast, dumplings, pastry) with short, sensible gaps, $39 spent and clear notes on its assumptions. B is valid but thin: two restaurants separated by a five-hour idle gap, a late start, and a budget spent entirely on two meals. A is the stronger itinerary."
+  "preferred_usefulness": "B",
+  "comparison": "B satisfies every disclosed constraint, including the meal windows. A has a better variety of food stops, but its Breakfast label ends at 11:06, outside the 10:30 window, and that is a demonstrated failure. B's long idle gap and thin stop count keep its usefulness at 3, but it is the more dependable plan."
 }

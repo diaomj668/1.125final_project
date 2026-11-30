@@ -2,15 +2,15 @@
   "A": {
     "feasibility": 2,
     "usefulness": 3,
-    "evidence": "Hours, windows and times check out. Boston Common (6AM–11:30PM) 10:03–11:03; Gourmet Dumpling House (11AM–9:30PM, $, 4.2★, 2384 reviews) 11:30–12:30; Castle Island (6:30AM–7PM) 16:00–17:00; Regina Pizzeria (11AM–9PM, $$, 4.6★) 17:30–18:30. My haversine×1.3/25 checks give about 3, 2, 14 and 15 min, matching the plan's legs. Lunch and dinner each appear once and fall in their meal windows. The budget fails under the stated rule. Both parks have null price_tier, and the prompt says missing tier = $15, but A costs them at $0. By the rule the total is 15+12+15+25 = $67 against $40, not the claimed $37. Even dropping one park gives $52. A cannot keep both outdoor stops and both meals within budget without redesign.",
-    "uncertainty": "Real park costs may be $0, but the prompt's pricing rule says otherwise. The 3.5-hour gap from 12:30 to 16:00 is unused, though the plan admits it. No live availability, waits or parking are known."
+    "evidence": "Total cost: A claims $37 by costing both parks at $0. The stated rule gives a missing price tier $15, so Boston Common $15 + Gourmet Dumpling House $12 + Castle Island $15 + Regina $25 = $67, over the $40 budget. Labelled meals: Lunch 11:30-12:30 fits 11:30-14:30. Dinner 17:30-18:30 fits 17:30-20:30. No meal-end conflicts. Other findings: my driving estimates match A's (about 3, 2, 14 and 15 min). The Regina leg gives arrival about 17:15, then a wait to 17:30. All visits fall inside the record hours (Common 6AM-11:30PM, Gourmet Dumpling House 11AM-9:30PM, Castle Island 6:30AM-7PM, Regina 11AM-9PM). Pacing: a 3.5-hour gap from 12:30 to 16:00. The plan covers both interests across 4 stops.",
+    "uncertainty": "Whether parks truly cost $0 is a policy question; I applied the stated missing-tier=$15 rule. Driving times come from my own haversine arithmetic."
   },
   "B": {
-    "feasibility": 4,
-    "usefulness": 3,
-    "evidence": "Boston Common 10:03–11:03 is open (6AM–11:30PM), costed $15 per the missing-tier rule. Cheers 11:30–12:30 is open (11AM–10PM), $$ = $25, 4.4★, 4981 reviews. The total of $40 is exactly within budget and applies the pricing rule consistently. The Common–Cheers drive is about 1 min by my estimate (unchecked). The lunch window fits and there are only 2 stops, within the 4-stop cap. B gives no notes or stated unknowns, though the notes are not part of the visible stop list.",
-    "uncertainty": "No notes were supplied. Travel times are not stated, though they look trivially short. The itinerary ends at 12:30, leaving 7.5 hours of the 10:00–20:00 window empty, so it is thin as a day trip."
+    "feasibility": 5,
+    "usefulness": 2,
+    "evidence": "Total cost: Boston Common $15 (missing tier) + Cheers $25 ($$) = $40, exactly at the $40 budget. Labelled meal: Lunch 11:30-12:30 fits 11:30-14:30, no end-time conflict. Key findings: Common to Cheers is about 0.5 km, so roughly 2 min, which fits the 11:03 to 11:30 gap. Hours are satisfied (Common 6AM-11:30PM, Cheers 11AM-10PM). Dataset ids and addresses match the catalog. Pacing: only 2 stops, and the day ends at 12:30 with 7.5 hours of the 10:00-20:00 window unused. There is one outdoors stop and one meal, no dinner, and no notes. It is a valid but thin itinerary.",
+    "uncertainty": "No notes state unknowns. Distance and driving times are my own approximate calculations."
   },
   "preferred_usefulness": "A",
-  "comparison": "B is the more constraint-faithful plan because it applies the $15 missing-tier price and stays at $40. It is a short half-day with just a park and a pub lunch. A is a fuller food-and-outdoors day with correct hours, windows and drive times, but it misstates park costs as $0 and exceeds the budget by the stated rule (about $67 vs $40). I give A a slight usefulness edge for its coverage, but it needs real cost correction and trimming."
+  "comparison": "B respects every disclosed constraint but covers little of the day. A matches the food and outdoors interests better, with 4 stops, two meals and a harbour park. However, A understates cost, which is about $67 under the stated rule against a $40 budget. I prefer A on usefulness only; A's budget breach limits its feasibility score."
 }

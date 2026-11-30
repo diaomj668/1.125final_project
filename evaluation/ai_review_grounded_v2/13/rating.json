@@ -1,16 +1,16 @@
 {
   "A": {
-    "feasibility": 4,
+    "feasibility": 5,
     "usefulness": 3,
-    "evidence": "All checks below use the stated formula. Start to Boston Common is about 0.8 km, so ceil(0.8×1.3/25×60) = 3 min, and the 10:03 arrival fits. Common to Public Garden is about 0.4 km, so 2 min, and 11:03 + 2 = 11:05 fits. Boston Common is open 6AM–11:30PM, so 10:03–11:03 fits. Boston Public Garden is open 24 hours, so 11:05–12:05 fits. Both are rated 4.7–4.8 with about 9,998 reviews. Both lack a price tier, so each is costed at the $15 default, for $30 against the $40 budget. There are 2 stops, within the 4-stop limit, and both are well inside 20 km.",
-    "uncertainty": "No notes are supplied, so the missing price tiers, the unknown actual admission and the snapshot-only hours are not disclosed. Travel times are my own approximations of the formula."
+    "evidence": "Total estimated cost is $30 (two stops at the $15 missing-tier default), within the $40 budget. There are no labelled meals, so there is no meal end-time conflict. Boston Common is 10:03–11:03, inside its 6AM–11:30PM hours. I estimate the start-to-Common drive at about 3 min and Common-to-Garden at about 2 min, so 11:05–12:05 works. The Public Garden is open 24 hours. Both stops are within 20 km, rated 4.7 and 4.8 with about 9,998 reviews, and the plan has 2 stops (max 4). Pacing and usefulness: both stops are parks about 0.4 km apart, so they feel like one area and add little variety. The day ends at 12:05, leaving about 8 hours unused. The plan has no notes about the unknown admission price.",
+    "uncertainty": "Driving times are my own estimates from catalog coordinates. Actual admission costs are unknown, and the $15 default is only an assumption."
   },
   "B": {
     "feasibility": 5,
     "usefulness": 4,
-    "evidence": "Start to Public Garden is about 1.16 km, so 4 min, and the 10:04 start fits a 24-hour site. The Garden visit ends 11:04. Garden to Arnold Arboretum is about 6.7 km straight-line, so ceil(6.65×1.3/25×60) = 21 min, which gives the stated 11:25 start. The Arboretum is open 7AM–7PM, so 11:25–12:25 fits. The Arboretum is about 7.8 km from the start, within 20 km. Ratings are 4.8 for both stops, with 9,998 and 2,881 reviews. Costs are $15 + $15 = $30 under the $40 budget. The notes explain that a third stop at the $15 default would reach $45, and they disclose that admission is unknown and hours are not live-verified.",
-    "uncertainty": "Costs rest on the missing-tier default, and the real admission is unknown. The catalog snapshot is from 2021. The 21-minute driving time is the formula's value, not a real routing result."
+    "evidence": "Total estimated cost is $30, within the $40 budget. There are no labelled meals, so there is no meal end-time conflict. The Public Garden is 10:04–11:04; I estimate the drive from the start at about 4 min and it is open 24 hours. Arnold Arboretum is 11:25–12:25 after an estimated 21 min drive (11:04+21=11:25), inside its 7AM–7PM hours. It is about 7.8 km from the start, within 20 km, and rated 4.8 with 2,881 reviews. The plan has 2 stops (max 4). Pacing and usefulness: an urban garden plus a large arboretum gives more varied outdoor experiences. The notes disclose the price-default assumption and the early end, but the day still ends at 12:25 with about 7.5 hours unused.",
+    "uncertainty": "Driving times are my own estimates, not verified routing. Admission is unknown and costed at the default. Hours come from a 2021 snapshot."
   },
   "preferred_usefulness": "B",
-  "comparison": "Both plans are feasible, and both stay within the $40 budget with two stops. That is effectively the maximum at the $15 default price. B is more useful for an outdoors request. It pairs a classic city park with a large 4.8-rated arboretum, which gives variety and a real change of scenery. A's two stops are adjacent parks, about 0.4 km apart, that largely duplicate each other. A also gives no notes about its assumptions. B's notes are transparent about the budget logic, the unknown admission and the early finish at 12:25."
+  "comparison": "Both plans are feasible under the disclosed rules, cost $30 and have no meal conflicts. B is more useful because the Arnold Arboretum adds a distinct, larger outdoor experience. A's two stops are adjacent parks, and A omits notes on unknown prices. Both leave most of the day unscheduled, though the budget justifies at most one more stop."
 }

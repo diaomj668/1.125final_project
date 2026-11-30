@@ -1,0 +1,9 @@
+{
+  "kind": "JSON escaping only; no rescoring or content changes",
+  "replacement": {
+    "before": "The \"nightlife\" stop is a tavern",
+    "after": "The \\\"nightlife\\\" stop is a tavern"
+  },
+  "raw_response_preserved": true,
+  "new_api_calls": 0
+}

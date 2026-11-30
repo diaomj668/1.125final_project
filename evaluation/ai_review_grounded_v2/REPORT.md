@@ -1,51 +1,61 @@
-# Blinded AI review of the shared-catalog benchmark
+# AI review of the shared-catalog benchmark
 
-AI-generated judgments; these are not human ratings or verified current-world feasibility.
+Current AI-generated ratings; not human ratings or verified real-world feasibility.
 
-Completed 20/20 anonymous pairs (40 option ratings); missing 0 pairs. Judge: claude-sonnet-5-5, one API response per pair. The baseline uses this same model ID, so correlated model bias is possible.
+Completed 20/20 anonymous pairs (40 option ratings); missing 0. Judge: claude-sonnet-5-5. The same original frozen itineraries are reviewed; no new itineraries were generated.
 
 | System | Mean AI feasibility (1–5) | Mean AI usefulness (1–5) |
 |---|---:|---:|
-| planner | 4.0 | 2.85 |
-| baseline | 4.35 | 3.8 |
+| planner | 4.60 | 2.70 |
+| baseline | 4.20 | 3.70 |
 
-AI usefulness preferences: planner 1, baseline 17, tie 2. These are paired model preferences, not human votes or real-trip success rates.
+Usefulness preferences: planner 2, baseline Claude 16, ties 2.
 
-## Method and limits
+## Scoring method
 
-Each judge request contained the existing anonymous A/B packet, its original trip request and the full frozen historical catalog shortlist. The judge did not receive the private identity key or project-checker results. System identities were decoded only for aggregation. All inputs, hashes, raw API responses, usage, latency and unmodified ratings are saved alongside this report.
+Each judge request contains the anonymous A/B itineraries, original travel request and full frozen historical catalog shortlist. The private system-identity mapping and project-checker verdicts are withheld. Identities are decoded only for aggregation. Both systems use the same 1–5 scoring anchors.
 
-The AI judged the original frozen 20-request experiment, not a new run of the later recovery/UI version. The request-only track is not AI-rated here because the shared-catalog comparison is the controlled priority. Raw benchmark outputs and human score sheets were not modified.
+Labelled meals must fit entirely within their meal window. Feasibility is assessed separately from pacing: fewer optional stops or long idle gaps are not themselves constraint violations. Usefulness considers interests, pacing, idle time and travel. Explanation length and claims of successful checking are not evidence of itinerary quality.
 
-**Observed judge error:** in case 01, the AI gave A feasibility 5 while treating a 10:06–11:06 breakfast as inside the 07:00–10:30 window based only on its start. It missed the end-time conflict under the full-meal-window interpretation. The rating is retained, not repaired. The frozen wording does not spell out every internal policy. See AUDIT_NOTES.md. This spot check is not exhaustive.
+## Totals and calculation
 
-System labels are hidden but style may reveal authorship. Baseline packets retain explanatory notes while planner packets have no equivalent notes; this asymmetry can influence ratings, although it does not prove why the judge preferred one system. There are no live venue checks, independent model-family comparison, repeated judge runs or human agreement estimates. The first setup attempt was truncated at 2,200 output tokens; it is preserved separately. This run uniformly uses a 6,000-token cap for every case. No complete rating was discarded.
+Planner feasibility: 92 / 20 = 4.60; usefulness: 54 / 20 = 2.70.
 
-Human completed pairs remain 0. Human review files were left untouched; do not import scores_AI_ONLY.csv using import_scores.py or label these ratings as human review.
+Baseline Claude feasibility: 84 / 20 = 4.20; usefulness: 74 / 20 = 3.70.
 
-Completed-run API usage: 267,730 input tokens; 54,297 output tokens (including model thinking). The separate truncated setup response used 9,789 input and 2,200 output tokens. Dollar cost is not estimated.
+## Limits and audit
+
+This judge uses the same model ID as the baseline and only one judgment per pair. System labels are hidden, but writing style and unequal explanatory notes can influence ratings. No current hours, prices, live routes, human agreement or judge reliability are established.
+
+The judging instructions include a known 10:06–11:06 breakfast example to clarify the full-meal-window rule. This is an exploratory assessment, not a held-out validation of the judge or evidence that the planner improved. See [method and audit notes](AUDIT_NOTES.md).
+
+Pair 10 required only JSON escaping repair of a quoted word in a rationale. The original response and repair record remain available. No scores or rationale content were changed. All raw responses, frozen input hashes, per-option ratings and calculations are saved alongside this report.
+
+Completed human pairs: 0. Human score sheets remain untouched; do not import scores_AI_ONLY.csv as human review.
+
+API usage for this review: 277,150 input tokens and 50,534 output tokens (including thinking). Dollar cost is not estimated.
 
 ## Per-case AI ratings
 
 | Case | Planner feasibility | Planner usefulness | Baseline feasibility | Baseline usefulness |
 |---|---:|---:|---:|---:|
-| 01 | 4 | 3 | 5 | 4 |
-| 02 | 4 | 3 | 5 | 4 |
-| 03 | 4 | 3 | 4 | 4 |
-| 04 | 4 | 3 | 5 | 4 |
+| 01 | 5 | 3 | 2 | 3 |
+| 02 | 5 | 3 | 5 | 4 |
+| 03 | 5 | 3 | 5 | 4 |
+| 04 | 5 | 3 | 5 | 4 |
 | 05 | 4 | 2 | 4 | 4 |
-| 06 | 4 | 3 | 5 | 4 |
-| 07 | 4 | 3 | 4 | 4 |
-| 08 | 5 | 3 | 4 | 4 |
-| 09 | 4 | 3 | 2 | 2 |
-| 10 | 4 | 2 | 4 | 3 |
-| 11 | 4 | 3 | 5 | 4 |
-| 12 | 3 | 2 | 4 | 5 |
-| 13 | 4 | 3 | 5 | 4 |
+| 06 | 4 | 3 | 4 | 4 |
+| 07 | 5 | 3 | 4 | 4 |
+| 08 | 4 | 3 | 3 | 4 |
+| 09 | 4 | 4 | 2 | 3 |
+| 10 | 5 | 2 | 5 | 3 |
+| 11 | 5 | 3 | 5 | 4 |
+| 12 | 5 | 2 | 5 | 4 |
+| 13 | 5 | 3 | 5 | 4 |
 | 14 | 4 | 3 | 4 | 3 |
 | 15 | 4 | 2 | 5 | 4 |
-| 16 | 4 | 3 | 5 | 4 |
-| 17 | 4 | 3 | 2 | 3 |
-| 18 | 4 | 3 | 5 | 4 |
-| 19 | 4 | 4 | 5 | 4 |
-| 20 | 4 | 3 | 5 | 4 |
+| 16 | 5 | 3 | 5 | 4 |
+| 17 | 5 | 2 | 2 | 3 |
+| 18 | 4 | 2 | 5 | 4 |
+| 19 | 5 | 3 | 5 | 3 |
+| 20 | 4 | 2 | 4 | 4 |

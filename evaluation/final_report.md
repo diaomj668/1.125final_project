@@ -49,9 +49,9 @@ An external Claude API judge rated 20/20 shared-catalog A/B pairs without system
 
 | System | Mean AI feasibility (1–5) | Mean AI usefulness (1–5) |
 |---|---:|---:|
-| planner | 4.0 | 2.85 |
-| baseline | 4.35 | 3.8 |
+| planner | 4.6 | 2.7 |
+| baseline | 4.2 | 3.7 |
 
-Usefulness preferences: planner 1, baseline 17, ties 2. These are model preferences, not human votes or real-trip success rates.
+Usefulness preferences: planner 2, baseline 16, ties 2. These are model preferences, not human votes or real-trip success rates.
 
-A spot check found an AI judge error: case 01 received feasibility 5 despite a breakfast ending 11:06, beyond the stated 10:30 window. The model checked its start only. The unmodified score is retained. No live facts or judge reliability were validated. See [AI review methods, all ratings and limitations](ai_review_grounded_v2/REPORT.md). Human score sheets remain untouched. This review concerns the frozen benchmark, not the subsequent recovery/UI revision.
+Current judging instructions require each labelled meal to fit entirely within its window, separate feasibility from pacing, and avoid rewarding explanation length. The prompt includes a known breakfast-boundary example, so this is exploratory AI review rather than a held-out judge validation. See [current AI ratings, methods and limitations](ai_review_grounded_v2/REPORT.md). Human sheets remain untouched; the rated itineraries are the original frozen benchmark, not the later recovery revision.

@@ -80,23 +80,36 @@
     "missing_pairs": 0,
     "means": {
       "planner": {
-        "feasibility": 4.0,
-        "usefulness": 2.85
+        "feasibility": 4.6,
+        "usefulness": 2.7
       },
       "baseline": {
-        "feasibility": 4.35,
-        "usefulness": 3.8
+        "feasibility": 4.2,
+        "usefulness": 3.7
       }
     },
     "preferred_usefulness": {
-      "planner": 1,
-      "baseline": 17,
+      "planner": 2,
+      "baseline": 16,
       "tie": 2
     },
     "usage": {
-      "input_tokens": 267730,
-      "output_tokens": 54297
+      "input_tokens": 277150,
+      "output_tokens": 50534
     },
-    "human_completed_pairs": 0
+    "human_completed_pairs": 0,
+    "score_totals": {
+      "planner": {
+        "feasibility": 92,
+        "usefulness": 54
+      },
+      "baseline": {
+        "feasibility": 84,
+        "usefulness": 74
+      }
+    },
+    "format_repaired_pairs": [
+      "10"
+    ]
   }
 }

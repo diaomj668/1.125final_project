@@ -1,99 +1,38 @@
 {
-  "created": "2026-11-30T21:59:28.278744+00:00",
+  "created": "2026-11-30T22:16:44.931360+00:00",
   "kind": "AI review; NOT HUMAN REVIEW",
-  "track": "grounded",
-  "pairs": 20,
-  "judge": "claude-sonnet-5-5",
-  "identity": "A/B mapping withheld from judge, revealed only during aggregation",
-  "checker": "No project checker outputs supplied",
+  "model": "claude-sonnet-5-5",
+  "cases": 20,
+  "method_change": "Clarified entire-meal boundaries; separated feasibility from pacing; instructed judge not to reward explanatory prose. Thus this is a revised-method rerun, not pure same-prompt sampling.",
+  "input_hashes": {
+    "01": "e758aa6fe8fc06d47536c38c262226280d74486f3f9e183967bd2d27ba006816",
+    "02": "72212a095457fa1a203e0ba6d23fd116752170b24e2856ca9a58bb0f6f797ddd",
+    "03": "d0ffe11795b5426bf6a3ad895fc6109d4f5f7a92b5f7bbc9a7e5e4a87eccebb0",
+    "04": "1ad59b1be8d8ac4e748ae13c3a3ad993b3e5a869f1d14a9b92532b21117e38aa",
+    "05": "32e8509d7b70c6198963a5797967db29bca5350ed176b28d3f99d981cc8ddc2a",
+    "06": "248bbcd61eebcfb0e77e9dce4f10a17489f91d48d4fb9715257b3bb7c94a6fe6",
+    "07": "86f5f063ac7c2f05c852c0a7f972b0cb48889635d2752a216ac4228b6feb4993",
+    "08": "b1590b911e8f6a54f0610e17018546c0ff138b1edbabad12be41ca92682c9d6f",
+    "09": "c485f2e360c19ef121dbb5dcf0a1c7d3edad267a38040f9fb54c363a8569b726",
+    "10": "9126322c7ee4a52b6c520e4f7757efd6ae9cc3e76b06684573254e9dfda57169",
+    "11": "3d30a7cd9b4dc17d3bfa008c7075b6352e386a2e467e762eb235b832a3dbf826",
+    "12": "83a12c2c1223e7775417694342b29deb996a3d0db4668bd1cbf767457ab1d6d1",
+    "13": "9146fb3b20d6d5907716efe01a1108d529456165c81d6a4a58b08152e62a224f",
+    "14": "8268f077929b1fd4ff34f6780a528abc9b171af30e416ac537b2dba0f9bc65cc",
+    "15": "b028e270e586b3442169aabe40ada41de8aebfa682abe9495834045bacf897ad",
+    "16": "ecc24d2b66f2ee9ad9eb5d7f3eff6821a13774849210d78acdba273404728599",
+    "17": "ac7988a235d364c4d1046b51a6d20131d0bc1fe3b5e6eda138adbbd9c0eec818",
+    "18": "11808456d0713f4b514cbfc6a50399600fd66b0377d84c71e4b435639dd6e645",
+    "19": "83e46dba4021ef95b1868c77df848bba9f8cfa4012053c6b74ef2f4e983972a4",
+    "20": "87b822b1a3798dc7012459730258e39681ab86bfae594212d4e0390f2d10648e"
+  },
+  "published_as": "evaluation/ai_review_grounded_v2",
+  "identity": "A/B mapping withheld from judge; decoded for aggregation",
+  "checker": "Project-checker verdicts and target scores were not supplied",
   "limitations": [
     "Same model as baseline; correlated model bias possible",
-    "Single judgment per pair; no agreement or response-variability estimate",
-    "Historical catalog evidence only; no live venue verification",
-    "Original frozen benchmark, not a new evaluation of subsequent recovery/UI changes"
-  ],
-  "human_scores_untouched": true,
-  "system_sha256": "57a4380c0224b7f983d74946f423fb4be459cb7f056a55b89b8d0b2d3ebf685e",
-  "inputs": [
-    {
-      "case": "01",
-      "sha256": "7683c02abc895b11cb4c79deacc74733cbe0fe1471ce66278621791d67feb80c"
-    },
-    {
-      "case": "02",
-      "sha256": "1bf204368a08d5d06a79dc5d0f978b774cf2e23d99abedc737782eb77126302c"
-    },
-    {
-      "case": "03",
-      "sha256": "f510f243bf2280935596852930563a01262765db3cd5f32f199dcaf2442d1c2f"
-    },
-    {
-      "case": "04",
-      "sha256": "51c6149a955b35989aa4fbf6f1c6e48079c33a0883b1ce5a6dafc5b0c69031ab"
-    },
-    {
-      "case": "05",
-      "sha256": "78526bd70563ac8c02083496f7f223ae8de94c6e23384afd665867b72d8cd4ae"
-    },
-    {
-      "case": "06",
-      "sha256": "04df8d28e133f3e89c0dcfb48e46811ff3c5647a750fdf3b72d0803e4892d63a"
-    },
-    {
-      "case": "07",
-      "sha256": "bf10e33c8881aff597b9d72ad30705164a8caca6836f28abe3b2f7b7fa8a1482"
-    },
-    {
-      "case": "08",
-      "sha256": "f14362c021cb17adb9ca19ad140216207b4fe76d015755880d693ea4dbb42a75"
-    },
-    {
-      "case": "09",
-      "sha256": "9a31af5917c85ae1406d3f0708d15ebf5ea77096ee413edc0bf134a260e510e5"
-    },
-    {
-      "case": "10",
-      "sha256": "baae483694800ce453dee97efc8f9533fef3174901a89ec98f9bcde49e786d84"
-    },
-    {
-      "case": "11",
-      "sha256": "a6f4c8d9b525b263eb23bf1caef84861e448f901b9543aa9fa9483bef2178985"
-    },
-    {
-      "case": "12",
-      "sha256": "55880faefb35b638b8fa5eb3d175599918f3b269929d6e3cf20ed68e88323331"
-    },
-    {
-      "case": "13",
-      "sha256": "28d460fea7f64949c60ead5e594897db18aaeca898ec4e2f929cdacacff14a37"
-    },
-    {
-      "case": "14",
-      "sha256": "a5b9ea7657a8eb67979a86794c0f72db156899c9ea50c7c1959af5e49c1e09d3"
-    },
-    {
-      "case": "15",
-      "sha256": "76f1ae34459cc46d5af13de200a8c52b544eb081b65387817cd96bb637fbe34f"
-    },
-    {
-      "case": "16",
-      "sha256": "45948bc6643018946ffe9fa7dd65d1f77d77c0ff55f4517847b10a6a9e56483c"
-    },
-    {
-      "case": "17",
-      "sha256": "735b18a7a0ed5f780cea6747836729daf2198b41f9bc527722e3f26e7ba9be86"
-    },
-    {
-      "case": "18",
-      "sha256": "dee1d2e90244d385903cf0b124a085237c6f62da0009646711e6e81cc7b0b956"
-    },
-    {
-      "case": "19",
-      "sha256": "a88bbce94031799a1b0b4f1a58417d1fa0cfb8111fbe99d46696683b7d6dd4fe"
-    },
-    {
-      "case": "20",
-      "sha256": "81353f9d953c19880c2873b479e8dab4cb1f80acc97bff15126eefdfea2a4747"
-    }
+    "Historical catalog only; no live verification",
+    "Judge instructions contain a known meal-window example; not a held-out judge validation",
+    "Original frozen itineraries, not a new run of the latest planner"
   ]
 }
