@@ -628,7 +628,9 @@
       ' · Current time ' + esc(r.current_time) + ' · Completed ' + r.completed_count + ' · Estimated spent $' + r.spent_estimate + ' · Remaining place budget $' + r.remaining_budget + '</p>' +
       '<p><b>Original:</b> ' + esc(visits(r.before)) + '</p><p><b>Checker findings:</b> ' +
       esc(r.checker_findings.map(function (v) { return '[' + v.rule + '] ' + v.message; }).join('; ') || 'Original suffix still passes; revised using reported state.') +
-      '</p><p><b>Revised:</b> ' + esc(visits(r.after)) + '</p></section>';
+      '</p><p><b>Revised:</b> ' + esc(visits(r.after)) + '</p>' +
+      (r.search_notes || []).map(function (note) { return '<p>' + esc(note) + '</p>'; }).join('') +
+      (r.removed_places && r.removed_places.length ? '<p><b>Other original stops not retained:</b> ' + esc(r.removed_places.join(', ')) + '. Revised estimated place cost: $' + esc(r.revised_cost) + '. The remaining day was rebuilt under the original budget, hours and deadline. This bounded search does not prove a longer plan is impossible.</p>' : '') + '</section>';
   }
   function render(data) {
     activePlan = data;

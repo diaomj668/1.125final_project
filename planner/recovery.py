@@ -1,5 +1,5 @@
 """User-reported disruptions; completed stops are immutable, costs are estimates."""
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, replace, field
 import math
 
 from .agent import PlanResult, plan_with_checks
@@ -17,6 +17,7 @@ class Recovery:
     current: tuple
     spent: float
     status: str
+    search_notes: list = field(default_factory=list)
 
 
 def replan_remaining(itinerary, businesses, catalog, *, completed_count, now,
@@ -53,8 +54,28 @@ def replan_remaining(itinerary, businesses, catalog, *, completed_count, now,
                         completed_meals=tuple(set(req.completed_meals) | {s.meal for s in completed if s.meal}))
     before = check_itinerary(Itinerary(remaining, previous), catalog, router)
     excluded = set(exclude) | closed | {s.business.gmap_id for s in completed}
+    search_notes = []
     if previous:
         result = plan_with_checks(businesses, catalog, remaining, initial_exclude=frozenset(excluded), router=router)
+        # A popular expensive replacement can crowd out the rest of the day.
+        # Explore at most two restaurant exclusions; keep only checker-approved
+        # alternatives, preferring retained original visits, then visit count.
+        preferred = {s.business.gmap_id for s in previous} - closed
+        def rank(candidate):
+            if candidate.itinerary is None: return (-1, -1, 0)
+            stops = candidate.itinerary.stops
+            return (sum(s.business.gmap_id in preferred for s in stops), len(stops), -sum(s.cost for s in stops))
+        branch = result
+        trial_excluded = set(excluded)
+        for _ in range(2):
+            if result.itinerary is None or len(result.itinerary.stops) >= len(previous): break
+            choices = [s for s in branch.itinerary.stops if s.interest == "food" and s.business.gmap_id not in preferred] if branch.itinerary else []
+            if not choices: break
+            expensive = max(choices, key=lambda s: (s.cost, s.business.gmap_id))
+            trial_excluded.add(expensive.business.gmap_id)
+            branch = plan_with_checks(businesses, catalog, remaining, initial_exclude=frozenset(trial_excluded), router=router)
+            search_notes.append(f"Tested another continuation without {expensive.business.name} (${expensive.cost:g} estimated).")
+            if rank(branch) > rank(result): result = branch
     else:
         result = PlanResult(None, [], frozenset(excluded))
     # An empty suffix is a valid finished day only if every remaining obligation,
@@ -68,4 +89,4 @@ def replan_remaining(itinerary, businesses, catalog, *, completed_count, now,
         result = PlanResult(None if violations else Itinerary(remaining, []),
                             [{"attempt": 1, "stops": 0, "violations": violations}], frozenset(excluded))
     return Recovery(result, remaining, before, completed, previous, current, spent,
-                    "replanned" if result.itinerary is not None and previous else "finished" if result.itinerary is not None else "no_checked_plan")
+                    "replanned" if result.itinerary is not None and previous else "finished" if result.itinerary is not None else "no_checked_plan", search_notes)

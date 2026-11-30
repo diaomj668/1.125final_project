@@ -37,6 +37,22 @@ class RecoveryTests(unittest.TestCase):
         self.assertFalse(check_itinerary(r.result.itinerary, self.catalog, self.router))
         self.assertEqual(sum(s.meal == "Lunch" for s in r.completed+r.result.itinerary.stops), 1)
 
+    def test_expensive_replacement_does_not_unnecessarily_drop_later_visits(self):
+        req = replace(self.req, budget=70)
+        original = plan_with_checks(self.bs, self.catalog, req, router=self.router).itinerary
+        closed = next(s.business.gmap_id for s in original.stops if s.meal == "Lunch")
+        expensive = replace(self.bs[3], gmap_id="expensive", name="Expensive replacement", price="$$$", n_reviews=100000)
+        bs = self.bs + [expensive]
+        catalog = {b.gmap_id: b for b in bs}
+        first = plan_with_checks(bs, catalog, replace(req, unavailable_ids=frozenset([closed])), router=self.router)
+        self.assertIn("expensive", {s.business.gmap_id for s in first.itinerary.stops})
+        r = replan_remaining(original, bs, catalog, completed_count=0, now=req.start_min, closed_ids=[closed], router=self.router)
+        self.assertGreater(len(r.result.itinerary.stops), len(first.itinerary.stops))
+        self.assertNotIn("expensive", {s.business.gmap_id for s in r.result.itinerary.stops})
+        self.assertTrue(r.search_notes)
+        self.assertFalse(check_itinerary(r.result.itinerary, catalog, self.router))
+        self.assertLessEqual(sum(s.cost for s in r.result.itinerary.stops), req.budget)
+
     def test_late_start_catches_old_times_and_reschedules(self):
         r = replan_remaining(self.it, self.bs, self.catalog, completed_count=0,
                              now=12*60, router=self.router)

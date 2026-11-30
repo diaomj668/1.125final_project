@@ -472,6 +472,9 @@ class App:
                 "before": prior["stops"],
                 "checker_findings": [{"rule": v.rule, "message": v.message} for v in recovery.before_violations],
                 "after": revised["stops"],
+                "search_notes": recovery.search_notes,
+                "removed_places": [s["name"] for s in prior["stops"][count:] if s["dataset_id"] not in {x["dataset_id"] for x in revised["stops"]} and s["dataset_id"] not in closed],
+                "revised_cost": sum(s["cost"] for s in revised["stops"]),
                 "message": "Replacement suffix passed dataset checks; original deadline, city, mode and estimated budget retained." if recovery.status == "replanned" else "All visits completed; remaining obligations checked." if recovery.status == "finished" else "No checked continuation found by bounded search. Completed visits retained; no limits were relaxed. Try an explicit change to the request.",
             }
             old_payload["recovery"] = report
