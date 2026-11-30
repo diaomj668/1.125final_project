@@ -6,6 +6,7 @@
 <title>Massachusetts Trip Planner</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
+  [hidden] { display: none !important; }
   :root {
     --ink: #17203d; --muted: #667085; --line: #e4e7ef; --bg: #f5f6fa;
     --card: #ffffff; --accent: #0d7377; --accent-2: #e8a33d; --accent-soft: #e6f4f2;
@@ -72,6 +73,16 @@
   .chip input:checked + span { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
   .chip input:checked + span::before { background: var(--accent); }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .routing-notice { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .google-attribution { font-family: Arial, sans-serif; font-style: normal; font-weight: 400; font-size: 14px; letter-spacing: normal; white-space: nowrap; color: #5e5e5e; flex: 0 0 auto; }
+  .stop { cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+  .stop.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow); }
+  button.num { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+  button.stop-name { display: block; border: 0; padding: 0; background: transparent; text-align: left; font-family: inherit; cursor: pointer; color: inherit; }
+  button.stop-name:hover { color: var(--accent); text-decoration: underline; }
+  .stop button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .map-place-info { max-width: 240px; color: #18213d; font: 14px/1.5 system-ui, sans-serif; }
+  .map-place-info strong { display: block; margin-bottom: 4px; }
   .hint { font-size: 13px; color: var(--muted); }
   button.go, button.send { font: inherit; font-weight: 650; color: #fff; background: var(--accent); border: none; border-radius: 10px;
               padding: 11px 22px; cursor: pointer; box-shadow: 0 6px 16px rgba(13,115,119,.28); }
@@ -156,7 +167,10 @@
       <label class="field">End place (optional)
         <input id="endPlace" type="text" placeholder="no fixed end">
       </label>
-      <label class="field">First day
+      <label class="field">Stay within city (optional)
+        <input id="scopeCity" type="text" placeholder="e.g. Salem">
+      </label>
+      <label class="field" hidden>First day
         <select id="day"></select>
       </label>
       <label class="field">Days
@@ -167,6 +181,15 @@
       </label>
     </div>
     <div class="row">
+      <label class="field">Travel mode
+        <select id="travelMode"><option value="walking">Walking</option><option value="driving">Driving</option><option value="transit">Public transit</option></select>
+      </label>
+      <label class="field">Departure date
+        <input id="tripDate" type="date" required><span id="dateWeekday" class="hint"></span>
+      </label>
+      <label class="field" id="parkingField" hidden>Parking / walking buffer per leg (min)
+        <input id="parkingBuffer" type="number" min="0" max="60" value="5">
+      </label>
       <label class="field">Start time
         <input id="start" type="time" value="10:00">
       </label>
@@ -174,7 +197,7 @@
         <input id="end" type="time" value="20:00">
       </label>
       <label class="field">Max stops per day
-        <select id="maxStops"><option>2</option><option>3</option><option selected>4</option><option>5</option></select>
+        <select id="maxStops"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select>
       </label>
     </div>
     <div>
@@ -182,7 +205,7 @@
       <div class="chips" id="interests"></div>
     </div>
     <div class="actions">
-      <span class="hint">Road driving times (OpenStreetMap). Places start in Boston by default; any Massachusetts place can be a start or end.</span>
+      <span class="hint">Travel times are from the previous stop. Public transit uses your departure date. Click a place to locate it on the map. Dashed lines show visit order.</span>
       <button class="go" id="go" type="submit">Build plan</button>
     </div>
   </form>
@@ -191,10 +214,10 @@
 
   <div class="grid">
     <section id="result" aria-live="polite"></section>
-    <aside class="map-col"><div id="map" role="region" aria-label="Map of the planned stops"></div></aside>
+    <aside class="map-col"><div id="map" role="region" aria-label="Map of the planned stops"></div><p id="mapStatus" class="hint" role="status">Dashed lines show visit order, not roads.</p></aside>
   </div>
 
-  <p class="foot">Data: Google Local business records (Massachusetts), snapshot September 2021. Prices are estimates. Map © OpenStreetMap contributors.</p>
+  <p class="foot">Data: Google Local business records (Massachusetts), snapshot September 2021. Prices and opening hours are from the dataset, not live verification. Transport and parking costs are excluded. Each day starts at the same starting place. Map attribution appears inside the map. <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -222,9 +245,40 @@
     box.appendChild(l);
   });
 
+  function updateTravelMode() {
+    $("parkingField").hidden = $("travelMode").value !== "driving";
+  }
+  $("travelMode").addEventListener("change", updateTravelMode);
+  updateTravelMode();
+
+  function massachusettsToday() {
+    var parts = new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"}).formatToParts(new Date());
+    var values = {}; parts.forEach(function (p) { values[p.type] = p.value; });
+    return values.year + "-" + values.month + "-" + values.day;
+  }
+  function nextWeekday(day) {
+    var date = new Date(massachusettsToday() + "T12:00:00");
+    var current = (date.getDay() + 6) % 7;
+    date.setDate(date.getDate() + (DAYS.indexOf(day) - current + 7) % 7);
+    return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+  }
+  function syncDate() {
+    if (!$("tripDate").value) return;
+    var date = new Date($("tripDate").value + "T12:00:00");
+    daySel.value = DAYS[(date.getDay() + 6) % 7];
+    $("dateWeekday").textContent = daySel.value;
+  }
+  $("tripDate").value = nextWeekday("Saturday");
+  $("tripDate").addEventListener("change", syncDate);
+  syncDate();
+
   function setForm(p) {
     if (!p) return;
-    if (p.first_day && DAYS.indexOf(p.first_day) >= 0) daySel.value = p.first_day;
+    $("scopeCity").value = p.destination_city || "";
+    if (p.travel_mode) { $("travelMode").value = p.travel_mode; updateTravelMode(); }
+    if (p.trip_date) $("tripDate").value = p.trip_date;
+    else if (p.first_day && DAYS.indexOf(p.first_day) >= 0) $("tripDate").value = nextWeekday(p.first_day);
+    syncDate();
     if (p.days) nSel.value = String(p.days);
     if (p.budget_per_day != null) $("budget").value = p.budget_per_day;
     if (p.start_time) $("start").value = p.start_time;
@@ -240,6 +294,7 @@
   function readForm() {
     var interests = Array.prototype.map.call(box.querySelectorAll("input:checked"), function (x) { return x.value; });
     return {
+      destination_city: $("scopeCity").value.trim(), travel_mode: $("travelMode").value, trip_date: $("tripDate").value, parking_buffer_min: parseInt($("parkingBuffer").value, 10),
       day: daySel.value, days: parseInt(nSel.value, 10), interests: interests,
       budget: parseFloat($("budget").value) || 0, start_time: $("start").value, end_time: $("end").value,
       max_stops: parseInt($("maxStops").value, 10), start_place: $("startPlace").value.trim(), end_place: $("endPlace").value.trim()
@@ -286,7 +341,128 @@
   });
 
   // ---- Map ----
-  var map = null, layer = null;
+  var map = null, layer = null, googleMap = null, googleOverlays = [], googleLoader = null;
+  var latestMapData = null;
+  var stopMarkers = {}, selectedStop = null, pendingStop = null, stopInfoWindow = null;
+  function selectStop(number) {
+    selectedStop = String(number);
+    document.querySelectorAll(".stop[data-stop]").forEach(function (card) {
+      var active = card.getAttribute("data-stop") === selectedStop;
+      card.classList.toggle("is-selected", active);
+      card.querySelectorAll("button[data-map-focus]").forEach(function (button) { button.setAttribute("aria-pressed", String(active)); });
+    });
+    var entry = stopMarkers[selectedStop];
+    if (!entry) { pendingStop = selectedStop; return; }
+    pendingStop = null;
+    Object.keys(stopMarkers).forEach(function (key) {
+      var item = stopMarkers[key], active = key === selectedStop;
+      if (item.pin) {
+        item.pin.style.transform = active ? "scale(1.22)" : "";
+        item.pin.style.boxShadow = active ? "0 0 0 5px rgba(13,115,119,.25),0 4px 12px #0003" : "";
+        item.marker.zIndex = active ? 1000 : 0;
+      }
+    });
+    if (entry.google) {
+      googleMap.panTo({lat: entry.stop.lat, lng: entry.stop.lon});
+      googleMap.setZoom(Math.max(googleMap.getZoom() || 0, 17));
+      if (!stopInfoWindow) stopInfoWindow = new google.maps.InfoWindow();
+      var content = document.createElement("div"); content.className = "map-place-info";
+      var name = document.createElement("strong"); name.textContent = number + ". " + entry.stop.name;
+      var address = document.createElement("div"); address.textContent = entry.stop.address;
+      var visit = document.createElement("div"); visit.textContent = entry.day + " · " + entry.stop.start + "–" + entry.stop.end;
+      content.append(name, address, visit);
+      stopInfoWindow.setContent(content);
+      stopInfoWindow.open({map: googleMap, anchor: entry.marker, shouldFocus: false});
+    } else if (map) {
+      map.setView([entry.stop.lat, entry.stop.lon], Math.max(map.getZoom(), 17));
+      entry.marker.openPopup();
+    }
+    $("mapStatus").textContent = "Selected stop " + number + ": " + entry.stop.name;
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      document.querySelector(".map-col").scrollIntoView({behavior: "smooth", block: "start"});
+    }
+  }
+  $("result").addEventListener("click", function (event) {
+    if (event.target.closest("a, summary, details")) return;
+    var card = event.target.closest(".stop[data-stop]");
+    if (card) selectStop(card.getAttribute("data-stop"));
+  });
+  function loadGoogleMap() {
+    if (googleLoader) return googleLoader;
+    googleLoader = (async function () {
+      var response = await fetch("/api/map-config");
+      if (!response.ok) throw new Error("Map configuration unavailable.");
+      var config = await response.json();
+      if (!config.browser_key) throw new Error("Google map display key is not configured yet.");
+      await new Promise(function (resolve, reject) {
+        window.tripPlannerGoogleReady = resolve;
+        window.gm_authFailure = function () { reject(new Error("Google Maps rejected the display key. Check Maps JavaScript API and website restrictions.")); showMapError("Google Maps authorization failed. Check the map key's website restrictions and API access."); };
+        var script = document.createElement("script");
+        script.src = "https://maps.googleapis.com/maps/api/js?key=" + encodeURIComponent(config.browser_key) + "&loading=async&libraries=marker&callback=tripPlannerGoogleReady&v=weekly&language=en&region=US";
+        script.async = true;
+        script.onerror = function () { reject(new Error("Google Maps could not load. Check your connection.")); };
+        document.head.appendChild(script);
+      });
+    })();
+    return googleLoader;
+  }
+  function showMapError(message) {
+    document.querySelector(".map-col").hidden = false;
+    $("mapStatus").textContent = message;
+  }
+  async function drawGoogleMap(data) {
+    latestMapData = data;
+    document.querySelector(".map-col").hidden = false;
+    document.querySelector(".grid").style.gridTemplateColumns = "";
+    $("mapStatus").textContent = "Loading Google Maps…";
+    try {
+      await loadGoogleMap();
+      if (latestMapData !== data) return;
+      if (map) { map.remove(); map = null; layer = null; }
+      if (!googleMap) {
+        $("map").innerHTML = "";
+        googleMap = new google.maps.Map($("map"), {center: {lat: data.start.lat, lng: data.start.lon}, zoom: 13, mapId: "DEMO_MAP_ID", gestureHandling: "cooperative", streetViewControl: false});
+      }
+      googleOverlays.forEach(function (item) { if (item.setMap) item.setMap(null); else item.map = null; });
+      googleOverlays = [];
+      stopMarkers = {};
+      if (stopInfoWindow) stopInfoWindow.close();
+      var bounds = new google.maps.LatLngBounds();
+      function marker(point, label, title, color) {
+        var position = {lat: point.lat, lng: point.lon};
+        var pin = document.createElement("div");
+        pin.className = "pin"; pin.textContent = label; pin.style.background = color;
+        var item = new google.maps.marker.AdvancedMarkerElement({map: googleMap, position: position, title: title, content: pin});
+        googleOverlays.push(item); bounds.extend(position);
+        return {marker: item, pin: pin};
+      }
+      marker(data.start, "S", "Start: " + data.start.label, "#e8a33d");
+      if (data.end) marker(data.end, "E", "End: " + data.end.label, "#e8a33d");
+      var n = 0;
+      data.days.forEach(function (day, di) {
+        if (!day.stops.length) return;
+        var color = DAY_COLORS[di % 7];
+        var path = [{lat: data.start.lat, lng: data.start.lon}];
+        day.stops.forEach(function (stop) {
+          n += 1;
+          var number = String(n);
+          var entry = marker(stop, number, n + ". " + stop.name + " · " + day.day + " " + stop.start + "–" + stop.end, color);
+          entry.google = true; entry.stop = stop; entry.day = day.day;
+          stopMarkers[number] = entry;
+          entry.marker.addListener("click", function () { selectStop(number); });
+          path.push({lat: stop.lat, lng: stop.lon});
+        });
+        if (data.end) path.push({lat: data.end.lat, lng: data.end.lon});
+        googleOverlays.push(new google.maps.Polyline({map: googleMap, path: path, strokeOpacity: 0, icons: [{icon: {path: "M 0,-1 0,1", strokeColor: color, strokeOpacity: 0.75, scale: 2}, offset: "0", repeat: "12px"}]}));
+      });
+      googleMap.fitBounds(bounds, 40);
+      google.maps.event.addListenerOnce(googleMap, "idle", function () { if (googleMap.getZoom() > 16) googleMap.setZoom(16); });
+      if (pendingStop) selectStop(pendingStop);
+      else $("mapStatus").textContent = "Click a stop card to locate it. Google Maps · numbered stops. Dashed lines show visit order, not road routes. Open a leg's route link for navigation.";
+    } catch (error) {
+      showMapError(error.message);
+    }
+  }
   function initMap() {
     if (typeof L === "undefined") return;
     map = L.map("map", { scrollWheelZoom: false }).setView([42.3601, -71.0589], 12);
@@ -296,8 +472,12 @@
     layer = L.layerGroup().addTo(map);
   }
   function drawMap(data) {
+    if (data.uses_google || googleMap) { drawGoogleMap(data); return; }
+    document.querySelector(".map-col").hidden = false;
+    document.querySelector(".grid").style.gridTemplateColumns = "";
     if (!map) return;
     layer.clearLayers();
+    stopMarkers = {};
     var all = [];
     function dot(ll, label, tip) {
       L.marker(ll, { icon: L.divIcon({ className: "", html: '<div class="pin dim">' + label + "</div>",
@@ -314,10 +494,13 @@
       d.stops.forEach(function (s) {
         n += 1;
         var ll = [s.lat, s.lon]; pts.push(ll); all.push(ll);
-        L.marker(ll, { icon: L.divIcon({ className: "", html: '<div class="pin" style="background:' + DAY_COLORS[di % 7] + '">' + n + "</div>",
+        var stopMarker = L.marker(ll, { icon: L.divIcon({ className: "", html: '<div class="pin" style="background:' + DAY_COLORS[di % 7] + '">' + n + "</div>",
           iconSize: [30, 30], iconAnchor: [15, 15] }) })
           .bindTooltip(n + ". " + s.name + " · " + d.day + " " + s.start + "–" + s.end, { direction: "top", offset: [0, -14] })
           .addTo(layer);
+        stopMarker.bindPopup('<strong>' + n + '. ' + esc(s.name) + '</strong><br>' + esc(s.address));
+        stopMarkers[String(n)] = {marker: stopMarker, stop: s, day: d.day};
+        (function (number) { stopMarker.on("click", function () { selectStop(number); }); })(String(n));
       });
       if (data.end) pts.push([data.end.lat, data.end.lon]);
       L.polyline(pts, { color: DAY_COLORS[di % 7], weight: 4, opacity: 0.7, dashArray: "6 8" }).addTo(layer);
@@ -338,54 +521,86 @@
   }
 
   function render(data) {
+    selectedStop = null; pendingStop = null; stopMarkers = {};
+    if (stopInfoWindow) stopInfoWindow.close();
     var planned = data.days.filter(function (d) { return d.planned; });
     var stopCount = 0;
     data.days.forEach(function (d) { stopCount += d.stops.length; });
     var warn = data.road_routing_offline ? '<span class="pill"><b>Straight-line times</b> (road server unreachable)</span>' : "";
     $("summary").innerHTML =
-      (planned.length === data.days.length ? '<span class="pill ok"><b>✓ Checked trip</b></span>' :
+      (planned.length === data.days.length ? '<span class="pill ok"><b>✓ Dataset checks passed</b></span>' :
         '<span class="pill bad"><b>' + (data.days.length - planned.length) + '</b> day(s) without a checked plan</span>') +
       '<span class="pill"><b>' + data.days.length + '</b> day' + (data.days.length === 1 ? "" : "s") + '</span>' +
       '<span class="pill"><b>' + stopCount + '</b> stops</span>' +
       '<span class="pill"><b>$' + Math.round(data.total_cost) + '</b> total · budget $' + data.budget_per_day + ' per day</span>' + warn;
 
+    $("summary").innerHTML += '<span class="pill"><b>' + esc(cap(data.travel_mode)) + '</b> · ' + esc(data.trip_date) + '</span>';
+    if (data.scope_city) $("summary").innerHTML += '<span class="pill"><b>' + esc(data.scope_city) + ' only</b></span>';
+    if (data.max_leg_min) $("summary").innerHTML += '<span class="pill">Up to ' + data.max_leg_min + ' min walking per stop leg</span>';
+    var recommendationNotice = '<p class="hint">Recommended within your selected area using review popularity, rating, visitor relevance and distance; minimum 4.0 stars. Only dataset places that fit your interests, recorded hours and budget are selected. Review counts are from the September 2021 snapshot, not live visitor counts. Meals, when selected and feasible, are scheduled in breakfast (7–10:30), lunch (11:30–14:30), and dinner (17:30–20:30) windows; max stops and budget may limit meals.</p>';
+    var routingNotice = '<p class="hint">' + (data.routing_notes || []).map(esc).join(' ') + '</p>';
+    if (data.uses_google) {
+      var modeNote = data.travel_mode === "walking" ? "Walking routes may be missing sidewalks or pedestrian paths." : data.travel_mode === "driving" ? "No live traffic. Includes " + data.parking_buffer_min + " min buffer per leg." : "Transit times use your trip date and each leg's departure time.";
+      routingNotice += '<div class="routing-notice"><span class="google-attribution" translate="no">Google Maps</span><span>Travel times · ' + esc(modeNote) + '</span></div>';
+    }
     var num = 0;
     $("result").innerHTML = data.days.map(function (d, di) {
       var color = DAY_COLORS[di % 7];
       var head = '<div class="day-head"><span class="day-dot" style="background:' + color + '"></span><b>Day ' + (di + 1) +
-        '</b> · ' + esc(d.day) + '</div>';
+        '</b> · ' + esc(d.day) + ' · Travel ' + d.travel_total_min + ' min · Waiting ' + d.waiting_total_min + ' min</div>';
       var log = '<details class="log"><summary>Checker log for ' + esc(d.day) + '</summary><pre class="log">' +
         esc(attemptLog(d.attempts)) + "</pre></details>";
       if (!d.stops.length) {
         return '<section class="day">' + head + '<div class="panel empty">No checked plan for ' + esc(d.day) +
           '. Try more interests, a bigger budget, or a later end time.</div>' + log + "</section>";
       }
-      var cards = d.stops.map(function (s) {
+      var prevPoint = data.start;
+      var cards = d.stops.map(function (s, si) {
+        var origin = prevPoint;
+        var routeLink = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(origin.lat + "," + origin.lon) + "&destination=" + encodeURIComponent(s.lat + "," + s.lon) + "&travelmode=" + data.travel_mode;
+        prevPoint = s;
+        var from = si === 0 ? "start" : "previous stop";
         num += 1;
-        var travel = s.travel_min + " min" + (s.travel_source === "road" ? "" : " (est.)");
-        return '<article class="panel stop"><div class="num" style="background:' + color + '">' + num + '</div><div>' +
-          '<div class="stop-top"><span class="time">' + s.start + " – " + s.end + '</span><span class="tag">' + esc(s.interest) + "</span></div>" +
-          '<div class="stop-name">' + esc(s.name) + "</div>" +
+        var travel = "~" + s.travel_min + " min";
+        var sourceLabel = s.travel_source === "google" ? "Google Routes" : s.travel_source === "road" ? "OSRM · no live traffic" : s.travel_source === "walking-estimate" ? "Distance estimate · not a walking route" : "Distance estimate";
+        return '<article class="panel stop" data-stop="' + num + '"><button type="button" class="num" data-map-focus aria-pressed="false" aria-label="Show stop ' + num + ' on map" style="background:' + color + '">' + num + '</button><div>' +
+          '<div class="stop-top"><span class="time">' + s.start + " – " + s.end + '</span><span class="tag">' + esc(s.meal || s.interest) + "</span></div>" +
+          '<button type="button" class="stop-name" data-map-focus aria-pressed="false" aria-label="Show ' + esc(s.name) + ' on map">' + esc(s.name) + '</button>' +
+          '<div class="hint">' + esc(s.recommendation_reason || '') + '</div>' +
           '<div class="meta"><div>' + esc(s.address) + "</div>" +
-          "<div>★ " + s.rating + " · " + s.reviews + " reviews · Hours " + esc(s.hours) + "</div>" +
+          "<div>★ " + s.rating + " · " + s.reviews + " reviews · Recorded hours (2021): " + esc(s.hours) + "</div>" +
           '<div><a href="' + esc(s.url) + '" target="_blank" rel="noopener">Google Maps record →</a></div></div>' +
-          '<div class="stats"><div class="stat"><small>Travel</small><b>' + travel + '</b></div>' +
-          '<div class="stat"><small>Est. cost</small><b>$' + s.cost + '</b></div>' +
+          '<div class="hint">From ' + from + ': ' + esc(sourceLabel) + (data.travel_mode === 'driving' ? ' · includes ' + data.parking_buffer_min + ' min buffer' : '') + ' · <a target="_blank" rel="noopener" href="' + esc(routeLink) + '">Check route in Google Maps</a></div>' +
+          '<div class="stats"><div class="stat"><small>' + esc(cap(data.travel_mode)) + '</small><b>' + travel + '</b></div>' +
+          '<div class="stat"><small>Est. place cost</small><b>$' + s.cost + '</b></div>' +
           '<div class="stat"><small>Visit</small><b>' + (s.end_min - s.start_min) + ' min</b></div></div>' +
           "</div></article>";
       }).join("");
       var dayCost = d.stops.reduce(function (t, s) { return t + s.cost; }, 0);
       return '<section class="day">' + head + '<div class="timeline">' + cards + "</div>" +
+        (d.end_leg ? '<div class="panel empty">To ' + esc(data.end.label) + ': ~' + d.end_leg.travel_min + ' min ' + esc(data.travel_mode) + ' · arrival ' + esc(d.end_leg.arrival) + '</div>' : '') +
         '<div class="total"><span>Day total</span><span>$' + Math.round(dayCost) + " of $" + data.budget_per_day + "</span></div>" + log + "</section>";
     }).join("");
+    $("result").insertAdjacentHTML("afterbegin", recommendationNotice + routingNotice);
     drawMap(data);
   }
 
+  function clearPlan() {
+    latestMapData = null; stopMarkers = {}; selectedStop = null; pendingStop = null;
+    if (stopInfoWindow) stopInfoWindow.close();
+    googleOverlays.forEach(function (item) { if (item.setMap) item.setMap(null); else item.map = null; });
+    googleOverlays = [];
+    if (layer) layer.clearLayers();
+    $("result").innerHTML = "";
+    $("mapStatus").textContent = "Build a plan to display its stops.";
+  }
   async function runPlan() {
+    if (!$("form").reportValidity()) return;
     var f = readForm();
     if (!f.interests.length) { $("summary").innerHTML = '<span class="pill bad"><b>Pick at least one interest.</b></span>'; return; }
     var go = $("go"); go.disabled = true;
-    $("summary").innerHTML = '<span class="pill"><b>Planning… looking up road times</b></span>';
+    clearPlan();
+    $("summary").innerHTML = '<span class="pill"><b>Planning… calculating travel times</b></span>';
     try {
       var resp = await fetch("/api/plan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(f) });
       var data = await resp.json();

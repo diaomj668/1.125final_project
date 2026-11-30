@@ -18,6 +18,7 @@ import json
 import os
 import threading
 import time
+from collections import defaultdict, deque
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -25,10 +26,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from .agent import plan_trip
-from .data import load_businesses
+from .data import load_businesses, address_city
 from .interests import INTEREST_NAMES
 from .planner import BOSTON_ANCHOR, DAYS, Request
-from .routing import Router
+from .routing import Router, TripRouter, RoutingError
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB_DIR = ROOT / "web"
@@ -45,13 +46,16 @@ TRIP_TOOL = {
     "input_schema": {
         "type": "object",
         "properties": {
+            "destination_city": {"type": ["string", "null"], "description": "City the trip is IN, e.g. Salem for Sunday in Salem. Use null for trips spanning cities or only specifying a start landmark."},
+            "travel_mode": {"type": "string", "enum": ["walking", "driving", "transit"]},
+            "trip_date": {"type": ["string", "null"], "description": "Explicit departure date YYYY-MM-DD when user supplies a date; otherwise null and use first_day."},
             "first_day": {"type": "string", "enum": list(DAYS), "description": "first day of the trip"},
             "days": {"type": "integer", "minimum": 1, "maximum": 7, "description": "number of consecutive days"},
             "interests": {"type": "array", "items": {"type": "string", "enum": list(INTEREST_NAMES)}},
             "budget_per_day": {"type": "number", "description": "estimated spend per day, USD per person"},
             "start_time": {"type": "string", "description": "HH:MM, 24-hour"},
             "end_time": {"type": "string", "description": "HH:MM, 24-hour"},
-            "max_stops_per_day": {"type": "integer", "minimum": 1, "maximum": 6},
+            "max_stops_per_day": {"type": "integer", "minimum": 1, "maximum": 12},
             "start_place": {"type": ["string", "null"], "description": "where the day starts, e.g. 'Harvard Square'; null for Boston Common"},
             "end_place": {"type": ["string", "null"], "description": "where the day must end; null if no fixed end"},
             "notes": {"type": "string", "description": "requests the planner cannot act on, such as 'no museums'"},
@@ -64,10 +68,50 @@ SYSTEM_PROMPT = (
     "You help plan one-day or multi-day trips in Massachusetts. Read the user's message and call "
     "set_trip_request with the parameters. Fill in defaults for anything not stated: first day Saturday, "
     "1 day, interests food and culture, budget 80 per day, 10:00 to 20:00, 4 stops per day, start and end "
-    "not fixed. Use Massachusetts place names for start_place and end_place. Put requests the planner cannot "
-    "handle (for example booking or live availability) in notes. Then reply briefly in the user's language, "
+    "not fixed. If the user says in a city (such as Sunday in Salem), set destination_city to that city and start_place to that city unless another start is specified. All recommended stops must remain in that city. Default travel_mode walking; use driving or transit only if requested. Use Massachusetts place names for start_place and end_place. Put requests the planner cannot "
+    "handle (for example booking or live availability) in notes. Always reply in English, regardless of the input language. Write notes in English. Then reply briefly in English, "
     "saying what you assumed."
 )
+
+
+# ---------- Limits (protect your API budget when the server is public) ----------
+
+CHAT_PER_IP_PER_HOUR = int(os.environ.get("CHAT_PER_IP_PER_HOUR", "20"))
+PLAN_PER_IP_PER_HOUR = int(os.environ.get("PLAN_PER_IP_PER_HOUR", "60"))
+CHAT_DAILY_CAP = int(os.environ.get("CHAT_DAILY_CAP", "300"))  # all visitors together, Claude calls per UTC day
+
+
+class Limiter:
+    """Sliding-window limits per client, plus a daily cap on Claude calls for everyone."""
+
+    def __init__(self):
+        self.hits = defaultdict(deque)
+        self.daily = {"day": None, "count": 0}
+        self.lock = threading.Lock()
+
+    def allow(self, key, limit, window_seconds=3600):
+        now = time.time()
+        with self.lock:
+            q = self.hits[key]
+            while q and now - q[0] > window_seconds:
+                q.popleft()
+            if len(q) >= limit:
+                return False
+            q.append(now)
+            return True
+
+    def take_daily(self):
+        today = time.strftime("%Y-%m-%d", time.gmtime())
+        with self.lock:
+            if self.daily["day"] != today:
+                self.daily = {"day": today, "count": 0}
+            if self.daily["count"] >= CHAT_DAILY_CAP:
+                return False
+            self.daily["count"] += 1
+            return True
+
+
+LIMITER = Limiter()
 
 
 class HttpError(Exception):
@@ -85,9 +129,9 @@ def call_claude_for_params(message):
     body = {
         "model": MODEL,
         "max_tokens": 1024,
-        "system": SYSTEM_PROMPT,
+        "system": SYSTEM_PROMPT + " Current date in Massachusetts: " + __import__("datetime").datetime.now(__import__("zoneinfo").ZoneInfo("America/New_York")).date().isoformat(),
         "tools": [TRIP_TOOL],
-        "tool_choice": {"type": "tool", "name": "set_trip_request"},
+        "tool_choice": {"type": "auto"},
         "messages": [{"role": "user", "content": message}],
     }
     req = urllib.request.Request(
@@ -131,7 +175,7 @@ class Geocoder:
                 time.sleep(wait)
             self.last_call = time.time()
             qs = urllib.parse.urlencode({"q": text, "format": "json", "limit": 1,
-                                         "countrycodes": "us", "viewbox": MA_VIEWBOX, "bounded": 0})
+                                         "countrycodes": "us", "addressdetails": 1, "viewbox": MA_VIEWBOX, "bounded": 1})
             req = urllib.request.Request(f"{NOMINATIM_URL}?{qs}", headers={"User-Agent": GEOCODER_USER_AGENT})
             try:
                 with urllib.request.urlopen(req, timeout=20) as resp:
@@ -140,7 +184,9 @@ class Geocoder:
                 raise HttpError(502, f"Could not look up '{text}': {e}")
         if not hits:
             raise HttpError(400, f"Could not find '{text}' in Massachusetts. Try a more specific name.")
-        place = {"lat": float(hits[0]["lat"]), "lon": float(hits[0]["lon"]), "label": hits[0].get("display_name", text)}
+        address = hits[0].get("address") or {}
+        city = address.get("city") or address.get("town") or address.get("municipality") or ""
+        place = {"city": city, "lat": float(hits[0]["lat"]), "lon": float(hits[0]["lon"]), "label": hits[0].get("display_name", text)}
         self.cache[key] = place
         return place
 
@@ -148,18 +194,58 @@ class Geocoder:
 # ---------- Planning ----------
 
 def parse_clock(text):
-    h, m = str(text).split(":")
-    return int(h) * 60 + int(m)
+    try:
+        h, m = str(text).split(":")
+        h, m = int(h), int(m)
+        if not 0 <= h <= 23 or not 0 <= m <= 59: raise ValueError()
+        return h * 60 + m
+    except (ValueError, TypeError):
+        raise HttpError(400, "Use a valid time in HH:MM format.")
 
 
-def build_request(body, geocoder):
+def build_request(body, geocoder, known_cities=()):
+    if not isinstance(body, dict):
+        raise HttpError(400, "Request must be a JSON object.")
+    for name in ("start_place", "end_place", "destination_city", "travel_mode", "day", "first_day", "trip_date"):
+        if body.get(name) is not None and not isinstance(body[name], str):
+            raise HttpError(400, f"{name} must be text.")
+    interests = body.get("interests", ["food", "culture"])
+    if not isinstance(interests, list) or any(not isinstance(i, str) for i in interests):
+        raise HttpError(400, "Interests must be a list of names.")
+    for name in ("days", "max_stops", "max_stops_per_day", "parking_buffer_min"):
+        if name in body:
+            value = body[name]
+            try:
+                if isinstance(value, bool) or float(value) != int(value): raise ValueError()
+            except (ValueError, TypeError, OverflowError):
+                raise HttpError(400, f"{name} must be a whole number.")
+    for name in ("budget", "budget_per_day"):
+        if name in body:
+            try:
+                if isinstance(body[name], bool) or not __import__("math").isfinite(float(body[name])) or float(body[name]) < 0: raise ValueError()
+            except (ValueError, TypeError, OverflowError):
+                raise HttpError(400, "Budget must be a finite nonnegative number.")
+    from datetime import date, datetime, timedelta
+    from zoneinfo import ZoneInfo
     day = body.get("day") or body.get("first_day") or "Saturday"
     if day not in DAYS:
         raise HttpError(400, f"unknown day: {day}")
+    mode = body.get("travel_mode", "walking")
+    if mode not in ("walking", "driving", "transit"):
+        raise HttpError(400, "Choose walking, driving or transit.")
+    today = datetime.now(ZoneInfo("America/New_York")).date()
+    try:
+        trip_date = date.fromisoformat(body["trip_date"]) if body.get("trip_date") else today + timedelta(days=(DAYS.index(day) - today.weekday()) % 7)
+    except ValueError:
+        raise HttpError(400, "Invalid trip date.")
+    if mode == "transit" and trip_date < today:
+        raise HttpError(400, "Choose a current or future date for transit.")
+    day = DAYS[trip_date.weekday()]
     n_days = int(body.get("days", 1))
     if not 1 <= n_days <= 7:
         raise HttpError(400, "days must be between 1 and 7")
     interests = tuple(i for i in body.get("interests", ["food", "culture"]) if i in INTEREST_NAMES)
+    interests = tuple(dict.fromkeys(interests))
     if not interests:
         raise HttpError(400, "pick at least one interest")
     start_text = (body.get("start_place") or "").strip()
@@ -167,12 +253,24 @@ def build_request(body, geocoder):
     start = geocoder.lookup(start_text) if start_text else {
         "lat": BOSTON_ANCHOR[0], "lon": BOSTON_ANCHOR[1], "label": "Boston Common"}
     end = geocoder.lookup(end_text) if end_text else None
+    scope_city = (body.get("destination_city") or "").strip()
+    if scope_city:
+        scope_city = geocoder.lookup(scope_city).get("city") or scope_city
+    elif start_text and not end_text:
+        # A city-only day trip stays in its starting municipality. Cross-city trips with an end remain possible.
+        scope_city = start.get("city", "")
+        if not scope_city:
+            scope_city = next((city for city in known_cities if start_text.casefold() in (city.casefold(), city.casefold() + ", ma", city.casefold() + ", massachusetts")), "")
     req = Request(
-        day=day, interests=interests, budget=float(body.get("budget_per_day", body.get("budget", 80))),
+        day=day, travel_mode=mode, trip_date=trip_date.isoformat(), scope_city=scope_city, max_leg_min=45 if mode == "walking" else None, interests=interests, budget=float(body.get("budget_per_day", body.get("budget", 80))),
         start_min=parse_clock(body.get("start_time", "10:00")), end_min=parse_clock(body.get("end_time", "20:00")),
         max_stops=int(body.get("max_stops_per_day", body.get("max_stops", 4))),
         anchor=(start["lat"], start["lon"]), radius_km=20.0,
         end_point=(end["lat"], end["lon"]) if end else None)
+    if not __import__("math").isfinite(req.budget) or req.budget < 0:
+        raise HttpError(400, "Budget must be a finite nonnegative number.")
+    if not 1 <= req.max_stops <= 12:
+        raise HttpError(400, "Max stops per day must be between 1 and 12.")
     if req.end_min <= req.start_min:
         raise HttpError(400, "the end time must be after the start time")
     return req, n_days, start, end
@@ -199,20 +297,36 @@ def serialize_plan(trip, req, start, end, router, day_count):
                 b = s.business
                 total += s.cost
                 stops.append({
+                    "dataset_id": b.gmap_id,
+                    "recommendation_reason": f"{b.n_reviews:,} dataset reviews · {b.rating:.1f} stars; selected for popularity, quality, interests and distance",
                     "name": b.name, "address": b.address, "lat": b.lat, "lon": b.lon,
-                    "interest": s.interest, "start": fmt(s.start_min), "end": fmt(s.end_min),
+                    "interest": s.interest, "meal": s.meal, "start": fmt(s.start_min), "end": fmt(s.end_min),
                     "start_min": s.start_min, "end_min": s.end_min,
                     "travel_min": s.travel_min, "travel_source": s.travel_source,
                     "cost": s.cost, "cost_source": s.cost_source,
                     "rating": b.rating, "reviews": b.n_reviews, "hours": b.hours.get(day),
                     "url": b.url,
                 })
-        days.append({"day": day, "planned": result.itinerary is not None, "stops": stops, "attempts": attempts})
+        end_leg = None
+        if end and result.itinerary and result.itinerary.stops:
+            last = result.itinerary.stops[-1]
+            minutes, source = router.minutes_at((last.business.lat, last.business.lon), [req.end_point], last.end_min, result.itinerary.request.trip_date)[0]
+            end_leg = {"travel_min": minutes, "travel_source": source, "arrival": fmt(last.end_min + minutes)}
+        travel_total = sum(s["travel_min"] for s in stops) + (end_leg["travel_min"] if end_leg else 0)
+        waiting_total = sum(s.start_min - s.arrival_min for s in result.itinerary.stops) if result.itinerary else 0
+        days.append({"travel_total_min": travel_total, "waiting_total_min": waiting_total, "end_leg": end_leg, "trip_date": result.itinerary.request.trip_date if result.itinerary else None, "day": day, "planned": result.itinerary is not None, "stops": stops, "attempts": attempts})
     return {
         "start": {"lat": start["lat"], "lon": start["lon"], "label": start["label"]},
         "end": {"lat": end["lat"], "lon": end["lon"], "label": end["label"]} if end else None,
         "days": days, "total_cost": total, "budget_per_day": req.budget,
         "road_routing_offline": router.offline if router else True,
+        "scope_city": req.scope_city, "max_leg_min": req.max_leg_min,
+        "recommendation_strategy": "Review popularity, rating, visitor relevance and distance; rating >= 4.0",
+        "recommendation_source": "Your Massachusetts dataset, September 2021 snapshot; reviews are a popularity proxy, not visitor counts",
+        "travel_mode": req.travel_mode, "trip_date": req.trip_date,
+        "parking_buffer_min": router.parking_min,
+        "uses_google": router.used_google,
+        "routing_notes": sorted(router.notes),
     }
 
 
@@ -221,14 +335,23 @@ class App:
         print(f"Loading businesses from {data_dir} ...", flush=True)
         self.businesses, self.stats = load_businesses(data_dir)
         self.catalog = {b.gmap_id: b for b in self.businesses}
-        self.router = Router(cache_path=Path(data_dir).parent / "route_cache.json")
+        self.cities = {address_city(b.address) for b in self.businesses} - {""}
         self.geocoder = Geocoder()
         print(f"Loaded {self.stats['kept']} businesses.", flush=True)
 
     def plan(self, body):
-        req, n_days, start, end = build_request(body, self.geocoder)
-        trip = plan_trip(self.businesses, self.catalog, req, n_days, router=self.router)
-        return serialize_plan(trip, req, start, end, self.router, n_days)
+        req, n_days, start, end = build_request(body, self.geocoder, self.cities)
+        try:
+            parking = int(body.get("parking_buffer_min", 5))
+            if not 0 <= parking <= 60:
+                raise HttpError(400, "Parking buffer must be between 0 and 60 minutes.")
+            router = TripRouter(req.travel_mode, os.environ.get("GOOGLE_MAPS_API_KEY"), parking, req.trip_date)
+            trip = plan_trip(self.businesses, self.catalog, req, n_days, router=router)
+            return serialize_plan(trip, req, start, end, router, n_days)
+        except RoutingError as exc:
+            raise HttpError(503, str(exc))
+        except ValueError:
+            raise HttpError(400, "Invalid parking buffer.")
 
 
 def make_handler(app):
@@ -246,35 +369,65 @@ def make_handler(app):
             self.wfile.write(body)
 
         def _read_json(self):
-            length = int(self.headers.get("Content-Length", 0) or 0)
+            try:
+                length = int(self.headers.get("Content-Length", 0) or 0)
+            except ValueError:
+                raise HttpError(400, "Invalid request length.")
+            if length < 0:
+                raise HttpError(400, "Invalid request length.")
+            if length > 65536:
+                raise HttpError(413, "Request is too large (maximum 64 KB).")
             raw = self.rfile.read(length) if length else b"{}"
             try:
-                return json.loads(raw.decode("utf-8") or "{}")
-            except ValueError:
-                raise HttpError(400, "request body must be JSON")
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except (ValueError, UnicodeError):
+                raise HttpError(400, "Request body must be valid JSON.")
+            if not isinstance(body, dict):
+                raise HttpError(400, "Request must be a JSON object.")
+            return body
 
         def do_GET(self):
             if self.path in ("/", "/index.html"):
                 self._send(200, (WEB_DIR / "index.html").read_bytes(), "text/html; charset=utf-8")
+            elif self.path == "/api/map-config":
+                # Only the website-restricted browser key is public. Never expose the Routes or Claude keys.
+                self._send(200, {"browser_key": os.environ.get("GOOGLE_MAPS_BROWSER_KEY", "")})
+            elif self.path in ("/terms.html", "/privacy.html"):
+                self._send(200, (WEB_DIR / self.path.lstrip("/")).read_bytes(), "text/html; charset=utf-8")
             else:
                 self._send(404, {"error": "not found"})
+
+        def _client(self):
+            forwarded = self.headers.get("X-Forwarded-For", "")
+            return forwarded.split(",")[0].strip() or self.client_address[0]
 
         def do_POST(self):
             try:
                 body = self._read_json()
                 if self.path == "/api/chat":
-                    message = (body.get("message") or "").strip()
+                    message = body.get("message", "")
+                    if not isinstance(message, str):
+                        raise HttpError(400, "Message must be text.")
+                    message = message.strip()
+                    if len(message) > 4000:
+                        raise HttpError(400, "Please keep trip descriptions under 4,000 characters.")
                     if not message:
                         raise HttpError(400, "type a request first")
+                    if not LIMITER.allow("chat:" + self._client(), CHAT_PER_IP_PER_HOUR):
+                        raise HttpError(429, "Too many chat requests from you this hour. Try again later, or fill in the form.")
+                    if not LIMITER.take_daily():
+                        raise HttpError(429, "The chat is full for today. Fill in the form instead, or try again tomorrow.")
                     self._send(200, call_claude_for_params(message))
                 elif self.path == "/api/plan":
+                    if not LIMITER.allow("plan:" + self._client(), PLAN_PER_IP_PER_HOUR):
+                        raise HttpError(429, "Too many plans from you this hour. Try again later.")
                     self._send(200, app.plan(body))
                 else:
                     self._send(404, {"error": "not found"})
             except HttpError as e:
                 self._send(e.status, {"error": str(e)})
             except Exception as e:  # report unexpected failures to the page instead of hanging
-                self._send(500, {"error": f"server error: {e}"})
+                self._send(500, {"error": "The server could not complete this request. Please try again."})
 
     return Handler
 
@@ -282,8 +435,8 @@ def make_handler(app):
 def main(argv=None):
     p = argparse.ArgumentParser(description="Run the trip planner web page and API on this computer.")
     p.add_argument("--data", default=str(ROOT / "data" / "raw"))
-    p.add_argument("--host", default="127.0.0.1")
-    p.add_argument("--port", type=int, default=8000)
+    p.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
+    p.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
     args = p.parse_args(argv)
     app = App(args.data)
     server = ThreadingHTTPServer((args.host, args.port), make_handler(app))

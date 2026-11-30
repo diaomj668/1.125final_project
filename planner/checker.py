@@ -15,8 +15,10 @@ gmap_id, re-parses the recorded hours for the trip day, and checks:
 from dataclasses import dataclass
 from typing import Optional
 
+from .data import address_city
+from .geo import haversine_km
 from .hours import is_open, parse_day_hours
-from .interests import visit_minutes
+from .interests import visit_minutes, meal_options, interests_for
 from .planner import estimate_cost, travel_lookup
 
 
@@ -33,6 +35,7 @@ def check_itinerary(itin, catalog, router=None):
     req = itin.request
     out = []
     seen = set()
+    used_meals = set()
     prev = None
     total = 0.0
 
@@ -42,6 +45,21 @@ def check_itinerary(itin, catalog, router=None):
             out.append(Violation(i, "record_exists", f"{s.business.name!r} is not in the data"))
             prev = s
             continue
+        if req.scope_city and address_city(b.address).casefold() != req.scope_city.casefold():
+            out.append(Violation(i, "city_scope", f"{b.name!r} is outside {req.scope_city}"))
+        if s.interest not in interests_for(b, req.interests):
+            out.append(Violation(i, "interest", "Stop does not match requested interests"))
+        if haversine_km(*req.anchor, b.lat, b.lon) > req.radius_km:
+            out.append(Violation(i, "radius", "Stop is outside the search radius"))
+        if b.rating < req.min_rating or b.n_reviews < req.min_reviews:
+            out.append(Violation(i, "quality", "Stop fails the dataset quality threshold"))
+        if s.interest == "food" and not s.meal:
+            out.append(Violation(i, "meal_time", "Food stop has no meal type"))
+        if s.interest == "food" and s.meal:
+            valid = any(name == s.meal and opening <= s.start_min and s.end_min <= closing for name, opening, closing in meal_options(b, used_meals))
+            if not valid:
+                out.append(Violation(i, "meal_time", "Meal type, time or repetition is invalid"))
+            used_meals.add(s.meal)
         if b.gmap_id in seen:
             out.append(Violation(i, "duplicate", f"{b.name!r} is visited twice"))
         seen.add(b.gmap_id)
@@ -65,20 +83,26 @@ def check_itinerary(itin, catalog, router=None):
             origin, depart = req.anchor, req.start_min
         else:
             origin, depart = (prev.business.lat, prev.business.lon), prev.end_min
-        needed = travel_lookup(router, origin, [(b.lat, b.lon)])[0][0]
+        needed = travel_lookup(router, origin, [(b.lat, b.lon)], depart, req.trip_date)[0][0]
+        if req.max_leg_min is not None and needed > req.max_leg_min:
+            out.append(Violation(i, "leg_limit", f"travel to {b.name!r} exceeds {req.max_leg_min} minutes"))
         if s.start_min < depart + needed:
             out.append(Violation(i, "travel_time",
                                  f"not enough travel time to reach {b.name!r}"))
 
         cost, _ = estimate_cost(b)
+        if s.cost != cost:
+            out.append(Violation(i, "cost", "Displayed cost differs from dataset estimate"))
         total += cost
         prev = s
 
     if req.end_point and prev is not None:
-        back = travel_lookup(router, req.end_point, [(prev.business.lat, prev.business.lon)])[0][0]
+        back = travel_lookup(router, (prev.business.lat, prev.business.lon), [req.end_point], prev.end_min, req.trip_date)[0][0]
         if prev.end_min + back > req.end_min:
             out.append(Violation(len(itin.stops) - 1, "end_leg",
                                  "not enough time to reach the end point before the day ends"))
+    if len(itin.stops) > req.max_stops:
+        out.append(Violation(None, "max_stops", "Too many stops"))
     if total > req.budget:
         out.append(Violation(None, "budget",
                              f"estimated total ${total:.0f} is over budget ${req.budget:.0f}"))

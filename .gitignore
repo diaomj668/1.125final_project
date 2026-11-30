@@ -1,5 +1,10 @@
 __pycache__/
 *.pyc
+.env
+.env.*
+!.env.example
+data/route_cache.json
+
 data/raw/
 .DS_Store
 data/route_cache.json
