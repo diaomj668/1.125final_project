@@ -6,5 +6,18 @@ steps:
       - |
         docker run -d --name planner-smoke -e PORT=8080 '${_IMAGE}'
         trap 'docker logs planner-smoke; docker rm -f planner-smoke' EXIT
-        docker exec planner-smoke python -c 'import time,urllib.request; exec("for attempt in range(30):\\n try:\\n  response=urllib.request.urlopen(\"http://127.0.0.1:8080/healthz\",timeout=2); print(response.status,response.read().decode()); break\\n except OSError:\\n  time.sleep(1)\\nelse:\\n raise SystemExit(\"Container failed readiness check\")".replace("\\n", "\n"))'
+        docker exec -i planner-smoke python - <<'PYTHON'
+        import time
+        import urllib.request
+        for attempt in range(30):
+            try:
+                response = urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)
+                print(response.status, response.read().decode())
+                break
+            except OSError:
+                time.sleep(1)
+        else:
+            raise SystemExit('Container failed readiness check')
+        PYTHON
+
 timeout: 180s
