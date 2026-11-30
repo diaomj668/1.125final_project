@@ -9,3 +9,6 @@ evaluation
 deliverables
 tests
 cloud-deployment-plan.json
+
+.venv
+venv

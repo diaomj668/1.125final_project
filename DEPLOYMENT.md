@@ -1,3 +1,7 @@
+# Deployment options
+
+The primary public demo runs on Google Cloud Run independently of a local computer. See [Cloud Run deployment](deploy/CLOUD_RUN.md) for the current image, private state storage, Secret Manager and persistent daily chat quota. The instructions below describe the optional **local Docker / temporary tunnel fallback** only.
+
 # Docker deployment
 
 Requirements: Docker Desktop and Python 3.10+. Run commands from this checkout. Data is mounted read-only and is not baked into the image or committed to Git.
@@ -44,4 +48,4 @@ For a manual launch, securely set `ANTHROPIC_API_KEY`, `GOOGLE_MAPS_API_KEY`, `G
 docker compose -p mit125-trip-planner --profile share up -d --build
 ```
 
-Limits: Compose sets 50 chat calls per UTC day and 10 chat calls per IP per hour. Counters reset on restart. Routes calls have no persistent global daily budget. The Python development HTTP server and temporary tunnel remain demonstration infrastructure. Stable production hosting and persistent spending controls are deferred.
+Limits: Compose sets 50 chat calls per UTC day and 10 chat calls per IP per hour. Counters reset on restart. Routes calls have no persistent global daily budget. The Python development HTTP server and temporary tunnel remain demonstration infrastructure. Cloud Run provides stable demonstration hosting and a persistent Claude call cap. Comprehensive Routes spending controls and production hardening remain deferred.

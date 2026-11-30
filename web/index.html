@@ -552,7 +552,7 @@
     function dot(ll, label, tip) {
       L.marker(ll, { icon: L.divIcon({ className: "", html: '<div class="pin dim">' + label + "</div>",
         iconSize: [24, 24], iconAnchor: [12, 12] }) })
-        .bindTooltip(tip, { direction: "top", offset: [0, -12] }).addTo(layer);
+        .bindTooltip(esc(tip), { direction: "top", offset: [0, -12] }).addTo(layer);
     }
     dot([data.start.lat, data.start.lon], "S", "Start: " + data.start.label);
     all.push([data.start.lat, data.start.lon]);
@@ -571,7 +571,7 @@
         var ll = [s.lat, s.lon]; pts.push(ll); all.push(ll);
         var stopMarker = L.marker(ll, { icon: L.divIcon({ className: "", html: '<div class="pin" style="background:' + DAY_COLORS[di % 7] + '">' + n + "</div>",
           iconSize: [30, 30], iconAnchor: [15, 15] }) })
-          .bindTooltip(n + ". " + s.name + " · " + d.day + (data.uses_google ? "" : " " + s.start + "–" + s.end), { direction: "top", offset: [0, -14] })
+          .bindTooltip(esc(n + ". " + s.name + " · " + d.day + (data.uses_google ? "" : " " + s.start + "–" + s.end)), { direction: "top", offset: [0, -14] })
           .addTo(layer);
         stopMarker.bindPopup('<strong>' + n + '. ' + esc(s.name) + '</strong><br>' + esc(s.address));
         stopMarkers[String(n)] = {marker: stopMarker, stop: s, day: d.day};
@@ -719,7 +719,7 @@
   async function runPlan() {
     if (!$("form").reportValidity()) return;
     var invalidMeals = updateMealAvailability();
-    if (invalidMeals.length) { $("mealAvailability").scrollIntoView({block: "center"}); document.querySelector('#requiredMeals input:checked').focus(); return; }
+    if (invalidMeals.length) { clearPlan(); $("summary").textContent = "Adjust the required meal or trip times before building a new plan."; $("mealAvailability").scrollIntoView({block: "center"}); document.querySelector('#requiredMeals input:checked').focus(); return; }
     var f = readForm();
     if (!f.interests.length) { $("summary").innerHTML = '<span class="pill bad"><b>Pick at least one interest.</b></span>'; return; }
     var go = $("go"); go.disabled = true;

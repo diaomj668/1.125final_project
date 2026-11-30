@@ -6,6 +6,7 @@ Examples:
 """
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -22,13 +23,21 @@ def fmt(minutes):
 
 
 def parse_clock_arg(text):
-    h, m = text.split(":")
-    return int(h) * 60 + int(m)
+    try:
+        h, m = map(int, text.split(':'))
+        if not 0 <= h <= 23 or not 0 <= m <= 59: raise ValueError()
+        return h * 60 + m
+    except (ValueError, TypeError):
+        raise argparse.ArgumentTypeError('Use a valid HH:MM time (00:00–23:59).')
 
 
 def parse_anchor(text):
-    lat, lon = text.split(",")
-    return float(lat), float(lon)
+    try:
+        lat, lon = map(float, text.split(','))
+        if not math.isfinite(lat) or not math.isfinite(lon) or not -90 <= lat <= 90 or not -180 <= lon <= 180: raise ValueError()
+        return lat, lon
+    except (ValueError, TypeError):
+        raise argparse.ArgumentTypeError('Use finite latitude,longitude coordinates.')
 
 
 def main(argv=None):
@@ -38,10 +47,10 @@ def main(argv=None):
     p.add_argument("--days", type=int, default=1, help="number of consecutive days (1-7)")
     p.add_argument("--interests", default="food,culture", help="comma list: " + ", ".join(INTEREST_NAMES))
     p.add_argument("--budget", type=float, default=80.0, help="estimated spend per day, USD per person")
-    p.add_argument("--start", default="10:00", help="HH:MM, 24h")
-    p.add_argument("--end", default="20:00", help="HH:MM, 24h")
+    p.add_argument("--start", type=parse_clock_arg, default="10:00", help="HH:MM, 24h")
+    p.add_argument("--end", type=parse_clock_arg, default="20:00", help="HH:MM, 24h")
     p.add_argument("--max-stops", type=int, default=4, help="stops per day")
-    p.add_argument("--anchor", default=f"{BOSTON_ANCHOR[0]},{BOSTON_ANCHOR[1]}", help="lat,lon of the start")
+    p.add_argument("--anchor", type=parse_anchor, default=f"{BOSTON_ANCHOR[0]},{BOSTON_ANCHOR[1]}", help="lat,lon of the start")
     p.add_argument("--radius-km", type=float, default=20.0)
     p.add_argument("--travel", choices=["road", "straight"], default="road",
                    help="road: driving times from OSRM (cached); straight: straight-line estimate")
@@ -50,7 +59,12 @@ def main(argv=None):
 
     if not 1 <= args.days <= 7:
         p.error("--days must be between 1 and 7")
-    interests = tuple(x.strip() for x in args.interests.split(",") if x.strip())
+    if not math.isfinite(args.budget) or args.budget < 0: p.error("--budget must be finite and nonnegative")
+    if not math.isfinite(args.radius_km) or args.radius_km <= 0: p.error("--radius-km must be finite and positive")
+    if not 1 <= args.max_stops <= 12: p.error("--max-stops must be between 1 and 12")
+    if args.end <= args.start: p.error("--end must be after --start")
+    interests = tuple(dict.fromkeys(x.strip() for x in args.interests.split(",") if x.strip()))
+    if not interests: p.error("at least one interest is required")
     bad = [i for i in interests if i not in INTEREST_NAMES]
     if bad:
         p.error(f"unknown interest(s): {bad}; choose from {list(INTEREST_NAMES)}")
@@ -58,8 +72,8 @@ def main(argv=None):
     businesses, stats = load_businesses(args.data)
     catalog = {b.gmap_id: b for b in businesses}
     req = Request(day=args.day, interests=interests, budget=args.budget,
-                  start_min=parse_clock_arg(args.start), end_min=parse_clock_arg(args.end),
-                  max_stops=args.max_stops, anchor=parse_anchor(args.anchor),
+                  start_min=args.start, end_min=args.end,
+                  max_stops=args.max_stops, anchor=args.anchor,
                   radius_km=args.radius_km)
 
     print(f"Data: {stats['kept']} businesses kept "

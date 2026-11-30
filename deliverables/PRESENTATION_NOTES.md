@@ -20,7 +20,7 @@ I evaluated the original 20 requests under two information conditions using clau
 
 ## 5. Recovery and rejection tests
 
-The project now passes 66 automated tests and nine separate synthetic disruption cases. These exercise closure recovery, late starts, impossible budget or required-meal timing, unreachable routes, service outages and rejection of a stale draft before rebuilding. Synthetic cases provide reproducible behavior evidence, not real-world success-rate estimates. The earlier 59-test version was verified in a fresh virtual environment and Docker Python 3.12. The current 66-test suite passed locally after adding cloud-state and recovery tests.
+The project now passes 70 automated tests and nine separate synthetic disruption cases. These exercise closure recovery, late starts, impossible budget or required-meal timing, unreachable routes, service outages and rejection of a stale draft before rebuilding. Synthetic cases provide reproducible behavior evidence, not real-world success-rate estimates. The earlier 59-test version was verified in a fresh virtual environment and Docker Python 3.12. The current 70-test suite passed locally after adding cloud-state and recovery tests.
 
 ## 6. Shared-catalog results
 

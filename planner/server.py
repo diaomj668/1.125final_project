@@ -77,7 +77,7 @@ SYSTEM_PROMPT = (
     "1 day, interests food and culture, budget 80 per day, 10:00 to 20:00, 4 stops per day, start and end "
     "not fixed. If the user says in a city (such as Sunday in Salem), set destination_city to that city and start_place to that city unless another start is specified. All recommended stops must remain in that city. Default travel_mode walking; use driving or transit only if requested. Use Massachusetts place names for start_place and end_place. Put requests the planner cannot "
     "handle (for example booking or live availability) in notes. Always reply in English, regardless of the input language. Write notes in English. Then reply briefly in English, "
-    "saying what you assumed. Put explicitly required meals in required_meals and include food in interests; never silently omit an explicit meal request."
+    "saying what you assumed. Put explicitly required meals in required_meals and include food in interests; never silently omit an explicit meal request. If no meal is explicitly required, set required_meals to an empty array. The food interest alone does not require breakfast, lunch or dinner."
 )
 
 
