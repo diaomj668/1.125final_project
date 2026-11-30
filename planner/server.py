@@ -35,6 +35,7 @@ from dataclasses import replace
 import secrets
 from collections import OrderedDict
 from .routing import Router, TripRouter, RoutingError
+from .cloud_state import CloudState, CloudStateError
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB_DIR = ROOT / "web"
@@ -359,6 +360,7 @@ class App:
             self.geocoder = DemoGeocoder()
         else:
             self.geocoder = Geocoder()
+        self.cloud_state = CloudState(os.environ["GCS_SESSION_BUCKET"]) if os.environ.get("GCS_SESSION_BUCKET") else None
         self.sessions = OrderedDict()
         self.session_lock = threading.Lock()
         print(f"Loaded {self.stats['kept']} businesses.", flush=True)
@@ -390,6 +392,9 @@ class App:
 
     def _remember(self, req, trip, start, end, parking, completed):
         token = secrets.token_urlsafe(24)
+        if self.cloud_state:
+            self.cloud_state.save(token, (req, trip, start, end, parking, completed))
+            return token
         with self.session_lock:
             now = time.monotonic()
             self.sessions = OrderedDict((k, v) for k, v in self.sessions.items() if now - v[0] < 7200)
@@ -402,8 +407,11 @@ class App:
         token = body.get("plan_id")
         if not isinstance(token, str):
             raise HttpError(400, "Build a plan before replanning.")
-        with self.session_lock:
-            saved = self.sessions.get(token)
+        if self.cloud_state:
+            saved = self.cloud_state.load(token, self.catalog)
+        else:
+            with self.session_lock:
+                saved = self.sessions.get(token)
         if not saved or time.monotonic() - saved[0] >= 7200:
             raise HttpError(410, "Saved plan expired or server restarted. Build a new plan.")
         _, req, trip, start, end, parking, counts = saved
@@ -516,7 +524,9 @@ def make_handler(app):
             return body
 
         def do_GET(self):
-            if self.path in ("/", "/index.html"):
+            if self.path == "/healthz":
+                self._send(200, {"status": "ok"})
+            elif self.path in ("/", "/index.html"):
                 self._send(200, (WEB_DIR / "index.html").read_bytes(), "text/html; charset=utf-8")
             elif self.path == "/api/map-config":
                 # Only the website-restricted browser key is public. Never expose the Routes or Claude keys.
@@ -546,7 +556,8 @@ def make_handler(app):
                         raise HttpError(400, "type a request first")
                     if not LIMITER.allow("chat:" + self._client(), CHAT_PER_IP_PER_HOUR):
                         raise HttpError(429, "Too many chat requests from you this hour. Try again later, or fill in the form.")
-                    if not LIMITER.take_daily():
+                    cloud_state = getattr(app, "cloud_state", None)
+                    if not (cloud_state.take_daily(CHAT_DAILY_CAP) if cloud_state else LIMITER.take_daily()):
                         raise HttpError(429, "The chat is full for today. Fill in the form instead, or try again tomorrow.")
                     self._send(200, call_claude_for_params(message))
                 elif self.path in ("/api/plan", "/api/replan"):
@@ -557,6 +568,8 @@ def make_handler(app):
                     self._send(404, {"error": "not found"})
             except HttpError as e:
                 self._send(e.status, {"error": str(e)})
+            except CloudStateError as e:
+                self._send(503, {"error": str(e)})
             except Exception as e:  # report unexpected failures to the page instead of hanging
                 self._send(500, {"error": "The server could not complete this request. Please try again."})
 

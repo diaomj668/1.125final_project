@@ -1,0 +1,26 @@
+# Cloud Run deployment
+
+Target project: `ma-trip-planner-md-2026`. Region: `us-east1`.
+
+`Dockerfile.cloud` packages the evaluated 2021 metadata with the app. The public repository does not contain that large data file. `prepare_cloud.sh` downloads it directly from the original UCSD source and checks its SHA-256 against the frozen evaluation manifest before building an AMD64 image.
+
+Preparation:
+
+```bash
+bash deploy/prepare_cloud.sh
+```
+
+This enables the needed APIs, creates a private Artifact Registry repository if absent, builds the image and pushes it. It does not upload any existing API keys or publish a public service. The resulting `cloud-deployment-plan.json` records the exact image and proposed resource limits.
+
+Cloud configuration:
+
+- Listen on `0.0.0.0` and the injected `PORT`; `/healthz` reports readiness after metadata loading.
+- Set `GCS_SESSION_BUCKET` to a private bucket available to the runtime service identity. Snapshots preserve the actual server-side itinerary, completed prefix and request constraints for two hours across restarts/instances.
+- Snapshots use JSON with an explicit type allowlist and catalog record IDs, not pickle or client-supplied executable data.
+- The daily Claude call counter uses Cloud Storage generation preconditions so restarts/concurrent instances cannot reset or overwrite it. Storage failures reject chat rather than bypassing the cap.
+- Keep the state bucket private. Give only the dedicated runtime identity the necessary object access. A one-day bucket lifecycle can remove expired snapshot/quota objects; the app enforces the shorter two-hour snapshot expiry.
+- Store existing Anthropic and Google API keys as Secret Manager versions. Grant the runtime identity access only to the named secrets. Do not put them in source, Docker image layers or shell command arguments.
+- Proposed limits: one vCPU, 1 GiB RAM, maximum one instance, zero minimum instances, concurrency four and 20 chat calls per UTC day. Cloud charges still depend on usage; these settings are not a guaranteed dollar cap.
+- Configure the Maps JavaScript key for the resulting Cloud Run hostname. Catalog map fallback remains available if Google display authorization fails.
+
+Before public deployment, review the resource plan and explicitly authorize secret migration, runtime access and anonymous website access. The existing local/tunnel deployment remains available throughout preparation.

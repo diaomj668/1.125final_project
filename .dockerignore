@@ -4,3 +4,8 @@ __pycache__
 .env
 .env.*
 data/route_cache.json
+
+evaluation
+deliverables
+tests
+cloud-deployment-plan.json

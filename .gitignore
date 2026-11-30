@@ -10,3 +10,5 @@ data/raw/
 
 # Keep A/B assignments private until independent review is complete.
 **/review_key_private.json
+
+cloud-deployment-plan.json
