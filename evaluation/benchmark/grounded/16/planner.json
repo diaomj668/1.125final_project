@@ -1,0 +1,61 @@
+{
+  "status": "planned",
+  "stops": [
+    {
+      "dataset_id": "0x89e370866bb028a7:0xc2f8ab58860405",
+      "name": "Faneuil Hall Marketplace",
+      "address": "Faneuil Hall Marketplace, 4 S Market St, Boston, MA 02109",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370866bb028a7:0xc2f8ab58860405?authuser=-1&hl=en&gl=us",
+      "interest": "culture",
+      "meal": "",
+      "start": "10:01",
+      "end": "11:31",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    },
+    {
+      "dataset_id": "0x89e37085f3085631:0x57b1c27214abd128",
+      "name": "Union Oyster House",
+      "address": "Union Oyster House, 41 Union St, Boston, MA 02108",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37085f3085631:0x57b1c27214abd128?authuser=-1&hl=en&gl",
+      "interest": "food",
+      "meal": "Lunch",
+      "start": "11:32",
+      "end": "12:32",
+      "cost": 25,
+      "cost_source": "price tier $$ (estimate)"
+    },
+    {
+      "dataset_id": "0x89e3709dbc6e232b:0x3f8683fc7ba94f04",
+      "name": "Boston Common",
+      "address": "Boston Common, 139 Tremont St 1B Charles St 38 Beacon St 167 Tremont St, 115 Boylston St, Boston, MA 02116, United States",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709dbc6e232b:0x3f8683fc7ba94f04?authuser=-1&hl=en&gl",
+      "interest": "culture",
+      "meal": "",
+      "start": "12:36",
+      "end": "14:06",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    },
+    {
+      "dataset_id": "0x89e3709fb6fddd07:0xbe3034e549bbe342",
+      "name": "Cheers",
+      "address": "Cheers, 84 Beacon St, Boston, MA 02108",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709fb6fddd07:0xbe3034e549bbe342?authuser=-1&hl=en&gl=us",
+      "interest": "food",
+      "meal": "Dinner",
+      "start": "17:30",
+      "end": "18:30",
+      "cost": 25,
+      "cost_source": "price tier $$ (estimate)"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "stops": 4,
+      "violations": [],
+      "note": null
+    }
+  ]
+}

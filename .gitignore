@@ -7,4 +7,6 @@ data/route_cache.json
 
 data/raw/
 .DS_Store
-data/route_cache.json
+
+# Keep A/B assignments private until independent review is complete.
+**/review_key_private.json

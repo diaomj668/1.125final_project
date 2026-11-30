@@ -1,0 +1,66 @@
+{
+  "collected": "2026-11-30T20:50:12.014716+00:00",
+  "requested_model": "claude-sonnet-5-5",
+  "returned_model": "claude-sonnet-5-5",
+  "request_settings": {
+    "max_tokens": 4096,
+    "temperature": "model default (parameter unsupported)"
+  },
+  "elapsed_seconds": 18.2045369999978,
+  "usage": {
+    "input_tokens": 12961,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2737,
+    "output_tokens_details": {
+      "thinking_tokens": 1280
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "stop_reason": "end_turn",
+  "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"Historical/offline plan, not a live availability claim. Driving minutes = distance x 1.3 / 25 km/h, rounded up. Distances were calculated from the catalog coordinates as straight-line (haversine-style) estimates. Legs: Boston Common to Tea Party Ships 4 min, Tea Party Ships to Public Garden 5 min, Public Garden to Gardner Museum 10 min, Gardner Museum to Esplanade 8 min. Opening hours come from the catalog's single hours string, with no day-specific Monday data, so Monday hours are assumed. Boston Tea Party Ships & Museum (10AM-4PM) and the Isabella Stewart Gardner Museum (11AM-5PM) fit wholly inside their listed hours. The Public Garden and Charles River Esplanade are listed as open 24 hours. Costs: the Tea Party Ships have no price tier, so the missing-tier estimate of $15 is used. The Gardner Museum is $$ = $25. The two parks have no price tier listed, so they are counted as $0 (free public parks) even though the missing-tier rule would give $15. Total is $40, within the $100 budget. All stops are within 20 km of the start. No meal stops were included because meals are optional, and no restaurant with a food category was in the catalog. Several catalog places were skipped because their hours were listed as Closed or were unknown, for example the Museum of Fine Arts, USS Constitution Museum, Paul Revere House and Fenway Park. Ticket availability, prices and exact opening days were not verified.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e370803c04bce1:0xd1ee7b7f9a93b4b3\",\n      \"name\": \"Boston Tea Party Ships & Museum\",\n      \"address\": \"Boston Tea Party Ships & Museum, 306 Congress St, Boston, MA 02210, United States\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370803c04bce1:0xd1ee7b7f9a93b4b3?authuser=-1&hl=en&gl=kr\",\n      \"interest\": \"culture\",\n      \"meal\": \"\",\n      \"start\": \"10:04\",\n      \"end\": \"11:34\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e3709e822b60bb:0xcbd77f0b5e16e701\",\n      \"name\": \"Boston Public Garden\",\n      \"address\": \"Boston Public Garden, 4 Charles St, Boston, MA 02108\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709e822b60bb:0xcbd77f0b5e16e701?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"11:39\",\n      \"end\": \"12:39\",\n      \"cost\": 0\n    },\n    {\n      \"dataset_id\": \"0x89e3798a92d68549:0xdac5a0cd0f233abd\",\n      \"name\": \"Isabella Stewart Gardner Museum\",\n      \"address\": \"Isabella Stewart Gardner Museum, 25 Evans Way, Boston, MA 02115\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3798a92d68549:0xdac5a0cd0f233abd?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"culture\",\n      \"meal\": \"\",\n      \"start\": \"12:49\",\n      \"end\": \"14:19\",\n      \"cost\": 25\n    },\n    {\n      \"dataset_id\": \"0x89e37a0a0667d9bf:0xf01e15e2d5decf7a\",\n      \"name\": \"Charles River Esplanade\",\n      \"address\": \"Charles River Esplanade, Boston, MA 02116\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0a0667d9bf:0xf01e15e2d5decf7a?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"14:27\",\n      \"end\": \"15:27\",\n      \"cost\": 0\n    }\n  ]\n}\n```",
+  "raw": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011ChZmjCEfP9SbeZYVTYjhg",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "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"
+      },
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"Historical/offline plan, not a live availability claim. Driving minutes = distance x 1.3 / 25 km/h, rounded up. Distances were calculated from the catalog coordinates as straight-line (haversine-style) estimates. Legs: Boston Common to Tea Party Ships 4 min, Tea Party Ships to Public Garden 5 min, Public Garden to Gardner Museum 10 min, Gardner Museum to Esplanade 8 min. Opening hours come from the catalog's single hours string, with no day-specific Monday data, so Monday hours are assumed. Boston Tea Party Ships & Museum (10AM-4PM) and the Isabella Stewart Gardner Museum (11AM-5PM) fit wholly inside their listed hours. The Public Garden and Charles River Esplanade are listed as open 24 hours. Costs: the Tea Party Ships have no price tier, so the missing-tier estimate of $15 is used. The Gardner Museum is $$ = $25. The two parks have no price tier listed, so they are counted as $0 (free public parks) even though the missing-tier rule would give $15. Total is $40, within the $100 budget. All stops are within 20 km of the start. No meal stops were included because meals are optional, and no restaurant with a food category was in the catalog. Several catalog places were skipped because their hours were listed as Closed or were unknown, for example the Museum of Fine Arts, USS Constitution Museum, Paul Revere House and Fenway Park. Ticket availability, prices and exact opening days were not verified.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e370803c04bce1:0xd1ee7b7f9a93b4b3\",\n      \"name\": \"Boston Tea Party Ships & Museum\",\n      \"address\": \"Boston Tea Party Ships & Museum, 306 Congress St, Boston, MA 02210, United States\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370803c04bce1:0xd1ee7b7f9a93b4b3?authuser=-1&hl=en&gl=kr\",\n      \"interest\": \"culture\",\n      \"meal\": \"\",\n      \"start\": \"10:04\",\n      \"end\": \"11:34\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e3709e822b60bb:0xcbd77f0b5e16e701\",\n      \"name\": \"Boston Public Garden\",\n      \"address\": \"Boston Public Garden, 4 Charles St, Boston, MA 02108\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709e822b60bb:0xcbd77f0b5e16e701?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"11:39\",\n      \"end\": \"12:39\",\n      \"cost\": 0\n    },\n    {\n      \"dataset_id\": \"0x89e3798a92d68549:0xdac5a0cd0f233abd\",\n      \"name\": \"Isabella Stewart Gardner Museum\",\n      \"address\": \"Isabella Stewart Gardner Museum, 25 Evans Way, Boston, MA 02115\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3798a92d68549:0xdac5a0cd0f233abd?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"culture\",\n      \"meal\": \"\",\n      \"start\": \"12:49\",\n      \"end\": \"14:19\",\n      \"cost\": 25\n    },\n    {\n      \"dataset_id\": \"0x89e37a0a0667d9bf:0xf01e15e2d5decf7a\",\n      \"name\": \"Charles River Esplanade\",\n      \"address\": \"Charles River Esplanade, Boston, MA 02116\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0a0667d9bf:0xf01e15e2d5decf7a?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"14:27\",\n      \"end\": \"15:27\",\n      \"cost\": 0\n    }\n  ]\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 12961,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 2737,
+      "output_tokens_details": {
+        "thinking_tokens": 1280
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

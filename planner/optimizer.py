@@ -9,7 +9,7 @@ from .planner import Itinerary, travel_lookup
 
 def schedule(order, req, router):
     origin, depart = req.anchor, req.start_min
-    stops, meals = [], set()
+    stops, meals = [], set(req.completed_meals)
     for old in order:
         b = old.business
         travel, source = travel_lookup(router, origin, [(b.lat, b.lon)], depart, req.trip_date)[0]

@@ -1,0 +1,642 @@
+{
+  "source": "Synthetic fixtures and explicit fault injection; no live APIs or real-world success-rate claim",
+  "passed": 9,
+  "total": 9,
+  "cases": [
+    {
+      "case": "closure_after_completed_lunch",
+      "expected": "replanned",
+      "actual": "replanned",
+      "passed": true,
+      "event": {
+        "completed_count": 1,
+        "now": 750,
+        "closed_ids": [
+          "gallery"
+        ]
+      },
+      "before": [
+        {
+          "dataset_id": "lunch",
+          "name": "DEMO Lunch Kitchen",
+          "address": "DEMO Lunch Kitchen, Boston, MA 02108",
+          "url": "https://example.invalid/demo/lunch",
+          "interest": "food",
+          "meal": "Lunch",
+          "start": "11:30",
+          "end": "12:30",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "gallery",
+          "name": "DEMO Gallery",
+          "address": "DEMO Gallery, Boston, MA 02108",
+          "url": "https://example.invalid/demo/gallery",
+          "interest": "culture",
+          "meal": "",
+          "start": "12:31",
+          "end": "14:01",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "history",
+          "name": "DEMO History Hall",
+          "address": "DEMO History Hall, Boston, MA 02108",
+          "url": "https://example.invalid/demo/history",
+          "interest": "culture",
+          "meal": "",
+          "start": "14:03",
+          "end": "15:33",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "diner",
+          "name": "DEMO Replacement Diner",
+          "address": "DEMO Replacement Diner, Boston, MA 02108",
+          "url": "https://example.invalid/demo/diner",
+          "interest": "food",
+          "meal": "Dinner",
+          "start": "17:30",
+          "end": "18:30",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        }
+      ],
+      "checker_findings": [
+        {
+          "stop_index": 0,
+          "rule": "unavailable",
+          "message": "'DEMO Gallery' was reported closed by the user (not live verified)"
+        }
+      ],
+      "completed": [
+        "lunch"
+      ],
+      "spent_estimate": 12,
+      "remaining_budget": 68,
+      "revised_suffix": [
+        {
+          "dataset_id": "history",
+          "name": "DEMO History Hall",
+          "address": "DEMO History Hall, Boston, MA 02108",
+          "url": "https://example.invalid/demo/history",
+          "interest": "culture",
+          "meal": "",
+          "start": "12:32",
+          "end": "14:02",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "art",
+          "name": "DEMO Art Room",
+          "address": "DEMO Art Room, Boston, MA 02108",
+          "url": "https://example.invalid/demo/art",
+          "interest": "culture",
+          "meal": "",
+          "start": "14:04",
+          "end": "15:34",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "diner",
+          "name": "DEMO Replacement Diner",
+          "address": "DEMO Replacement Diner, Boston, MA 02108",
+          "url": "https://example.invalid/demo/diner",
+          "interest": "food",
+          "meal": "Dinner",
+          "start": "17:30",
+          "end": "18:30",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "stops": 3,
+          "violations": []
+        }
+      ]
+    },
+    {
+      "case": "late_start",
+      "expected": "replanned",
+      "actual": "replanned",
+      "passed": true,
+      "event": {
+        "completed_count": 0,
+        "now": 720
+      },
+      "before": [
+        {
+          "dataset_id": "lunch",
+          "name": "DEMO Lunch Kitchen",
+          "address": "DEMO Lunch Kitchen, Boston, MA 02108",
+          "url": "https://example.invalid/demo/lunch",
+          "interest": "food",
+          "meal": "Lunch",
+          "start": "11:30",
+          "end": "12:30",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "gallery",
+          "name": "DEMO Gallery",
+          "address": "DEMO Gallery, Boston, MA 02108",
+          "url": "https://example.invalid/demo/gallery",
+          "interest": "culture",
+          "meal": "",
+          "start": "12:31",
+          "end": "14:01",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "history",
+          "name": "DEMO History Hall",
+          "address": "DEMO History Hall, Boston, MA 02108",
+          "url": "https://example.invalid/demo/history",
+          "interest": "culture",
+          "meal": "",
+          "start": "14:03",
+          "end": "15:33",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "diner",
+          "name": "DEMO Replacement Diner",
+          "address": "DEMO Replacement Diner, Boston, MA 02108",
+          "url": "https://example.invalid/demo/diner",
+          "interest": "food",
+          "meal": "Dinner",
+          "start": "17:30",
+          "end": "18:30",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        }
+      ],
+      "checker_findings": [
+        {
+          "stop_index": 0,
+          "rule": "within_day",
+          "message": "'DEMO Lunch Kitchen' is outside the day window"
+        },
+        {
+          "stop_index": 0,
+          "rule": "travel_time",
+          "message": "not enough travel time to reach 'DEMO Lunch Kitchen'"
+        }
+      ],
+      "completed": [],
+      "spent_estimate": 0,
+      "remaining_budget": 80,
+      "revised_suffix": [
+        {
+          "dataset_id": "lunch",
+          "name": "DEMO Lunch Kitchen",
+          "address": "DEMO Lunch Kitchen, Boston, MA 02108",
+          "url": "https://example.invalid/demo/lunch",
+          "interest": "food",
+          "meal": "Lunch",
+          "start": "12:01",
+          "end": "13:01",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "gallery",
+          "name": "DEMO Gallery",
+          "address": "DEMO Gallery, Boston, MA 02108",
+          "url": "https://example.invalid/demo/gallery",
+          "interest": "culture",
+          "meal": "",
+          "start": "13:02",
+          "end": "14:32",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "history",
+          "name": "DEMO History Hall",
+          "address": "DEMO History Hall, Boston, MA 02108",
+          "url": "https://example.invalid/demo/history",
+          "interest": "culture",
+          "meal": "",
+          "start": "14:34",
+          "end": "16:04",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "diner",
+          "name": "DEMO Replacement Diner",
+          "address": "DEMO Replacement Diner, Boston, MA 02108",
+          "url": "https://example.invalid/demo/diner",
+          "interest": "food",
+          "meal": "Dinner",
+          "start": "17:30",
+          "end": "18:30",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "stops": 4,
+          "violations": []
+        }
+      ]
+    },
+    {
+      "case": "all_venues_reported_unavailable",
+      "expected": "no_checked_plan",
+      "actual": "no_checked_plan",
+      "passed": true,
+      "event": {
+        "completed_count": 0,
+        "now": 600,
+        "closed_ids": [
+          "gallery",
+          "history",
+          "art",
+          "lunch",
+          "diner",
+          "park"
+        ]
+      },
+      "before": [
+        {
+          "dataset_id": "lunch",
+          "name": "DEMO Lunch Kitchen",
+          "address": "DEMO Lunch Kitchen, Boston, MA 02108",
+          "url": "https://example.invalid/demo/lunch",
+          "interest": "food",
+          "meal": "Lunch",
+          "start": "11:30",
+          "end": "12:30",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "gallery",
+          "name": "DEMO Gallery",
+          "address": "DEMO Gallery, Boston, MA 02108",
+          "url": "https://example.invalid/demo/gallery",
+          "interest": "culture",
+          "meal": "",
+          "start": "12:31",
+          "end": "14:01",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "history",
+          "name": "DEMO History Hall",
+          "address": "DEMO History Hall, Boston, MA 02108",
+          "url": "https://example.invalid/demo/history",
+          "interest": "culture",
+          "meal": "",
+          "start": "14:03",
+          "end": "15:33",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "diner",
+          "name": "DEMO Replacement Diner",
+          "address": "DEMO Replacement Diner, Boston, MA 02108",
+          "url": "https://example.invalid/demo/diner",
+          "interest": "food",
+          "meal": "Dinner",
+          "start": "17:30",
+          "end": "18:30",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        }
+      ],
+      "checker_findings": [
+        {
+          "stop_index": 0,
+          "rule": "unavailable",
+          "message": "'DEMO Lunch Kitchen' was reported closed by the user (not live verified)"
+        },
+        {
+          "stop_index": 1,
+          "rule": "unavailable",
+          "message": "'DEMO Gallery' was reported closed by the user (not live verified)"
+        },
+        {
+          "stop_index": 2,
+          "rule": "unavailable",
+          "message": "'DEMO History Hall' was reported closed by the user (not live verified)"
+        },
+        {
+          "stop_index": 3,
+          "rule": "unavailable",
+          "message": "'DEMO Replacement Diner' was reported closed by the user (not live verified)"
+        }
+      ],
+      "completed": [],
+      "spent_estimate": 0,
+      "remaining_budget": 80,
+      "revised_suffix": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "stops": 0,
+          "violations": [
+            {
+              "stop_index": null,
+              "rule": "required_meal",
+              "message": "Required lunch is missing; constraints were not relaxed"
+            }
+          ],
+          "note": "No checked plan found by bounded search; no limits were relaxed. Required meals: Lunch"
+        }
+      ]
+    },
+    {
+      "case": "late_start_misses_required_lunch",
+      "expected": "no_checked_plan",
+      "actual": "no_checked_plan",
+      "passed": true,
+      "event": {
+        "completed_count": 0,
+        "now": 900
+      },
+      "before": [
+        {
+          "dataset_id": "lunch",
+          "name": "DEMO Lunch Kitchen",
+          "address": "DEMO Lunch Kitchen, Boston, MA 02108",
+          "url": "https://example.invalid/demo/lunch",
+          "interest": "food",
+          "meal": "Lunch",
+          "start": "11:30",
+          "end": "12:30",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "gallery",
+          "name": "DEMO Gallery",
+          "address": "DEMO Gallery, Boston, MA 02108",
+          "url": "https://example.invalid/demo/gallery",
+          "interest": "culture",
+          "meal": "",
+          "start": "12:31",
+          "end": "14:01",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "history",
+          "name": "DEMO History Hall",
+          "address": "DEMO History Hall, Boston, MA 02108",
+          "url": "https://example.invalid/demo/history",
+          "interest": "culture",
+          "meal": "",
+          "start": "14:03",
+          "end": "15:33",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "diner",
+          "name": "DEMO Replacement Diner",
+          "address": "DEMO Replacement Diner, Boston, MA 02108",
+          "url": "https://example.invalid/demo/diner",
+          "interest": "food",
+          "meal": "Dinner",
+          "start": "17:30",
+          "end": "18:30",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        }
+      ],
+      "checker_findings": [
+        {
+          "stop_index": 0,
+          "rule": "within_day",
+          "message": "'DEMO Lunch Kitchen' is outside the day window"
+        },
+        {
+          "stop_index": 0,
+          "rule": "travel_time",
+          "message": "not enough travel time to reach 'DEMO Lunch Kitchen'"
+        },
+        {
+          "stop_index": 1,
+          "rule": "within_day",
+          "message": "'DEMO Gallery' is outside the day window"
+        },
+        {
+          "stop_index": 2,
+          "rule": "within_day",
+          "message": "'DEMO History Hall' is outside the day window"
+        }
+      ],
+      "completed": [],
+      "spent_estimate": 0,
+      "remaining_budget": 80,
+      "revised_suffix": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "stops": 3,
+          "violations": [
+            {
+              "stop_index": null,
+              "rule": "required_meal",
+              "message": "Required lunch is missing; constraints were not relaxed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "insufficient_budget",
+      "expected": "no_checked_plan",
+      "actual": "no_checked_plan",
+      "passed": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "stops": 0,
+          "violations": [
+            {
+              "stop_index": null,
+              "rule": "required_meal",
+              "message": "Required lunch is missing; constraints were not relaxed"
+            }
+          ],
+          "note": "No checked plan found by bounded search; no limits were relaxed. Required meals: Lunch"
+        }
+      ]
+    },
+    {
+      "case": "meal_time_conflict",
+      "expected": "no_checked_plan",
+      "actual": "no_checked_plan",
+      "passed": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "stops": 1,
+          "violations": [
+            {
+              "stop_index": null,
+              "rule": "required_meal",
+              "message": "Required lunch is missing; constraints were not relaxed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "unreachable_routes",
+      "expected": "no_checked_plan",
+      "actual": "no_checked_plan",
+      "passed": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "stops": 0,
+          "violations": [
+            {
+              "stop_index": null,
+              "rule": "required_meal",
+              "message": "Required lunch is missing; constraints were not relaxed"
+            }
+          ],
+          "note": "No checked plan found by bounded search; no limits were relaxed. Required meals: Lunch"
+        }
+      ]
+    },
+    {
+      "case": "route_service_outage",
+      "expected": "explicit_service_error",
+      "passed": true
+    },
+    {
+      "case": "stale_draft_check_reject_rebuild",
+      "expected": "checked_rebuild",
+      "passed": true,
+      "injection": "Synthetic stale first draft; checker sees changed recorded hours. Not a live closure discovery.",
+      "before": [
+        {
+          "dataset_id": "lunch",
+          "name": "DEMO Lunch Kitchen",
+          "address": "DEMO Lunch Kitchen, Boston, MA 02108",
+          "url": "https://example.invalid/demo/lunch",
+          "interest": "food",
+          "meal": "Lunch",
+          "start": "11:30",
+          "end": "12:30",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "gallery",
+          "name": "DEMO Gallery",
+          "address": "DEMO Gallery, Boston, MA 02108",
+          "url": "https://example.invalid/demo/gallery",
+          "interest": "culture",
+          "meal": "",
+          "start": "12:31",
+          "end": "14:01",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "history",
+          "name": "DEMO History Hall",
+          "address": "DEMO History Hall, Boston, MA 02108",
+          "url": "https://example.invalid/demo/history",
+          "interest": "culture",
+          "meal": "",
+          "start": "14:03",
+          "end": "15:33",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "diner",
+          "name": "DEMO Replacement Diner",
+          "address": "DEMO Replacement Diner, Boston, MA 02108",
+          "url": "https://example.invalid/demo/diner",
+          "interest": "food",
+          "meal": "Dinner",
+          "start": "17:30",
+          "end": "18:30",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        }
+      ],
+      "after": [
+        {
+          "dataset_id": "diner",
+          "name": "DEMO Replacement Diner",
+          "address": "DEMO Replacement Diner, Boston, MA 02108",
+          "url": "https://example.invalid/demo/diner",
+          "interest": "food",
+          "meal": "Lunch",
+          "start": "11:30",
+          "end": "12:30",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "history",
+          "name": "DEMO History Hall",
+          "address": "DEMO History Hall, Boston, MA 02108",
+          "url": "https://example.invalid/demo/history",
+          "interest": "culture",
+          "meal": "",
+          "start": "12:32",
+          "end": "14:02",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        },
+        {
+          "dataset_id": "gallery",
+          "name": "DEMO Gallery",
+          "address": "DEMO Gallery, Boston, MA 02108",
+          "url": "https://example.invalid/demo/gallery",
+          "interest": "culture",
+          "meal": "",
+          "start": "14:04",
+          "end": "15:34",
+          "cost": 12,
+          "cost_source": "price tier $ (estimate)"
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "stops": 4,
+          "violations": [
+            {
+              "stop_index": 0,
+              "rule": "open_hours",
+              "message": "'DEMO Lunch Kitchen' is not open for the whole visit"
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "stops": 3,
+          "violations": []
+        }
+      ]
+    }
+  ]
+}

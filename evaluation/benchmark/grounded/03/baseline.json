@@ -1,0 +1,66 @@
+{
+  "collected": "2026-11-30T20:48:48.740112+00:00",
+  "requested_model": "claude-sonnet-5-5",
+  "returned_model": "claude-sonnet-5-5",
+  "request_settings": {
+    "max_tokens": 4096,
+    "temperature": "model default (parameter unsupported)"
+  },
+  "elapsed_seconds": 17.203806249999616,
+  "usage": {
+    "input_tokens": 7973,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2647,
+    "output_tokens_details": {
+      "thinking_tokens": 1323
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "stop_reason": "end_turn",
+  "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"All four stops are outdoor parks from the catalog and are open Wednesday at the planned times (Boston Common 6AM–11:30PM, Public Garden open 24 hours, Castle Island 6:30AM–7PM, Arnold Arboretum 7AM–7PM). Each has rating 4.4 or higher and at least 5 reviews. All are within 20 km of the start (farthest is Arnold Arboretum at about 7.8 km). Driving minutes use distance x 1.3 / 25 km/h, rounded up, with straight-line distances: start to Boston Common 3 min, to Public Garden 2 min, to Castle Island 16 min, to Arnold Arboretum 30 min. Each stop lasts 60 min as an outdoors visit. No meals are planned because meals were optional, so the meal fields are empty. None of the four stops has a price tier in the catalog, so each uses the missing-tier estimate of $15, for a total of $60 against the $80 budget. Actual admission is unknown and may be free. Transport, parking, tax and tip are excluded. Weather, crowding and live availability are unknown. This is a historical/offline plan.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e3709dbc6e232b:0x3f8683fc7ba94f04\",\n      \"name\": \"Boston Common\",\n      \"address\": \"Boston Common, 139 Tremont St 1B Charles St 38 Beacon St 167 Tremont St, 115 Boylston St, Boston, MA 02116, United States\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709dbc6e232b:0x3f8683fc7ba94f04?authuser=-1&hl=en&gl\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"10:03\",\n      \"end\": \"11:03\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e3709e822b60bb:0xcbd77f0b5e16e701\",\n      \"name\": \"Boston Public Garden\",\n      \"address\": \"Boston Public Garden, 4 Charles St, Boston, MA 02108\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709e822b60bb:0xcbd77f0b5e16e701?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"11:05\",\n      \"end\": \"12:05\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e37aafac89e1ef:0x5700933eefbf7922\",\n      \"name\": \"Castle Island\",\n      \"address\": \"Castle Island, 2010 William J Day Blvd, Boston, MA 02127\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37aafac89e1ef:0x5700933eefbf7922?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"12:21\",\n      \"end\": \"13:21\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e37938f4f4116b:0xf445f129ae5414c8\",\n      \"name\": \"Arnold Arboretum of Harvard University\",\n      \"address\": \"Arnold Arboretum of Harvard University, 125 Arborway, Boston, MA 02130\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37938f4f4116b:0xf445f129ae5414c8?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"13:51\",\n      \"end\": \"14:51\",\n      \"cost\": 15\n    }\n  ]\n}\n```",
+  "raw": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011ChZmd8JrgGXMsW1k6Uhw9",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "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"
+      },
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"All four stops are outdoor parks from the catalog and are open Wednesday at the planned times (Boston Common 6AM–11:30PM, Public Garden open 24 hours, Castle Island 6:30AM–7PM, Arnold Arboretum 7AM–7PM). Each has rating 4.4 or higher and at least 5 reviews. All are within 20 km of the start (farthest is Arnold Arboretum at about 7.8 km). Driving minutes use distance x 1.3 / 25 km/h, rounded up, with straight-line distances: start to Boston Common 3 min, to Public Garden 2 min, to Castle Island 16 min, to Arnold Arboretum 30 min. Each stop lasts 60 min as an outdoors visit. No meals are planned because meals were optional, so the meal fields are empty. None of the four stops has a price tier in the catalog, so each uses the missing-tier estimate of $15, for a total of $60 against the $80 budget. Actual admission is unknown and may be free. Transport, parking, tax and tip are excluded. Weather, crowding and live availability are unknown. This is a historical/offline plan.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e3709dbc6e232b:0x3f8683fc7ba94f04\",\n      \"name\": \"Boston Common\",\n      \"address\": \"Boston Common, 139 Tremont St 1B Charles St 38 Beacon St 167 Tremont St, 115 Boylston St, Boston, MA 02116, United States\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709dbc6e232b:0x3f8683fc7ba94f04?authuser=-1&hl=en&gl\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"10:03\",\n      \"end\": \"11:03\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e3709e822b60bb:0xcbd77f0b5e16e701\",\n      \"name\": \"Boston Public Garden\",\n      \"address\": \"Boston Public Garden, 4 Charles St, Boston, MA 02108\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709e822b60bb:0xcbd77f0b5e16e701?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"11:05\",\n      \"end\": \"12:05\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e37aafac89e1ef:0x5700933eefbf7922\",\n      \"name\": \"Castle Island\",\n      \"address\": \"Castle Island, 2010 William J Day Blvd, Boston, MA 02127\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37aafac89e1ef:0x5700933eefbf7922?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"12:21\",\n      \"end\": \"13:21\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e37938f4f4116b:0xf445f129ae5414c8\",\n      \"name\": \"Arnold Arboretum of Harvard University\",\n      \"address\": \"Arnold Arboretum of Harvard University, 125 Arborway, Boston, MA 02130\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37938f4f4116b:0xf445f129ae5414c8?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"13:51\",\n      \"end\": \"14:51\",\n      \"cost\": 15\n    }\n  ]\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 7973,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 2647,
+      "output_tokens_details": {
+        "thinking_tokens": 1323
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

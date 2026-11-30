@@ -1,18 +1,47 @@
 # Docker deployment
 
-Requirements: Docker Desktop and Python 3.10+ for the credential configuration helpers.
+Requirements: Docker Desktop and Python 3.10+. Run commands from this checkout. Data is mounted read-only and is not baked into the image or committed to Git.
 
-1. Put `meta-Massachusetts.json.gz` in `data/raw/`.
-2. Run `bash start-docker.command`. Enter the Anthropic key at the hidden prompt. Optionally enter a Google Routes key.
-3. Open `http://localhost:8000`. The tunnel log prints a temporary public `trycloudflare.com` URL.
-4. Configure the separate website-restricted Maps JavaScript key using `python3 configure-map.py` after the planner is running. Run the helper from the same checkout used to launch Docker Compose; it discovers that checkout's running planner container.
+## First launch
 
-The backend Routes key must allow Routes API. The map display key must allow Maps JavaScript API and restrict websites to your exact public hostname and `http://localhost:8000/*`. The browser display key is intentionally public; never expose the Routes or Anthropic keys.
+1. Obtain the Massachusetts metadata file from the UCSD Google Local source linked in README and place `meta-Massachusetts.json.gz` inside `data/raw/`.
+2. Run `bash start-docker.command`. The optional service keys use hidden prompts. Form planning works without Claude; transit needs the configured Google Routes service.
+3. Open http://127.0.0.1:8000. The tunnel log prints the temporary public URL.
 
-`configure-google.py` updates the Routes key while preserving the map key. `configure-map.py` preserves the Routes and Anthropic keys. Neither helper intentionally saves keys to files; Docker administrators can inspect container environment variables.
+For an external dataset directory, set `PLANNER_DATA_DIR` to that directory before running the launcher. It must contain `meta-Massachusetts.json.gz`. The default is `./data/raw`.
 
-Stop both services with `docker compose --profile share down` from the deployment directory, No API keys are required to stop the services. Alternatively use Docker Desktop to stop the two project containers. The public link changes when the tunnel is recreated. The computer and Docker must stay running. Temporary files can be removed by the operating system.
+## Update the existing demo
 
-For a portable manual launch, set the three environment variables (`ANTHROPIC_API_KEY`, `GOOGLE_MAPS_API_KEY`, `GOOGLE_MAPS_BROWSER_KEY`) securely in your shell and run `docker compose --profile share up -d --build`. Do not put real credentials into source code, Git, screenshots, or a Docker image.
+The deployment helper reuses an explicitly named existing planner container's service settings in memory, builds this checkout, updates the running services and verifies the new public page. It refreshes the README URL and writes a non-secret deployment receipt.
 
-Limits: 50 chat calls per UTC day and 10 chat calls per IP per hour in Compose. Counters reset on restart. Routes calls have no persistent global daily budget. Use a fixed production host, a production HTTP server, request limits and persistent spending controls before broad public use.
+```bash
+python3 scripts/deploy_local.py --data ../data/raw --reuse-container mit125-trip-planner-planner-1
+```
+
+For another machine with metadata in the default directory and service credentials already set securely in the shell:
+
+```bash
+python3 scripts/deploy_local.py --data data/raw
+```
+
+The Compose project name is `mit125-trip-planner` when using this helper. Stop its services with:
+
+```bash
+docker compose -p mit125-trip-planner --profile share down
+```
+
+No API key is needed to stop the services. Docker Desktop must stay running. The temporary Cloudflare hostname may change if the tunnel is recreated. Local form-based and synthetic demos provide a fallback but do not make the public URL permanent.
+
+## Service configuration
+
+The backend Routes key must allow Routes API. The separate website-restricted map display key must allow Maps JavaScript API for the exact public hostname and `http://localhost:8000/*` / `http://127.0.0.1:8000/*` as appropriate. The display key is public by design. Routes and Anthropic keys stay server-side.
+
+`configure-google.py` and `configure-map.py` update existing container settings without intentionally writing credentials to files. Run them from this checkout after deployment. Docker administrators can inspect container environment variables.
+
+For a manual launch, securely set `ANTHROPIC_API_KEY`, `GOOGLE_MAPS_API_KEY`, `GOOGLE_MAPS_BROWSER_KEY`, and optionally `PLANNER_DATA_DIR`, then run:
+
+```bash
+docker compose -p mit125-trip-planner --profile share up -d --build
+```
+
+Limits: Compose sets 50 chat calls per UTC day and 10 chat calls per IP per hour. Counters reset on restart. Routes calls have no persistent global daily budget. The Python development HTTP server and temporary tunnel remain demonstration infrastructure. Stable production hosting and persistent spending controls are deferred.

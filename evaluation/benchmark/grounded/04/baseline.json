@@ -1,0 +1,66 @@
+{
+  "collected": "2026-11-30T20:49:01.048273+00:00",
+  "requested_model": "claude-sonnet-5-5",
+  "returned_model": "claude-sonnet-5-5",
+  "request_settings": {
+    "max_tokens": 4096,
+    "temperature": "model default (parameter unsupported)"
+  },
+  "elapsed_seconds": 12.306243125000037,
+  "usage": {
+    "input_tokens": 8839,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1978,
+    "output_tokens_details": {
+      "thinking_tokens": 718
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "stop_reason": "end_turn",
+  "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"Four shopping stops in downtown Boston, all within about 1 km of Boston Common. Driving minutes use distance x 1.3 / 25 km/h, rounded up: about 2 min to Primark, then 1 min between each later stop. Every visit lasts 45 min and fits inside the recorded opening hours: Primark 10AM-8PM, T.J. Maxx 9:30AM-9PM, Marshalls 9:30AM-9:30PM, Macy's 11AM-8PM. Costs use the price-tier estimates: Primark $ = 12, T.J. Maxx $ = 12, Marshalls with no tier = 15, Macy's $$ = 25. The total is $64, under the $100 budget. No meals are included because they are optional, so there are no meal stops. The day is not filled to 20:00 because only four stops are allowed. The catalog gives no information on actual stock, prices, crowding or parking, and this is a historical/offline plan, not a live availability claim. T.J. Maxx and Marshalls share the 350 Washington St address, so the move between them is likely a short walk or minimal drive, which the plan counts as 1 min. Transport, tax, tip and parking are excluded.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e370831a20027b:0x3e605f0e8ad396c4\",\n      \"name\": \"Primark\",\n      \"address\": \"Primark, 10 Summer St, Boston, MA 02110\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370831a20027b:0x3e605f0e8ad396c4?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"shopping\",\n      \"meal\": \"\",\n      \"start\": \"10:02\",\n      \"end\": \"10:47\",\n      \"cost\": 12\n    },\n    {\n      \"dataset_id\": \"0x89e3708370927693:0x6ee46b3b329ba48a\",\n      \"name\": \"T.J. Maxx\",\n      \"address\": \"T.J. Maxx, 350 Washington St, Boston, MA 02109\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3708370927693:0x6ee46b3b329ba48a?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"shopping\",\n      \"meal\": \"\",\n      \"start\": \"10:48\",\n      \"end\": \"11:33\",\n      \"cost\": 12\n    },\n    {\n      \"dataset_id\": \"0x89e3708370927693:0x1398ba8a8c0ff6c9\",\n      \"name\": \"Marshalls\",\n      \"address\": \"Marshalls, 350 Washington St, Boston, MA 02108\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3708370927693:0x1398ba8a8c0ff6c9?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"shopping\",\n      \"meal\": \"\",\n      \"start\": \"11:34\",\n      \"end\": \"12:19\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e37082c8c2fab3:0x7c672999348bbeb6\",\n      \"name\": \"Macy's\",\n      \"address\": \"Macy's, 450 Washington St, Boston, MA 02111\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37082c8c2fab3:0x7c672999348bbeb6?authuser=-1&hl=en&gl\",\n      \"interest\": \"shopping\",\n      \"meal\": \"\",\n      \"start\": \"12:20\",\n      \"end\": \"13:05\",\n      \"cost\": 25\n    }\n  ]\n}\n```",
+  "raw": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011ChZmePxDjQLS2fcJtFHbn",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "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"
+      },
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"Four shopping stops in downtown Boston, all within about 1 km of Boston Common. Driving minutes use distance x 1.3 / 25 km/h, rounded up: about 2 min to Primark, then 1 min between each later stop. Every visit lasts 45 min and fits inside the recorded opening hours: Primark 10AM-8PM, T.J. Maxx 9:30AM-9PM, Marshalls 9:30AM-9:30PM, Macy's 11AM-8PM. Costs use the price-tier estimates: Primark $ = 12, T.J. Maxx $ = 12, Marshalls with no tier = 15, Macy's $$ = 25. The total is $64, under the $100 budget. No meals are included because they are optional, so there are no meal stops. The day is not filled to 20:00 because only four stops are allowed. The catalog gives no information on actual stock, prices, crowding or parking, and this is a historical/offline plan, not a live availability claim. T.J. Maxx and Marshalls share the 350 Washington St address, so the move between them is likely a short walk or minimal drive, which the plan counts as 1 min. Transport, tax, tip and parking are excluded.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e370831a20027b:0x3e605f0e8ad396c4\",\n      \"name\": \"Primark\",\n      \"address\": \"Primark, 10 Summer St, Boston, MA 02110\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370831a20027b:0x3e605f0e8ad396c4?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"shopping\",\n      \"meal\": \"\",\n      \"start\": \"10:02\",\n      \"end\": \"10:47\",\n      \"cost\": 12\n    },\n    {\n      \"dataset_id\": \"0x89e3708370927693:0x6ee46b3b329ba48a\",\n      \"name\": \"T.J. Maxx\",\n      \"address\": \"T.J. Maxx, 350 Washington St, Boston, MA 02109\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3708370927693:0x6ee46b3b329ba48a?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"shopping\",\n      \"meal\": \"\",\n      \"start\": \"10:48\",\n      \"end\": \"11:33\",\n      \"cost\": 12\n    },\n    {\n      \"dataset_id\": \"0x89e3708370927693:0x1398ba8a8c0ff6c9\",\n      \"name\": \"Marshalls\",\n      \"address\": \"Marshalls, 350 Washington St, Boston, MA 02108\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3708370927693:0x1398ba8a8c0ff6c9?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"shopping\",\n      \"meal\": \"\",\n      \"start\": \"11:34\",\n      \"end\": \"12:19\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e37082c8c2fab3:0x7c672999348bbeb6\",\n      \"name\": \"Macy's\",\n      \"address\": \"Macy's, 450 Washington St, Boston, MA 02111\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37082c8c2fab3:0x7c672999348bbeb6?authuser=-1&hl=en&gl\",\n      \"interest\": \"shopping\",\n      \"meal\": \"\",\n      \"start\": \"12:20\",\n      \"end\": \"13:05\",\n      \"cost\": 25\n    }\n  ]\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 8839,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1978,
+      "output_tokens_details": {
+        "thinking_tokens": 718
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

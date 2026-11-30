@@ -1,0 +1,61 @@
+{
+  "status": "planned",
+  "stops": [
+    {
+      "dataset_id": "0x89e370831a20027b:0x3e605f0e8ad396c4",
+      "name": "Primark",
+      "address": "Primark, 10 Summer St, Boston, MA 02110",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370831a20027b:0x3e605f0e8ad396c4?authuser=-1&hl=en&gl=us",
+      "interest": "shopping",
+      "meal": "",
+      "start": "10:02",
+      "end": "10:47",
+      "cost": 12,
+      "cost_source": "price tier $ (estimate)"
+    },
+    {
+      "dataset_id": "0x89e370bdb219dc35:0xdfa758dd70dfd698",
+      "name": "CambridgeSide",
+      "address": "CambridgeSide, 100 Cambridgeside Pl, Cambridge, MA 02141",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370bdb219dc35:0xdfa758dd70dfd698?authuser=-1&hl=en&gl=us",
+      "interest": "shopping",
+      "meal": "",
+      "start": "11:00",
+      "end": "11:45",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    },
+    {
+      "dataset_id": "0x89e3709fb6fddd07:0xbe3034e549bbe342",
+      "name": "Cheers",
+      "address": "Cheers, 84 Beacon St, Boston, MA 02108",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709fb6fddd07:0xbe3034e549bbe342?authuser=-1&hl=en&gl=us",
+      "interest": "food",
+      "meal": "Lunch",
+      "start": "11:50",
+      "end": "12:50",
+      "cost": 25,
+      "cost_source": "price tier $$ (estimate)"
+    },
+    {
+      "dataset_id": "0x89e37a7332665ff1:0xd8c0a184ba4be6a5",
+      "name": "The Friendly Toast Restaurant",
+      "address": "The Friendly Toast Restaurant, 35 Stanhope St, Boston, MA 02116, United States",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a7332665ff1:0xd8c0a184ba4be6a5?authuser=-1&hl=en&gl=kr",
+      "interest": "food",
+      "meal": "Dinner",
+      "start": "17:30",
+      "end": "18:30",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "stops": 4,
+      "violations": [],
+      "note": null
+    }
+  ]
+}

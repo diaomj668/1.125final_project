@@ -1,0 +1,66 @@
+{
+  "collected": "2026-11-30T20:48:12.487011+00:00",
+  "requested_model": "claude-sonnet-5-5",
+  "returned_model": "claude-sonnet-5-5",
+  "request_settings": {
+    "max_tokens": 4096,
+    "temperature": "model default (parameter unsupported)"
+  },
+  "elapsed_seconds": 17.40995091699733,
+  "usage": {
+    "input_tokens": 8247,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2446,
+    "output_tokens_details": {
+      "thinking_tokens": 1386
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "stop_reason": "end_turn",
+  "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"Planned for Monday from Boston Common, driving only, with 3 stops (under the 4-stop cap). The catalog lists one set of hours per place and no day-specific hours, so I assumed those hours apply on Monday. Driving minutes use haversine-style distance x 1.3 / 25 km/h, rounded up: Common to The Friendly Toast about 6 min, The Friendly Toast to Gourmet Dumpling House about 4 min (arrive about 11:10, wait until 11:30 for the Lunch window), Gourmet Dumpling House to Mike's Pastry about 5 min. The Friendly Toast has no price tier in the catalog, so I used the $15 missing-tier estimate. Estimated total is $39 per person, within the $40 budget; transport, tax, tip and parking are excluded. Mike's Pastry is a snack/dessert stop, so its meal field is empty. Dinner is skipped (meals are optional) to stay within budget. Actual menus, prices and wait times are unknown. This is a historical/offline plan, not a live availability claim.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e37a7332665ff1:0xd8c0a184ba4be6a5\",\n      \"name\": \"The Friendly Toast Restaurant\",\n      \"address\": \"The Friendly Toast Restaurant, 35 Stanhope St, Boston, MA 02116, United States\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a7332665ff1:0xd8c0a184ba4be6a5?authuser=-1&hl=en&gl=kr\",\n      \"interest\": \"food\",\n      \"meal\": \"Breakfast\",\n      \"start\": \"10:06\",\n      \"end\": \"11:06\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e37a783db0392b:0x1158d83df4de9423\",\n      \"name\": \"Gourmet Dumpling House\",\n      \"address\": \"Gourmet Dumpling House, 52 Beach St, Boston, MA 02111\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a783db0392b:0x1158d83df4de9423?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"food\",\n      \"meal\": \"Lunch\",\n      \"start\": \"11:30\",\n      \"end\": \"12:30\",\n      \"cost\": 12\n    },\n    {\n      \"dataset_id\": \"0x89e2a8354a3149b3:0xae43e856bd3d5deb\",\n      \"name\": \"Mike's Pastry\",\n      \"address\": \"Mike's Pastry, 300 Hanover St, Boston, MA 02113\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e2a8354a3149b3:0xae43e856bd3d5deb?authuser=-1&hl=en&gl\",\n      \"interest\": \"food\",\n      \"meal\": \"\",\n      \"start\": \"12:35\",\n      \"end\": \"13:35\",\n      \"cost\": 12\n    }\n  ]\n}\n```",
+  "raw": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011ChZmaSozsMdeQtYBRymNR",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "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"
+      },
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"Planned for Monday from Boston Common, driving only, with 3 stops (under the 4-stop cap). The catalog lists one set of hours per place and no day-specific hours, so I assumed those hours apply on Monday. Driving minutes use haversine-style distance x 1.3 / 25 km/h, rounded up: Common to The Friendly Toast about 6 min, The Friendly Toast to Gourmet Dumpling House about 4 min (arrive about 11:10, wait until 11:30 for the Lunch window), Gourmet Dumpling House to Mike's Pastry about 5 min. The Friendly Toast has no price tier in the catalog, so I used the $15 missing-tier estimate. Estimated total is $39 per person, within the $40 budget; transport, tax, tip and parking are excluded. Mike's Pastry is a snack/dessert stop, so its meal field is empty. Dinner is skipped (meals are optional) to stay within budget. Actual menus, prices and wait times are unknown. This is a historical/offline plan, not a live availability claim.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e37a7332665ff1:0xd8c0a184ba4be6a5\",\n      \"name\": \"The Friendly Toast Restaurant\",\n      \"address\": \"The Friendly Toast Restaurant, 35 Stanhope St, Boston, MA 02116, United States\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a7332665ff1:0xd8c0a184ba4be6a5?authuser=-1&hl=en&gl=kr\",\n      \"interest\": \"food\",\n      \"meal\": \"Breakfast\",\n      \"start\": \"10:06\",\n      \"end\": \"11:06\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e37a783db0392b:0x1158d83df4de9423\",\n      \"name\": \"Gourmet Dumpling House\",\n      \"address\": \"Gourmet Dumpling House, 52 Beach St, Boston, MA 02111\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a783db0392b:0x1158d83df4de9423?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"food\",\n      \"meal\": \"Lunch\",\n      \"start\": \"11:30\",\n      \"end\": \"12:30\",\n      \"cost\": 12\n    },\n    {\n      \"dataset_id\": \"0x89e2a8354a3149b3:0xae43e856bd3d5deb\",\n      \"name\": \"Mike's Pastry\",\n      \"address\": \"Mike's Pastry, 300 Hanover St, Boston, MA 02113\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e2a8354a3149b3:0xae43e856bd3d5deb?authuser=-1&hl=en&gl\",\n      \"interest\": \"food\",\n      \"meal\": \"\",\n      \"start\": \"12:35\",\n      \"end\": \"13:35\",\n      \"cost\": 12\n    }\n  ]\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 8247,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 2446,
+      "output_tokens_details": {
+        "thinking_tokens": 1386
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

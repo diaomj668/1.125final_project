@@ -1,0 +1,526 @@
+{
+  "source": "Local HTTP smoke check on real 2021 metadata, walking distance estimates; closure deliberately simulated, no live verification and no model calls.",
+  "before": {
+    "start": {
+      "lat": 42.3601,
+      "lon": -71.0589,
+      "label": "Boston Common"
+    },
+    "end": null,
+    "days": [
+      {
+        "travel_total_min": 41,
+        "waiting_total_min": 169,
+        "end_leg": null,
+        "trip_date": "2026-12-05",
+        "day": "Saturday",
+        "planned": true,
+        "stops": [
+          {
+            "dataset_id": "0x89e370866bb028a7:0xc2f8ab58860405",
+            "recommendation_reason": "9,998 dataset reviews \u00b7 4.5 stars; selected for popularity, quality, interests and distance",
+            "name": "Faneuil Hall Marketplace",
+            "address": "Faneuil Hall Marketplace, 4 S Market St, Boston, MA 02109",
+            "lat": 42.360189,
+            "lon": -71.0551145,
+            "interest": "culture",
+            "meal": "",
+            "start": "10:06",
+            "end": "11:36",
+            "start_min": 606,
+            "end_min": 696,
+            "travel_min": 6,
+            "travel_source": "walking-estimate",
+            "cost": 15,
+            "cost_source": "no price recorded (default estimate)",
+            "rating": 4.5,
+            "reviews": 9998,
+            "hours": "10AM\u20138PM",
+            "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370866bb028a7:0xc2f8ab58860405?authuser=-1&hl=en&gl=us"
+          },
+          {
+            "dataset_id": "0x89e37085f3085631:0x57b1c27214abd128",
+            "recommendation_reason": "5,694 dataset reviews \u00b7 4.4 stars; selected for popularity, quality, interests and distance",
+            "name": "Union Oyster House",
+            "address": "Union Oyster House, 41 Union St, Boston, MA 02108",
+            "lat": 42.361287999999995,
+            "lon": -71.05690799999999,
+            "interest": "food",
+            "meal": "Lunch",
+            "start": "11:40",
+            "end": "12:40",
+            "start_min": 700,
+            "end_min": 760,
+            "travel_min": 4,
+            "travel_source": "walking-estimate",
+            "cost": 25,
+            "cost_source": "price tier $$ (estimate)",
+            "rating": 4.4,
+            "reviews": 5694,
+            "hours": "11AM\u20139PM",
+            "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37085f3085631:0x57b1c27214abd128?authuser=-1&hl=en&gl"
+          },
+          {
+            "dataset_id": "0x89e3707d60bfd085:0xdda63d8ad6157d49",
+            "recommendation_reason": "9,998 dataset reviews \u00b7 4.5 stars; selected for popularity, quality, interests and distance",
+            "name": "New England Aquarium",
+            "address": "New England Aquarium, 1 Central Wharf, Boston, MA 02110",
+            "lat": 42.3592478,
+            "lon": -71.0491475,
+            "interest": "culture",
+            "meal": "",
+            "start": "12:52",
+            "end": "14:22",
+            "start_min": 772,
+            "end_min": 862,
+            "travel_min": 12,
+            "travel_source": "walking-estimate",
+            "cost": 25,
+            "cost_source": "price tier $$ (estimate)",
+            "rating": 4.5,
+            "reviews": 9998,
+            "hours": "9AM\u20136PM",
+            "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3707d60bfd085:0xdda63d8ad6157d49?authuser=-1&hl=en&gl=us"
+          },
+          {
+            "dataset_id": "0x89e37a80312391f7:0xb8f874bb24bfb41e",
+            "recommendation_reason": "2,138 dataset reviews \u00b7 4.5 stars; selected for popularity, quality, interests and distance",
+            "name": "Row 34",
+            "address": "Row 34, 383 Congress St, Boston, MA 02210, United States",
+            "lat": 42.3495426,
+            "lon": -71.04760739999999,
+            "interest": "food",
+            "meal": "Dinner",
+            "start": "17:30",
+            "end": "18:30",
+            "start_min": 1050,
+            "end_min": 1110,
+            "travel_min": 19,
+            "travel_source": "walking-estimate",
+            "cost": 15,
+            "cost_source": "no price recorded (default estimate)",
+            "rating": 4.5,
+            "reviews": 2138,
+            "hours": "11:30AM\u201310PM",
+            "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a80312391f7:0xb8f874bb24bfb41e?authuser=-1&hl=en&gl=kr"
+          }
+        ],
+        "attempts": [
+          {
+            "n": 1,
+            "stops": 4,
+            "violations": []
+          }
+        ]
+      }
+    ],
+    "total_cost": 80.0,
+    "budget_per_day": 80.0,
+    "road_routing_offline": false,
+    "scope_city": "",
+    "max_leg_min": 45,
+    "recommendation_strategy": "Review popularity, rating, visitor relevance and distance; rating >= 4.0",
+    "recommendation_source": "Your Massachusetts dataset, September 2021 snapshot; reviews are a popularity proxy, not visitor counts",
+    "travel_mode": "walking",
+    "trip_date": "2026-12-05",
+    "parking_buffer_min": 0,
+    "uses_google": false,
+    "routing_notes": [
+      "Walking estimate: straight-line distance \u00d7 1.3 at 4.5 km/h; paths, crossings and accessibility are not verified."
+    ],
+    "required_meals": [
+      "Lunch"
+    ],
+    "demo": false
+  },
+  "after": {
+    "start": {
+      "lat": 42.3601,
+      "lon": -71.0589,
+      "label": "Boston Common"
+    },
+    "end": null,
+    "days": [
+      {
+        "travel_total_min": 35,
+        "waiting_total_min": 0,
+        "end_leg": null,
+        "trip_date": "2026-12-05",
+        "day": "Saturday",
+        "planned": true,
+        "stops": [
+          {
+            "dataset_id": "0x89e370866bb028a7:0xc2f8ab58860405",
+            "recommendation_reason": "9,998 dataset reviews \u00b7 4.5 stars; selected for popularity, quality, interests and distance",
+            "name": "Faneuil Hall Marketplace",
+            "address": "Faneuil Hall Marketplace, 4 S Market St, Boston, MA 02109",
+            "lat": 42.360189,
+            "lon": -71.0551145,
+            "interest": "culture",
+            "meal": "",
+            "start": "10:06",
+            "end": "11:36",
+            "start_min": 606,
+            "end_min": 696,
+            "travel_min": 6,
+            "travel_source": "walking-estimate",
+            "cost": 15,
+            "cost_source": "no price recorded (default estimate)",
+            "rating": 4.5,
+            "reviews": 9998,
+            "hours": "10AM\u20138PM",
+            "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370866bb028a7:0xc2f8ab58860405?authuser=-1&hl=en&gl=us",
+            "completed": true
+          },
+          {
+            "dataset_id": "0x89e3708eb0148c6f:0x9068102cef5e449c",
+            "recommendation_reason": "4,045 dataset reviews \u00b7 4.6 stars; selected for popularity, quality, interests and distance",
+            "name": "Regina Pizzeria",
+            "address": "Regina Pizzeria, 11 1/2 Thacher St, Boston, MA 02113",
+            "lat": 42.3654261,
+            "lon": -71.0568787,
+            "interest": "food",
+            "meal": "Lunch",
+            "start": "11:47",
+            "end": "12:47",
+            "start_min": 707,
+            "end_min": 767,
+            "travel_min": 11,
+            "travel_source": "walking-estimate",
+            "cost": 25,
+            "cost_source": "price tier $$ (estimate)",
+            "rating": 4.6,
+            "reviews": 4045,
+            "hours": "11AM\u201310PM",
+            "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3708eb0148c6f:0x9068102cef5e449c?authuser=-1&hl=en&gl=us"
+          },
+          {
+            "dataset_id": "0x89e370f21ceb539b:0x4331f7947542c00d",
+            "recommendation_reason": "8,467 dataset reviews \u00b7 4.7 stars; selected for popularity, quality, interests and distance",
+            "name": "Boston National Historical Park",
+            "address": "Boston National Historical Park, Building 5, Charlestown Navy Yard, Boston, MA 02109",
+            "lat": 42.373162,
+            "lon": -71.056834,
+            "interest": "culture",
+            "meal": "",
+            "start": "13:02",
+            "end": "14:32",
+            "start_min": 782,
+            "end_min": 872,
+            "travel_min": 15,
+            "travel_source": "walking-estimate",
+            "cost": 15,
+            "cost_source": "no price recorded (default estimate)",
+            "rating": 4.7,
+            "reviews": 8467,
+            "hours": "10AM\u20135PM",
+            "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370f21ceb539b:0x4331f7947542c00d?authuser=-1&hl=en&gl=us"
+          },
+          {
+            "dataset_id": "0x89e370f4778a4f39:0xa5c2057045470ca5",
+            "recommendation_reason": "5,144 dataset reviews \u00b7 4.7 stars; selected for popularity, quality, interests and distance",
+            "name": "USS Constitution Museum",
+            "address": "USS Constitution Museum, Building 22, Charlestown Navy Yard, Charlestown, MA 02129",
+            "lat": 42.3739796,
+            "lon": -71.0554239,
+            "interest": "culture",
+            "meal": "",
+            "start": "14:35",
+            "end": "16:05",
+            "start_min": 875,
+            "end_min": 965,
+            "travel_min": 3,
+            "travel_source": "walking-estimate",
+            "cost": 15,
+            "cost_source": "no price recorded (default estimate)",
+            "rating": 4.7,
+            "reviews": 5144,
+            "hours": "10AM\u20135PM",
+            "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370f4778a4f39:0xa5c2057045470ca5?authuser=-1&hl=en&gl=us"
+          }
+        ],
+        "attempts": [
+          {
+            "n": 1,
+            "stops": 3,
+            "violations": []
+          }
+        ],
+        "completed_count": 1
+      }
+    ],
+    "total_cost": 70,
+    "budget_per_day": 80.0,
+    "road_routing_offline": false,
+    "scope_city": "",
+    "max_leg_min": 45,
+    "recommendation_strategy": "Review popularity, rating, visitor relevance and distance; rating >= 4.0",
+    "recommendation_source": "Your Massachusetts dataset, September 2021 snapshot; reviews are a popularity proxy, not visitor counts",
+    "travel_mode": "walking",
+    "trip_date": "2026-12-05",
+    "parking_buffer_min": 0,
+    "uses_google": false,
+    "routing_notes": [
+      "Walking estimate: straight-line distance \u00d7 1.3 at 4.5 km/h; paths, crossings and accessibility are not verified."
+    ],
+    "demo": false,
+    "required_meals": [
+      "Lunch"
+    ],
+    "recovery": {
+      "status": "replanned",
+      "day_index": 0,
+      "event_source": "User-reported disruption / simulation; no live closure verification",
+      "current_time": "11:36",
+      "current_position": {
+        "lat": 42.360189,
+        "lon": -71.0551145,
+        "label": "Current position (user-reported or last completed stop)"
+      },
+      "spent_estimate": 15,
+      "remaining_budget": 65.0,
+      "completed_count": 1,
+      "closed_places": [
+        "Union Oyster House"
+      ],
+      "before": [
+        {
+          "dataset_id": "0x89e370866bb028a7:0xc2f8ab58860405",
+          "recommendation_reason": "9,998 dataset reviews \u00b7 4.5 stars; selected for popularity, quality, interests and distance",
+          "name": "Faneuil Hall Marketplace",
+          "address": "Faneuil Hall Marketplace, 4 S Market St, Boston, MA 02109",
+          "lat": 42.360189,
+          "lon": -71.0551145,
+          "interest": "culture",
+          "meal": "",
+          "start": "10:06",
+          "end": "11:36",
+          "start_min": 606,
+          "end_min": 696,
+          "travel_min": 6,
+          "travel_source": "walking-estimate",
+          "cost": 15,
+          "cost_source": "no price recorded (default estimate)",
+          "rating": 4.5,
+          "reviews": 9998,
+          "hours": "10AM\u20138PM",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370866bb028a7:0xc2f8ab58860405?authuser=-1&hl=en&gl=us",
+          "completed": true
+        },
+        {
+          "dataset_id": "0x89e37085f3085631:0x57b1c27214abd128",
+          "recommendation_reason": "5,694 dataset reviews \u00b7 4.4 stars; selected for popularity, quality, interests and distance",
+          "name": "Union Oyster House",
+          "address": "Union Oyster House, 41 Union St, Boston, MA 02108",
+          "lat": 42.361287999999995,
+          "lon": -71.05690799999999,
+          "interest": "food",
+          "meal": "Lunch",
+          "start": "11:40",
+          "end": "12:40",
+          "start_min": 700,
+          "end_min": 760,
+          "travel_min": 4,
+          "travel_source": "walking-estimate",
+          "cost": 25,
+          "cost_source": "price tier $$ (estimate)",
+          "rating": 4.4,
+          "reviews": 5694,
+          "hours": "11AM\u20139PM",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37085f3085631:0x57b1c27214abd128?authuser=-1&hl=en&gl"
+        },
+        {
+          "dataset_id": "0x89e3707d60bfd085:0xdda63d8ad6157d49",
+          "recommendation_reason": "9,998 dataset reviews \u00b7 4.5 stars; selected for popularity, quality, interests and distance",
+          "name": "New England Aquarium",
+          "address": "New England Aquarium, 1 Central Wharf, Boston, MA 02110",
+          "lat": 42.3592478,
+          "lon": -71.0491475,
+          "interest": "culture",
+          "meal": "",
+          "start": "12:52",
+          "end": "14:22",
+          "start_min": 772,
+          "end_min": 862,
+          "travel_min": 12,
+          "travel_source": "walking-estimate",
+          "cost": 25,
+          "cost_source": "price tier $$ (estimate)",
+          "rating": 4.5,
+          "reviews": 9998,
+          "hours": "9AM\u20136PM",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3707d60bfd085:0xdda63d8ad6157d49?authuser=-1&hl=en&gl=us"
+        },
+        {
+          "dataset_id": "0x89e37a80312391f7:0xb8f874bb24bfb41e",
+          "recommendation_reason": "2,138 dataset reviews \u00b7 4.5 stars; selected for popularity, quality, interests and distance",
+          "name": "Row 34",
+          "address": "Row 34, 383 Congress St, Boston, MA 02210, United States",
+          "lat": 42.3495426,
+          "lon": -71.04760739999999,
+          "interest": "food",
+          "meal": "Dinner",
+          "start": "17:30",
+          "end": "18:30",
+          "start_min": 1050,
+          "end_min": 1110,
+          "travel_min": 19,
+          "travel_source": "walking-estimate",
+          "cost": 15,
+          "cost_source": "no price recorded (default estimate)",
+          "rating": 4.5,
+          "reviews": 2138,
+          "hours": "11:30AM\u201310PM",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a80312391f7:0xb8f874bb24bfb41e?authuser=-1&hl=en&gl=kr"
+        }
+      ],
+      "checker_findings": [
+        {
+          "rule": "unavailable",
+          "message": "'Union Oyster House' was reported closed by the user (not live verified)"
+        }
+      ],
+      "after": [
+        {
+          "dataset_id": "0x89e370866bb028a7:0xc2f8ab58860405",
+          "recommendation_reason": "9,998 dataset reviews \u00b7 4.5 stars; selected for popularity, quality, interests and distance",
+          "name": "Faneuil Hall Marketplace",
+          "address": "Faneuil Hall Marketplace, 4 S Market St, Boston, MA 02109",
+          "lat": 42.360189,
+          "lon": -71.0551145,
+          "interest": "culture",
+          "meal": "",
+          "start": "10:06",
+          "end": "11:36",
+          "start_min": 606,
+          "end_min": 696,
+          "travel_min": 6,
+          "travel_source": "walking-estimate",
+          "cost": 15,
+          "cost_source": "no price recorded (default estimate)",
+          "rating": 4.5,
+          "reviews": 9998,
+          "hours": "10AM\u20138PM",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370866bb028a7:0xc2f8ab58860405?authuser=-1&hl=en&gl=us",
+          "completed": true
+        },
+        {
+          "dataset_id": "0x89e3708eb0148c6f:0x9068102cef5e449c",
+          "recommendation_reason": "4,045 dataset reviews \u00b7 4.6 stars; selected for popularity, quality, interests and distance",
+          "name": "Regina Pizzeria",
+          "address": "Regina Pizzeria, 11 1/2 Thacher St, Boston, MA 02113",
+          "lat": 42.3654261,
+          "lon": -71.0568787,
+          "interest": "food",
+          "meal": "Lunch",
+          "start": "11:47",
+          "end": "12:47",
+          "start_min": 707,
+          "end_min": 767,
+          "travel_min": 11,
+          "travel_source": "walking-estimate",
+          "cost": 25,
+          "cost_source": "price tier $$ (estimate)",
+          "rating": 4.6,
+          "reviews": 4045,
+          "hours": "11AM\u201310PM",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3708eb0148c6f:0x9068102cef5e449c?authuser=-1&hl=en&gl=us"
+        },
+        {
+          "dataset_id": "0x89e370f21ceb539b:0x4331f7947542c00d",
+          "recommendation_reason": "8,467 dataset reviews \u00b7 4.7 stars; selected for popularity, quality, interests and distance",
+          "name": "Boston National Historical Park",
+          "address": "Boston National Historical Park, Building 5, Charlestown Navy Yard, Boston, MA 02109",
+          "lat": 42.373162,
+          "lon": -71.056834,
+          "interest": "culture",
+          "meal": "",
+          "start": "13:02",
+          "end": "14:32",
+          "start_min": 782,
+          "end_min": 872,
+          "travel_min": 15,
+          "travel_source": "walking-estimate",
+          "cost": 15,
+          "cost_source": "no price recorded (default estimate)",
+          "rating": 4.7,
+          "reviews": 8467,
+          "hours": "10AM\u20135PM",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370f21ceb539b:0x4331f7947542c00d?authuser=-1&hl=en&gl=us"
+        },
+        {
+          "dataset_id": "0x89e370f4778a4f39:0xa5c2057045470ca5",
+          "recommendation_reason": "5,144 dataset reviews \u00b7 4.7 stars; selected for popularity, quality, interests and distance",
+          "name": "USS Constitution Museum",
+          "address": "USS Constitution Museum, Building 22, Charlestown Navy Yard, Charlestown, MA 02129",
+          "lat": 42.3739796,
+          "lon": -71.0554239,
+          "interest": "culture",
+          "meal": "",
+          "start": "14:35",
+          "end": "16:05",
+          "start_min": 875,
+          "end_min": 965,
+          "travel_min": 3,
+          "travel_source": "walking-estimate",
+          "cost": 15,
+          "cost_source": "no price recorded (default estimate)",
+          "rating": 4.7,
+          "reviews": 5144,
+          "hours": "10AM\u20135PM",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370f4778a4f39:0xa5c2057045470ca5?authuser=-1&hl=en&gl=us"
+        }
+      ],
+      "message": "Replacement suffix passed dataset checks; original deadline, city, mode and estimated budget retained."
+    }
+  },
+  "required_lunch_conflict": {
+    "start": {
+      "lat": 42.3601,
+      "lon": -71.0589,
+      "label": "Boston Common"
+    },
+    "end": null,
+    "days": [
+      {
+        "travel_total_min": 0,
+        "waiting_total_min": 0,
+        "end_leg": null,
+        "trip_date": null,
+        "day": "Saturday",
+        "planned": false,
+        "stops": [],
+        "attempts": [
+          {
+            "n": 1,
+            "stops": 1,
+            "violations": [
+              {
+                "rule": "required_meal",
+                "message": "Required lunch is missing; constraints were not relaxed"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "total_cost": 0.0,
+    "budget_per_day": 80.0,
+    "road_routing_offline": false,
+    "scope_city": "",
+    "max_leg_min": 45,
+    "recommendation_strategy": "Review popularity, rating, visitor relevance and distance; rating >= 4.0",
+    "recommendation_source": "Your Massachusetts dataset, September 2021 snapshot; reviews are a popularity proxy, not visitor counts",
+    "travel_mode": "walking",
+    "trip_date": "2026-12-05",
+    "parking_buffer_min": 0,
+    "uses_google": false,
+    "routing_notes": [
+      "Walking estimate: straight-line distance \u00d7 1.3 at 4.5 km/h; paths, crossings and accessibility are not verified."
+    ],
+    "required_meals": [
+      "Lunch"
+    ],
+    "demo": false
+  }
+}

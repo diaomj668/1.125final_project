@@ -1,0 +1,66 @@
+{
+  "collected": "2026-11-30T20:49:30.941607+00:00",
+  "requested_model": "claude-sonnet-5-5",
+  "returned_model": "claude-sonnet-5-5",
+  "request_settings": {
+    "max_tokens": 4096,
+    "temperature": "model default (parameter unsupported)"
+  },
+  "elapsed_seconds": 14.378932833998988,
+  "usage": {
+    "input_tokens": 15805,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2082,
+    "output_tokens_details": {
+      "thinking_tokens": 1018
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "stop_reason": "end_turn",
+  "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"Historical/offline plan from the shared catalog only; no live availability is claimed. Opening hours are the catalog's single daily ranges, and Saturday-specific hours, ticket requirements and timed-entry rules are unknown. Drive times use distance x 1.3 / 25 km/h, rounded up: Boston Common to Paul Revere House is about 2 min, Paul Revere House to Union Oyster House about 2 min, and Union Oyster House to Boston Tea Party Ships about 4 min. Costs: Paul Revere House and Boston Tea Party Ships have no price tier in the catalog, so each uses the missing-tier default of $15. Union Oyster House is $$ = $25. The estimated total is $55, within the $60 budget. Actual admission prices are not in the data. Transport, tax, tip and parking are excluded. Only Lunch is used, and Breakfast and Dinner are skipped because meals are optional. I stopped at 3 stops because a fourth, such as Mike's Pastry at $12, would push the estimate to $67, over budget. All stops are within about 1.5 km of the start, well inside the 20 km limit.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e370891c593eb5:0x703fcf0804432bcc\",\n      \"name\": \"The Paul Revere House\",\n      \"address\": \"The Paul Revere House, 19 N Square, Boston, MA 02113\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370891c593eb5:0x703fcf0804432bcc?authuser=-1&hl=en&gl\",\n      \"interest\": \"culture\",\n      \"meal\": \"\",\n      \"start\": \"10:02\",\n      \"end\": \"11:32\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e37085f3085631:0x57b1c27214abd128\",\n      \"name\": \"Union Oyster House\",\n      \"address\": \"Union Oyster House, 41 Union St, Boston, MA 02108\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37085f3085631:0x57b1c27214abd128?authuser=-1&hl=en&gl\",\n      \"interest\": \"food\",\n      \"meal\": \"Lunch\",\n      \"start\": \"11:34\",\n      \"end\": \"12:34\",\n      \"cost\": 25\n    },\n    {\n      \"dataset_id\": \"0x89e370803c04bce1:0xd1ee7b7f9a93b4b3\",\n      \"name\": \"Boston Tea Party Ships & Museum\",\n      \"address\": \"Boston Tea Party Ships & Museum, 306 Congress St, Boston, MA 02210, United States\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370803c04bce1:0xd1ee7b7f9a93b4b3?authuser=-1&hl=en&gl=kr\",\n      \"interest\": \"culture\",\n      \"meal\": \"\",\n      \"start\": \"12:38\",\n      \"end\": \"14:08\",\n      \"cost\": 15\n    }\n  ]\n}\n```",
+  "raw": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011ChZmgTCFD7yJtR3up2xR2",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSuxQKEAgUGAI4AUIIdGhpbmtpbmcSDHYLpckfujwlENTkSBoMeveldXQgPb2ySRHzIjA4X1z+wxdYJr7DhF8K0StK7erEl27XKK2jX6f7JJNCFU7978BTeF+OntloV2wyoDIq2BMC2wTY2fSLdLemdUywlBDt05EATIO40S6sQw19LBwqBeidxNbW4pDJ2m8iUPWFceFJygHSvWKKyhvc9ofj98NOwPXQ9TcGaG28lGxyvnsxVV+DZGMJATs8R79/r1G4GuuVA9dKYsvwPgiLZwkKvJ7nIaJmAZ8x+oj9tCbGn5VnuEH002/5+qs7C5O8B86H7CxaECI2wA32HeoWAeC6hzoQ49kbcmj+ELZRyrMXQYs7bhJ8W1bB+9ERYohXBdaaX9n4uUZMmcKhbQW6U9Fm1s7ZiUbvJSNqArP7OTBpjr3ion/qfEpUfNtTkHmVPPVEU2kSWvxfBCuK5QTcdXrdon5e+szW6KEbtfr2XF1YxuKLVzd0syQdhAUqpc1Ao1ylnBhAx9apsEWS8y2yMsNws7rdQnNWNmIhZo8IX/HWL2qsaecuUiHiqDUbPjgk5BtTJBov0MpdMUpuYxg9ABuN8CfX1ZJ7la88JdDJXEYUyisesquRkJCUNuI9xEkrFPldPeciLf+iG5x+UBvOy1mlJLIuSrc/HtCNOsn8n5/rCiZL1505A9XnqdyKfwnyWMKOI9V+r25EDXQAImJcl8m09ZUljSpzUZKTETjPQWz8aaqiybQVXjIPvFN3/Im81cv++J0UhHXf+jsbSuCPlCPgP3QT0e7W/cTXtHKSgXLjJz05WLki4ajv/BhNeS3K+mQJt03Rjxmxy8yaihVxu1abDegwr8+QwJ/BOllrHUa1DJKNm0zIN2IObXdB0J2/UifMtYo3ut/qmwgZ186lP6D6wvwxdp9nZJsT3S6TC20Ho1YXtzIyToyOsw9iAbYNl1UI1uOpCpw9/xebwC5Uz2UYk1FSimbiAipFCC/CB1eIf+XZV/ZG917rwt9xstw+1NlXUlKR6Pr0yBCI0ciQuOUiFrCd0rZZJ5alH+Vu3PV/LahF6WH2E3QnWyjjUIEJhgXxsyFeAHZAK1AXZGvTx+OMUIyvQpZMXYOLxUvM9x0qk3igNZUO6y824MFak4PtT/6vru3RmMoij+8v1ccYbb6RRxCJrlSlzg1Cza5Edo2Iy545vH9vDNSy5/7wFAVcoG9vtLPEOGgMh4LCD/qYYGAr6zLG6H+aXF5XpsNu7xxRPAW9veg9DyyFq0j8NTdzmbaBHMcUvVDDPVVdPqdeHgGXN2pEB7bwiMzPcwIyl5Z7C2tv1CbWB2GAtN4Y8yg2thoj3w1MP3/1mmPoYdHPG8Dbtpu1nrHeEw+1nCVPd7LKcQ9L7tl0O/yfdDDu1rgZe95Tic0OiJsVaMsr3k8ze+33OHP7sCuAdfYKlDuAARjcP/tpevIsr1zG7uAhfkhv+YBimXhiwlQ3QbzB5QbIovS64bF4j95t8U3qAiIWS2K5blsdBqFkEiBgpWR+d9cmrIAJTkxnxCMC/Q53M/9K+ELSO8bcKkjUzH6SIPMyj9zuaY/QvlTZ0+0NCfd/2b16SgFwzcwfqPD9O2wYrauKijGy6zvEZJgJbtcH4RcFNuyXYN83ZK7K7EI+TgkRI3saEUkSj/Ux+qICqKqWlKkhFqPC2YPLJOYNd8x9OHytHNyhR12MUxl7/qCs1PY534D9TIBzMdhdSlER/F/GQ9Yr5s6UMxX26sB1ZS1/StGUbrkhnaXV87IYyjldP7kR8vV+WIlGgkC6gOAz3IYBAw2ZE3ZcujHqH5SXBQSILebyJry33OZmqD254ZoeggUiQWoDgGBzMRgPpxfvVLkMlFsJ/bpQxLusg8u3OOgMy5lJJxEleebwiCBRPXp0ePkRdgh4OWcL2rgYci/uLQ56yOSkF3BpNYdSwf1nwyMU/yo7cpZFBMbxmkyOYJMMZxToat2VdmvfD3n46zr7wypWe2CktUhYXxKLTa1YsAZ9bT5M1tF1ZHUV5s8fKjLxDKLFP+DVOCNeJvjITnUcsTNIeWTW2O/o44k1kXUAQzLG2JBAiTe0kPAreXWwyNv0cY4Ss77D8Xl26WK4erkWHqMPOJ+ijpwTdvZyRTLEzrlA1vvxmkS6WaSGYrycoaNe8h5HC1qGmOy4zNYJRMJeWIwrt/lD/KiWhsoTFxGLhbATlKk0Lrv4lyOqArn4jDZs6fkuXGGskabJGr1PtmQqBO2zgMZlc/OgCYK7N3S5dH3G1Ue1A8ZxXm7vYbuhQfQNKkl6BJV/psm2olljYGblzm4+GO2UiXmCEuxZuaOAjx3Oqfg3WmF1JrktogF+ysFbYXzq/XoN7v7MLts4UTnwWzjJwEQV/wCsmbjAi0Z5II7MnJVxfWjwl4A++iAbQAfXrXMlMtFCLdwSZW2yrrrVjn1ihqol/E57aqKRhB5VWBz8p6D9HnP0bTwsPmE5tqNeJBPl/9BF5HL4mMYHP0w86aA6Awb/qLCfz0QLTaSoTZilPs00n+neac2OvKE7oDQrWJFKSvJEqIAhaFMmUGNf1uhf224u+WnAkH2UqgYsLoe8qa7ZcxvbxXXiOMC4mBO6G5AUTBH8V/aLwsD0geqkK6zNG1zKC2jZELPv/eT0J6zRNuGxaQ2d/FMWzz07/N14foPjViHazkA6aJIKN1y39FCY3Bhhlgpg10VI5GbIKK/3sfgF7yVkGYyImTBZtCNznhJOWgCwqUncJ8HTTA8o+pcwEBelPKMqSDZWvrN1MLls2p9zrTgiBUxNRDGjXZlnsvexQh1zUzl2adhOrQPSEaX7kTXEFR6Oolcf+7W2Xov8nyHtimlUmygLkCTVA6Hud6dMYDqMsLG++L7cOcBwElCIfkyMQt9iYhrwsXMJPhJs4eXcWyi6oojPR5QPLpDBPa10qCOzjaVHarjJ1K47+Oga01qy79uAlkodJp4o4YVGn1oVuOsoWr7E+QZr98NjVp7ffflvKFyKQQaS56PVzzsvhI5lbuXcmvkDwtJ2ZmIXD+jh2+9ar+TZ2bC0b4MnjBrexWIAsi428xNEcwWekXYrHGf5XeiaFv+AqSx9/+sB1M3lPCSv4wLq4SJa/My6mTGJTKZSxP9BH1xadmsssbaLQGdSOoczrrTs/2IUTMrlqskAWgxOFYdMLQntjCOsIFb8dnzDwAeLrWS9tUtnegEprNxLe7v0Q5Z2oIZzmN0dWvtFk/XLtrCG/HLQm1Ndjx8f/2w7+6BByFrhdSIxpMkG9ysdKKcVqngDvOCqkBckk9sfWpsXVjUW5AoXAFOgjem2qRgFmkGixYOEpAEoFFiavcDsGoQmQwn94oYZqiGOrOY+c2qIrzxS79oftQ1CiBUABBUq1GayTFYxjRJEG4jE9IZE92ZYg2pNA43C4p1N+ANjTHYUQEcriE+cnUWiIObk+zT8/VTiz2IbjLQxI8qk/LlYfxdEN1whlUgUi4rzDrIYAQ=="
+      },
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"Historical/offline plan from the shared catalog only; no live availability is claimed. Opening hours are the catalog's single daily ranges, and Saturday-specific hours, ticket requirements and timed-entry rules are unknown. Drive times use distance x 1.3 / 25 km/h, rounded up: Boston Common to Paul Revere House is about 2 min, Paul Revere House to Union Oyster House about 2 min, and Union Oyster House to Boston Tea Party Ships about 4 min. Costs: Paul Revere House and Boston Tea Party Ships have no price tier in the catalog, so each uses the missing-tier default of $15. Union Oyster House is $$ = $25. The estimated total is $55, within the $60 budget. Actual admission prices are not in the data. Transport, tax, tip and parking are excluded. Only Lunch is used, and Breakfast and Dinner are skipped because meals are optional. I stopped at 3 stops because a fourth, such as Mike's Pastry at $12, would push the estimate to $67, over budget. All stops are within about 1.5 km of the start, well inside the 20 km limit.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e370891c593eb5:0x703fcf0804432bcc\",\n      \"name\": \"The Paul Revere House\",\n      \"address\": \"The Paul Revere House, 19 N Square, Boston, MA 02113\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370891c593eb5:0x703fcf0804432bcc?authuser=-1&hl=en&gl\",\n      \"interest\": \"culture\",\n      \"meal\": \"\",\n      \"start\": \"10:02\",\n      \"end\": \"11:32\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e37085f3085631:0x57b1c27214abd128\",\n      \"name\": \"Union Oyster House\",\n      \"address\": \"Union Oyster House, 41 Union St, Boston, MA 02108\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37085f3085631:0x57b1c27214abd128?authuser=-1&hl=en&gl\",\n      \"interest\": \"food\",\n      \"meal\": \"Lunch\",\n      \"start\": \"11:34\",\n      \"end\": \"12:34\",\n      \"cost\": 25\n    },\n    {\n      \"dataset_id\": \"0x89e370803c04bce1:0xd1ee7b7f9a93b4b3\",\n      \"name\": \"Boston Tea Party Ships & Museum\",\n      \"address\": \"Boston Tea Party Ships & Museum, 306 Congress St, Boston, MA 02210, United States\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370803c04bce1:0xd1ee7b7f9a93b4b3?authuser=-1&hl=en&gl=kr\",\n      \"interest\": \"culture\",\n      \"meal\": \"\",\n      \"start\": \"12:38\",\n      \"end\": \"14:08\",\n      \"cost\": 15\n    }\n  ]\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 15805,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 2082,
+      "output_tokens_details": {
+        "thinking_tokens": 1018
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

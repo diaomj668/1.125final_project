@@ -1,0 +1,528 @@
+[
+  {
+    "dataset_id": "0x89e37085f3085631:0x57b1c27214abd128",
+    "name": "Union Oyster House",
+    "address": "Union Oyster House, 41 Union St, Boston, MA 02108",
+    "lat": 42.361287999999995,
+    "lon": -71.05690799999999,
+    "categories": [
+      "Seafood restaurant",
+      "Restaurant"
+    ],
+    "rating": 4.4,
+    "reviews": 5694,
+    "price_tier": "$$",
+    "hours": "11AM–8PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37085f3085631:0x57b1c27214abd128?authuser=-1&hl=en&gl"
+  },
+  {
+    "dataset_id": "0x89e3709fb6fddd07:0xbe3034e549bbe342",
+    "name": "Cheers",
+    "address": "Cheers, 84 Beacon St, Boston, MA 02108",
+    "lat": 42.355923399999995,
+    "lon": -71.0712784,
+    "categories": [
+      "Restaurant",
+      "American restaurant",
+      "Bar",
+      "Pub"
+    ],
+    "rating": 4.4,
+    "reviews": 4981,
+    "price_tier": "$$",
+    "hours": "11AM–9PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709fb6fddd07:0xbe3034e549bbe342?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e3708eb0148c6f:0x9068102cef5e449c",
+    "name": "Regina Pizzeria",
+    "address": "Regina Pizzeria, 11 1/2 Thacher St, Boston, MA 02113",
+    "lat": 42.3654261,
+    "lon": -71.0568787,
+    "categories": [
+      "Pizza restaurant",
+      "Bar",
+      "Restaurant"
+    ],
+    "rating": 4.6,
+    "reviews": 4045,
+    "price_tier": "$$",
+    "hours": "11AM–9PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3708eb0148c6f:0x9068102cef5e449c?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e37a1d0c91a07d:0x4362c8cbf41b3aa4",
+    "name": "House of Blues Boston",
+    "address": "House of Blues Boston, 15 Lansdowne St, Boston, MA 02215",
+    "lat": 42.3473999,
+    "lon": -71.0956987,
+    "categories": [
+      "Live music venue",
+      "American restaurant",
+      "Banquet hall",
+      "Concert hall",
+      "Event planner",
+      "Event ticket seller",
+      "Event venue",
+      "Fine dining restaurant",
+      "Lounge",
+      "Wedding venue"
+    ],
+    "rating": 4.3,
+    "reviews": 3924,
+    "price_tier": "$$",
+    "hours": "4–10PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a1d0c91a07d:0x4362c8cbf41b3aa4?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e37a0dfd6ee6cf:0x5d78c9f7f1ab1fdc",
+    "name": "The Cheesecake Factory",
+    "address": "The Cheesecake Factory, 115 Huntington Ave, Boston, MA 02199",
+    "lat": 42.3459167,
+    "lon": -71.0818779,
+    "categories": [
+      "Restaurant",
+      "American restaurant",
+      "Dessert restaurant"
+    ],
+    "rating": 4.3,
+    "reviews": 3908,
+    "price_tier": "$$",
+    "hours": "11AM–10PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0dfd6ee6cf:0x5d78c9f7f1ab1fdc?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e37087bf50b88d:0x1ab6b4c662b99d78",
+    "name": "Legal Sea Foods",
+    "address": "Legal Sea Foods, 255 State St, Boston, MA 02109",
+    "lat": 42.3593857,
+    "lon": -71.0513553,
+    "categories": [
+      "Seafood restaurant",
+      "Bar"
+    ],
+    "rating": 4.4,
+    "reviews": 3834,
+    "price_tier": "$$$",
+    "hours": "12–9PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37087bf50b88d:0x1ab6b4c662b99d78?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e374db667ffa73:0x9cf3b83db7d8a585",
+    "name": "Dave & Buster's",
+    "address": "Dave & Buster's, 271 Mishawum Rd, Woburn, MA 01801",
+    "lat": 42.5025124,
+    "lon": -71.138762,
+    "categories": [
+      "Restaurant",
+      "Amusement center",
+      "Bar & grill",
+      "Family restaurant",
+      "Video arcade"
+    ],
+    "rating": 4.1,
+    "reviews": 3747,
+    "price_tier": "$$",
+    "hours": "11AM–10PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e374db667ffa73:0x9cf3b83db7d8a585?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e3728d2752944b:0x33e0cbd51bccb077",
+    "name": "Kowloon Restaurant",
+    "address": "Kowloon Restaurant, 948 Broadway, Saugus, MA 01906",
+    "lat": 42.4678642,
+    "lon": -71.0248924,
+    "categories": [
+      "Asian restaurant",
+      "Bar",
+      "Chinese restaurant",
+      "Function room facility",
+      "Restaurant"
+    ],
+    "rating": 4.2,
+    "reviews": 3571,
+    "price_tier": "$$",
+    "hours": "11:30AM–2AM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3728d2752944b:0x33e0cbd51bccb077?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e3707e3a26fbdb:0x28cc6d13871fcf33",
+    "name": "The Barking Crab",
+    "address": "The Barking Crab, 88 Sleeper St, Boston, MA 02210",
+    "lat": 42.3536651,
+    "lon": -71.0487571,
+    "categories": [
+      "Crab house",
+      "Restaurant",
+      "Seafood restaurant"
+    ],
+    "rating": 4.2,
+    "reviews": 3464,
+    "price_tier": "$$",
+    "hours": "4–8PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3707e3a26fbdb:0x28cc6d13871fcf33?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e379f42bf4faff:0xa1a78d6ae38fdd9c",
+    "name": "Wahlburgers",
+    "address": "Wahlburgers, 132 Brookline Ave, Boston, MA 02215",
+    "lat": 42.345045999999996,
+    "lon": -71.10059269999999,
+    "categories": [
+      "Hamburger restaurant",
+      "American restaurant",
+      "Bar"
+    ],
+    "rating": 4.2,
+    "reviews": 3265,
+    "price_tier": "$$",
+    "hours": "11AM–9PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e379f42bf4faff:0xa1a78d6ae38fdd9c?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e2a8354a3149b3:0xae43e856bd3d5deb",
+    "name": "Mike's Pastry",
+    "address": "Mike's Pastry, 300 Hanover St, Boston, MA 02113",
+    "lat": 42.3641693,
+    "lon": -71.0542126,
+    "categories": [
+      "Pastry shop",
+      "Bakery",
+      "Cake shop"
+    ],
+    "rating": 4.5,
+    "reviews": 3256,
+    "price_tier": "$",
+    "hours": "8AM–10PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e2a8354a3149b3:0xae43e856bd3d5deb?authuser=-1&hl=en&gl"
+  },
+  {
+    "dataset_id": "0x89e37a7332665ff1:0xd8c0a184ba4be6a5",
+    "name": "The Friendly Toast Restaurant",
+    "address": "The Friendly Toast Restaurant, 35 Stanhope St, Boston, MA 02116, United States",
+    "lat": 42.3485151,
+    "lon": -71.0732672,
+    "categories": [
+      "Breakfast restaurant",
+      "American restaurant",
+      "Brunch restaurant",
+      "Diner"
+    ],
+    "rating": 4.6,
+    "reviews": 3191,
+    "price_tier": null,
+    "hours": "8AM–3PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a7332665ff1:0xd8c0a184ba4be6a5?authuser=-1&hl=en&gl=kr"
+  },
+  {
+    "dataset_id": "0x89e37a82a704f083:0x401df052ed7a6fa2",
+    "name": "Legal Sea Foods - Harborside",
+    "address": "Legal Sea Foods - Harborside, 270 Northern Ave, Boston, MA 02210",
+    "lat": 42.3486426,
+    "lon": -71.0377109,
+    "categories": [
+      "Seafood restaurant",
+      "Bar"
+    ],
+    "rating": 4.4,
+    "reviews": 3130,
+    "price_tier": "$$$",
+    "hours": "12–9PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a82a704f083:0x401df052ed7a6fa2?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e37a74bb4b6163:0xf580159a9275eb47",
+    "name": "FiRE+iCE",
+    "address": "FiRE+iCE, 205 Berkeley St, Boston, MA 02116",
+    "lat": 42.3506305,
+    "lon": -71.0725025,
+    "categories": [
+      "American restaurant",
+      "Restaurant"
+    ],
+    "rating": 4.3,
+    "reviews": 2753,
+    "price_tier": "$$",
+    "hours": "4–9PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a74bb4b6163:0xf580159a9275eb47?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e379f5e3d9fe1b:0xa265a864b0f05b6a",
+    "name": "Tasty Burger",
+    "address": "Tasty Burger, 1301 Boylston St, Boston, MA 02215",
+    "lat": 42.3447623,
+    "lon": -71.0983754,
+    "categories": [
+      "Hamburger restaurant",
+      "American restaurant",
+      "Fast food restaurant",
+      "Restaurant"
+    ],
+    "rating": 4.5,
+    "reviews": 2713,
+    "price_tier": "$",
+    "hours": "11AM–10PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e379f5e3d9fe1b:0xa265a864b0f05b6a?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e30d3c3f164ca5:0xb261eab22f5355fe",
+    "name": "MarketStreet Lynnfield",
+    "address": "MarketStreet Lynnfield, 600 Market St, Lynnfield, MA 01940",
+    "lat": 42.5163988,
+    "lon": -71.0351043,
+    "categories": [
+      "Shopping mall",
+      "Clothing store",
+      "Fitness center",
+      "Grocery store",
+      "Restaurant"
+    ],
+    "rating": 4.5,
+    "reviews": 2634,
+    "price_tier": null,
+    "hours": "10AM–8PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e30d3c3f164ca5:0xb261eab22f5355fe?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e3704485f294d3:0xe3bb89796701aac6",
+    "name": "Santarpio's Pizza",
+    "address": "Santarpio's Pizza, 111 Chelsea St, Boston, MA 02128",
+    "lat": 42.372665,
+    "lon": -71.03527199999999,
+    "categories": [
+      "Pizza restaurant"
+    ],
+    "rating": 4.5,
+    "reviews": 2587,
+    "price_tier": "$",
+    "hours": "11:30AM–9PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3704485f294d3:0xe3bb89796701aac6?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e37a0ef037cc93:0xdb4e885f04209890",
+    "name": "Shake Shack",
+    "address": "Shake Shack, 234-236 Newbury St, Boston, MA 02116",
+    "lat": 42.349638999999996,
+    "lon": -71.08155599999999,
+    "categories": [
+      "Hamburger restaurant",
+      "American restaurant",
+      "Fast food restaurant",
+      "Delivery Restaurant",
+      "Takeout Restaurant"
+    ],
+    "rating": 4.4,
+    "reviews": 2562,
+    "price_tier": "$$",
+    "hours": "11AM–10PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0ef037cc93:0xdb4e885f04209890?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e37a742cd16be7:0x568421f5eeffa08d",
+    "name": "Maggiano's Little Italy",
+    "address": "Maggiano's Little Italy, 4 Columbus Ave, Boston, MA 02116, United States",
+    "lat": 42.3510373,
+    "lon": -71.0684935,
+    "categories": [
+      "Restaurant",
+      "Bar",
+      "Caterer",
+      "Event venue",
+      "Italian restaurant"
+    ],
+    "rating": 4.4,
+    "reviews": 2524,
+    "price_tier": null,
+    "hours": "11:30AM–10PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a742cd16be7:0x568421f5eeffa08d?authuser=-1&hl=en&gl=kr"
+  },
+  {
+    "dataset_id": "0x89e37a0548a16b3d:0x7aaa015e08ce0c04",
+    "name": "Trident Booksellers & Cafe",
+    "address": "Trident Booksellers & Cafe, 338 Newbury St, Boston, MA 02115",
+    "lat": 42.3483574,
+    "lon": -71.0866905,
+    "categories": [
+      "Cafe",
+      "Book store",
+      "Restaurant"
+    ],
+    "rating": 4.5,
+    "reviews": 2515,
+    "price_tier": "$$",
+    "hours": "8AM–9PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0548a16b3d:0x7aaa015e08ce0c04?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e377428fa19323:0xd9bc3333eb842d0c",
+    "name": "Border Cafe",
+    "address": "Border Cafe, 32 Church St, Cambridge, MA 02138",
+    "lat": 42.3742934,
+    "lon": -71.1202318,
+    "categories": [
+      "Tex-Mex restaurant",
+      "Mexican restaurant",
+      "Restaurant"
+    ],
+    "rating": 4.5,
+    "reviews": 2496,
+    "price_tier": "$",
+    "hours": "11:30AM–12AM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e377428fa19323:0xd9bc3333eb842d0c?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e377548fd8bda7:0x589b9c005c670c09",
+    "name": "Toscanini's Ice Cream",
+    "address": "Toscanini's Ice Cream, 159 First St, Cambridge, MA 02139",
+    "lat": 42.366014,
+    "lon": -71.0782227,
+    "categories": [
+      "Ice cream shop",
+      "Cake shop",
+      "Coffee shop"
+    ],
+    "rating": 4.7,
+    "reviews": 2493,
+    "price_tier": "$$",
+    "hours": "Closed",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e377548fd8bda7:0x589b9c005c670c09?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e3708f2de4ee09:0x3bf3e0fd562f98e7",
+    "name": "Neptune Oyster",
+    "address": "Neptune Oyster, 63 Salem St # 1, Boston, MA 02113",
+    "lat": 42.363239,
+    "lon": -71.055968,
+    "categories": [
+      "Seafood restaurant",
+      "Oyster bar restaurant",
+      "Restaurant"
+    ],
+    "rating": 4.5,
+    "reviews": 2487,
+    "price_tier": "$$$",
+    "hours": "11AM–9:30PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3708f2de4ee09:0x3bf3e0fd562f98e7?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e370864436afc5:0x96b558383f126f6c",
+    "name": "The Black Rose",
+    "address": "The Black Rose, 160 State St, Boston, MA 02109",
+    "lat": 42.3594139,
+    "lon": -71.0536611,
+    "categories": [
+      "Irish pub",
+      "Bar & grill",
+      "Pub",
+      "Restaurant"
+    ],
+    "rating": 4.4,
+    "reviews": 2478,
+    "price_tier": "$$",
+    "hours": "11:30AM–10PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370864436afc5:0x96b558383f126f6c?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e37a783db0392b:0x1158d83df4de9423",
+    "name": "Gourmet Dumpling House",
+    "address": "Gourmet Dumpling House, 52 Beach St, Boston, MA 02111",
+    "lat": 42.351516,
+    "lon": -71.0606735,
+    "categories": [
+      "Dumpling restaurant",
+      "Restaurant"
+    ],
+    "rating": 4.2,
+    "reviews": 2384,
+    "price_tier": "$",
+    "hours": "11AM–9:30PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a783db0392b:0x1158d83df4de9423?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e37a791d9edfd1:0xafd3592fb700d8fb",
+    "name": "South Street Diner",
+    "address": "South Street Diner, 178 Kneeland St, Boston, MA 02111",
+    "lat": 42.349868,
+    "lon": -71.057744,
+    "categories": [
+      "Diner",
+      "American restaurant",
+      "Breakfast restaurant",
+      "Hamburger restaurant",
+      "Pancake restaurant"
+    ],
+    "rating": 4.1,
+    "reviews": 2384,
+    "price_tier": "$",
+    "hours": "Open 24 hours",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a791d9edfd1:0xafd3592fb700d8fb?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e37a9d6f4a416d:0x94d4209f737b02e4",
+    "name": "Yankee Lobster",
+    "address": "Yankee Lobster, 300 Northern Ave, Boston, MA 02210",
+    "lat": 42.3478381,
+    "lon": -71.0359354,
+    "categories": [
+      "Seafood restaurant",
+      "Restaurant",
+      "Seafood market"
+    ],
+    "rating": 4.4,
+    "reviews": 2376,
+    "price_tier": "$$",
+    "hours": "12–7PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a9d6f4a416d:0x94d4209f737b02e4?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e3711833dae7cf:0x2c82978ae33a0ed6",
+    "name": "Texas Roadhouse",
+    "address": "Texas Roadhouse, 31 Mystic View Rd, Everett, MA 02149",
+    "lat": 42.40014,
+    "lon": -71.06978,
+    "categories": [
+      "Steak house",
+      "American restaurant",
+      "New American restaurant"
+    ],
+    "rating": 4.3,
+    "reviews": 2365,
+    "price_tier": "$$",
+    "hours": "3–10PM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3711833dae7cf:0x2c82978ae33a0ed6?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e37a0fb3130c95:0x46d4fdbd9cdc5790",
+    "name": "Top of the Hub",
+    "address": "Top of the Hub, 800 Boylston St, Boston, MA 02199",
+    "lat": 42.347118599999995,
+    "lon": -71.0825193,
+    "categories": [
+      "American restaurant",
+      "Lounge"
+    ],
+    "rating": 4.3,
+    "reviews": 2346,
+    "price_tier": "$$$",
+    "hours": "11:30AM–12:15AM",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0fb3130c95:0x46d4fdbd9cdc5790?authuser=-1&hl=en&gl=us"
+  },
+  {
+    "dataset_id": "0x89e39e4898a42c5f:0x48db47f60b05bf11",
+    "name": "Border Cafe",
+    "address": "Border Cafe, 128 Middlesex Turnpike, Burlington, MA 01803",
+    "lat": 42.484643999999996,
+    "lon": -71.220779,
+    "categories": [
+      "Cajun restaurant",
+      "Mexican restaurant",
+      "Restaurant",
+      "Tex-Mex restaurant"
+    ],
+    "rating": 4.3,
+    "reviews": 2313,
+    "price_tier": "$",
+    "hours": "Closed",
+    "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e39e4898a42c5f:0x48db47f60b05bf11?authuser=-1&hl=en&gl=us"
+  }
+]

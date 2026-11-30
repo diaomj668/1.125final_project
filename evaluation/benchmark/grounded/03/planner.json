@@ -1,0 +1,61 @@
+{
+  "status": "planned",
+  "stops": [
+    {
+      "dataset_id": "0x89e3709dbc6e232b:0x3f8683fc7ba94f04",
+      "name": "Boston Common",
+      "address": "Boston Common, 139 Tremont St 1B Charles St 38 Beacon St 167 Tremont St, 115 Boylston St, Boston, MA 02116, United States",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709dbc6e232b:0x3f8683fc7ba94f04?authuser=-1&hl=en&gl",
+      "interest": "outdoors",
+      "meal": "",
+      "start": "10:03",
+      "end": "11:03",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    },
+    {
+      "dataset_id": "0x89e3709e822b60bb:0xcbd77f0b5e16e701",
+      "name": "Boston Public Garden",
+      "address": "Boston Public Garden, 4 Charles St, Boston, MA 02108",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709e822b60bb:0xcbd77f0b5e16e701?authuser=-1&hl=en&gl=us",
+      "interest": "outdoors",
+      "meal": "",
+      "start": "11:05",
+      "end": "12:05",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    },
+    {
+      "dataset_id": "0x89e37a0a0667d9bf:0xf01e15e2d5decf7a",
+      "name": "Charles River Esplanade",
+      "address": "Charles River Esplanade, Boston, MA 02116",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0a0667d9bf:0xf01e15e2d5decf7a?authuser=-1&hl=en&gl=us",
+      "interest": "outdoors",
+      "meal": "",
+      "start": "12:08",
+      "end": "13:08",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    },
+    {
+      "dataset_id": "0x89e37a0eeaa36255:0xbd1b9dc5c8e3b848",
+      "name": "Copley Square",
+      "address": "Copley Square, 560 Boylston St, Boston, MA 02116",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0eeaa36255:0xbd1b9dc5c8e3b848?authuser=-1&hl=en&gl=us",
+      "interest": "outdoors",
+      "meal": "",
+      "start": "13:11",
+      "end": "14:11",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "stops": 4,
+      "violations": [],
+      "note": null
+    }
+  ]
+}

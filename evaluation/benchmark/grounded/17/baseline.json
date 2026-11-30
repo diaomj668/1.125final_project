@@ -1,0 +1,66 @@
+{
+  "collected": "2026-11-30T20:53:17.713965+00:00",
+  "requested_model": "claude-sonnet-5-5",
+  "returned_model": "claude-sonnet-5-5",
+  "request_settings": {
+    "max_tokens": 4096,
+    "temperature": "model default (parameter unsupported)"
+  },
+  "elapsed_seconds": 19.764830499996606,
+  "usage": {
+    "input_tokens": 15748,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2953,
+    "output_tokens_details": {
+      "thinking_tokens": 1616
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "stop_reason": "end_turn",
+  "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"Historical/offline plan, not a live availability claim. Driving minutes use haversine distance x 1.3 / 25 km/h, rounded up. Drive from start to Boston Common is about 3 min, so the day begins at 10:03. Boston Common to Gourmet Dumpling House is about 2 min. Gourmet Dumpling House to Castle Island is about 14 min. Castle Island to Regina Pizzeria is about 15 min (arrive about 17:15, wait until 17:30). The plan has only 4 stops: two outdoors, a lunch and a dinner. Estimated place cost is $12 + $25 = $37, under the $40 budget. All stops are within 20 km of the start, rated at least 4.0 with at least 5 reviews, and fit inside the recorded opening hours. Lunch starts at 11:30 to match the lunch window, and dinner starts at 17:30 to match the dinner window. There is idle time between 12:30 and 16:00, which could be used to drive to Castle Island early and relax. The dataset has no menu, reservation, or wait-time information, so those are unknown. Parking, transport, tax and tip are excluded. Park entries carry no price tier, so they are costed at $0.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e3709dbc6e232b:0x3f8683fc7ba94f04\",\n      \"name\": \"Boston Common\",\n      \"address\": \"Boston Common, 139 Tremont St 1B Charles St 38 Beacon St 167 Tremont St, 115 Boylston St, Boston, MA 02116, United States\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709dbc6e232b:0x3f8683fc7ba94f04?authuser=-1&hl=en&gl\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"10:03\",\n      \"end\": \"11:03\",\n      \"cost\": 0\n    },\n    {\n      \"dataset_id\": \"0x89e37a783db0392b:0x1158d83df4de9423\",\n      \"name\": \"Gourmet Dumpling House\",\n      \"address\": \"Gourmet Dumpling House, 52 Beach St, Boston, MA 02111\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a783db0392b:0x1158d83df4de9423?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"food\",\n      \"meal\": \"Lunch\",\n      \"start\": \"11:30\",\n      \"end\": \"12:30\",\n      \"cost\": 12\n    },\n    {\n      \"dataset_id\": \"0x89e37aafac89e1ef:0x5700933eefbf7922\",\n      \"name\": \"Castle Island\",\n      \"address\": \"Castle Island, 2010 William J Day Blvd, Boston, MA 02127\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37aafac89e1ef:0x5700933eefbf7922?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"16:00\",\n      \"end\": \"17:00\",\n      \"cost\": 0\n    },\n    {\n      \"dataset_id\": \"0x89e3708eb0148c6f:0x9068102cef5e449c\",\n      \"name\": \"Regina Pizzeria\",\n      \"address\": \"Regina Pizzeria, 11 1/2 Thacher St, Boston, MA 02113\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3708eb0148c6f:0x9068102cef5e449c?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"food\",\n      \"meal\": \"Dinner\",\n      \"start\": \"17:30\",\n      \"end\": \"18:30\",\n      \"cost\": 25\n    }\n  ]\n}\n```",
+  "raw": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011ChZmxnZ1oRMdwYRst6Xsx",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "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"
+      },
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"Historical/offline plan, not a live availability claim. Driving minutes use haversine distance x 1.3 / 25 km/h, rounded up. Drive from start to Boston Common is about 3 min, so the day begins at 10:03. Boston Common to Gourmet Dumpling House is about 2 min. Gourmet Dumpling House to Castle Island is about 14 min. Castle Island to Regina Pizzeria is about 15 min (arrive about 17:15, wait until 17:30). The plan has only 4 stops: two outdoors, a lunch and a dinner. Estimated place cost is $12 + $25 = $37, under the $40 budget. All stops are within 20 km of the start, rated at least 4.0 with at least 5 reviews, and fit inside the recorded opening hours. Lunch starts at 11:30 to match the lunch window, and dinner starts at 17:30 to match the dinner window. There is idle time between 12:30 and 16:00, which could be used to drive to Castle Island early and relax. The dataset has no menu, reservation, or wait-time information, so those are unknown. Parking, transport, tax and tip are excluded. Park entries carry no price tier, so they are costed at $0.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e3709dbc6e232b:0x3f8683fc7ba94f04\",\n      \"name\": \"Boston Common\",\n      \"address\": \"Boston Common, 139 Tremont St 1B Charles St 38 Beacon St 167 Tremont St, 115 Boylston St, Boston, MA 02116, United States\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709dbc6e232b:0x3f8683fc7ba94f04?authuser=-1&hl=en&gl\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"10:03\",\n      \"end\": \"11:03\",\n      \"cost\": 0\n    },\n    {\n      \"dataset_id\": \"0x89e37a783db0392b:0x1158d83df4de9423\",\n      \"name\": \"Gourmet Dumpling House\",\n      \"address\": \"Gourmet Dumpling House, 52 Beach St, Boston, MA 02111\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a783db0392b:0x1158d83df4de9423?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"food\",\n      \"meal\": \"Lunch\",\n      \"start\": \"11:30\",\n      \"end\": \"12:30\",\n      \"cost\": 12\n    },\n    {\n      \"dataset_id\": \"0x89e37aafac89e1ef:0x5700933eefbf7922\",\n      \"name\": \"Castle Island\",\n      \"address\": \"Castle Island, 2010 William J Day Blvd, Boston, MA 02127\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37aafac89e1ef:0x5700933eefbf7922?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"16:00\",\n      \"end\": \"17:00\",\n      \"cost\": 0\n    },\n    {\n      \"dataset_id\": \"0x89e3708eb0148c6f:0x9068102cef5e449c\",\n      \"name\": \"Regina Pizzeria\",\n      \"address\": \"Regina Pizzeria, 11 1/2 Thacher St, Boston, MA 02113\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3708eb0148c6f:0x9068102cef5e449c?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"food\",\n      \"meal\": \"Dinner\",\n      \"start\": \"17:30\",\n      \"end\": \"18:30\",\n      \"cost\": 25\n    }\n  ]\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 15748,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 2953,
+      "output_tokens_details": {
+        "thinking_tokens": 1616
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

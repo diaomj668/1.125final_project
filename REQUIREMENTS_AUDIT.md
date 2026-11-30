@@ -1,3 +1,15 @@
+# Current feedback follow-up (November 30, 2026)
+
+The two supplied instructor feedback screenshots prioritize matched chatbot comparison, independent feasibility/usefulness judgments, difficult rejection/rebuild cases, point-of-use data/price disclosure and one closure/replanning workflow before taste personalization and multi-day clustering.
+
+Implemented locally: user-reported closure/late-start remaining-day replanning, preserved completed prefix and estimated spending, explicit required meals, before/after checker evidence, synthetic no-key demo, nine saved synthetic recovery scenarios, frozen same-20-request plain and shared-catalog benchmark inputs, and blind human-review export tooling.
+
+Updated completion: 40 real Claude responses collected, results reported with information-condition and shared-checker caveats, independent reviewer HTML/CSV bundles exported, the seven-slide final presentation prepared, and public Docker deployment refreshed from this checkout. Fresh-environment and Docker offline tests pass. Pending: independent human ratings, classroom presentation delivery and the final course submission. Current-world venue availability is not established by these historical-data experiments. Local changes do not establish GitHub publication or final submission. The ps06 page supplies general final guidance, but no final-specific deadline or presentation length.
+
+The historical audit below predates these changes; its “not implemented” recovery and “no feedback supplied” statements describe that earlier state. The current README, FINAL_DEMO.md and evaluation/PROTOCOL.md take precedence for implementation status.
+
+---
+
 # Instructor Requirements and Proposal Alignment Audit
 
 ## Scope and authority

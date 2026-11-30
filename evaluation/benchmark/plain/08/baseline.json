@@ -1,0 +1,66 @@
+{
+  "collected": "2026-11-30T20:47:00.294725+00:00",
+  "requested_model": "claude-sonnet-5-5",
+  "returned_model": "claude-sonnet-5-5",
+  "request_settings": {
+    "max_tokens": 4096,
+    "temperature": "model default (parameter unsupported)"
+  },
+  "elapsed_seconds": 5.375648125002044,
+  "usage": {
+    "input_tokens": 505,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 675,
+    "output_tokens_details": {
+      "thinking_tokens": 342
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "stop_reason": "end_turn",
+  "text": "```json\n{\n  \"status\": \"no_plan\",\n  \"notes\": \"No place catalog or dataset was supplied, so I cannot build a plan that meets the constraints. I have no dataset_ids, and I cannot confirm any place's rating (at least 4.0), review count (at least 5), Monday opening hours, price tier, or recorded address and URL. A plan from memory would present unverified details as facts, and the rule that each visit must fit wholly inside recorded opening hours cannot be checked. Nothing was computed: no distances from Boston Common (42.3601, -71.0589), no driving times (distance x 1.3 / 25 km/h, rounded up), no costs, no meal windows. Meals were optional and none was required. If you supply a catalog with coordinates, hours, ratings, review counts, and price tiers, I can produce a plan for the culture and outdoors interests with at most 4 stops, within 20 km, from 10:00 to 20:00, under the $100 budget.\",\n  \"stops\": []\n}\n```",
+  "raw": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011ChZmW1LxdeE6frv6nJVJQ",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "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"
+      },
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"status\": \"no_plan\",\n  \"notes\": \"No place catalog or dataset was supplied, so I cannot build a plan that meets the constraints. I have no dataset_ids, and I cannot confirm any place's rating (at least 4.0), review count (at least 5), Monday opening hours, price tier, or recorded address and URL. A plan from memory would present unverified details as facts, and the rule that each visit must fit wholly inside recorded opening hours cannot be checked. Nothing was computed: no distances from Boston Common (42.3601, -71.0589), no driving times (distance x 1.3 / 25 km/h, rounded up), no costs, no meal windows. Meals were optional and none was required. If you supply a catalog with coordinates, hours, ratings, review counts, and price tiers, I can produce a plan for the culture and outdoors interests with at most 4 stops, within 20 km, from 10:00 to 20:00, under the $100 budget.\",\n  \"stops\": []\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 505,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 675,
+      "output_tokens_details": {
+        "thinking_tokens": 342
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

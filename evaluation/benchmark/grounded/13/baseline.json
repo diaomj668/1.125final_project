@@ -1,0 +1,66 @@
+{
+  "collected": "2026-11-30T20:51:48.272821+00:00",
+  "requested_model": "claude-sonnet-5-5",
+  "returned_model": "claude-sonnet-5-5",
+  "request_settings": {
+    "max_tokens": 4096,
+    "temperature": "model default (parameter unsupported)"
+  },
+  "elapsed_seconds": 12.287574000001769,
+  "usage": {
+    "input_tokens": 7968,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1728,
+    "output_tokens_details": {
+      "thinking_tokens": 939
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "stop_reason": "end_turn",
+  "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"Two outdoors stops, both open Saturday during the visit and within 20 km of Boston Common (Public Garden about 1.2 km, Arnold Arboretum about 7.8 km straight-line). Driving times use distance x 1.3 / 25 km/h, rounded up: start to Public Garden 4 min, Public Garden to Arnold Arboretum 21 min. Neither place has a price tier in the catalog, so each is costed at the $15 missing-tier default, for $30 total against the $40 budget. A third stop at that default would reach $45 and exceed the budget, so the plan stops at two. Actual admission is unknown and is probably free for parks, but this is not stated in the data. No meals are planned because they are optional. The day ends at 12:25, well before 20:00, and the remaining time is left unscheduled. Opening hours come from the catalog only and are not live-verified. Transport, parking, tax and tip are excluded.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e3709e822b60bb:0xcbd77f0b5e16e701\",\n      \"name\": \"Boston Public Garden\",\n      \"address\": \"Boston Public Garden, 4 Charles St, Boston, MA 02108\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709e822b60bb:0xcbd77f0b5e16e701?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"10:04\",\n      \"end\": \"11:04\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e37938f4f4116b:0xf445f129ae5414c8\",\n      \"name\": \"Arnold Arboretum of Harvard University\",\n      \"address\": \"Arnold Arboretum of Harvard University, 125 Arborway, Boston, MA 02130\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37938f4f4116b:0xf445f129ae5414c8?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"11:25\",\n      \"end\": \"12:25\",\n      \"cost\": 15\n    }\n  ]\n}\n```",
+  "raw": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011ChZmrjAi38Tt9qUktd2Tj",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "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"
+      },
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"Two outdoors stops, both open Saturday during the visit and within 20 km of Boston Common (Public Garden about 1.2 km, Arnold Arboretum about 7.8 km straight-line). Driving times use distance x 1.3 / 25 km/h, rounded up: start to Public Garden 4 min, Public Garden to Arnold Arboretum 21 min. Neither place has a price tier in the catalog, so each is costed at the $15 missing-tier default, for $30 total against the $40 budget. A third stop at that default would reach $45 and exceed the budget, so the plan stops at two. Actual admission is unknown and is probably free for parks, but this is not stated in the data. No meals are planned because they are optional. The day ends at 12:25, well before 20:00, and the remaining time is left unscheduled. Opening hours come from the catalog only and are not live-verified. Transport, parking, tax and tip are excluded.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e3709e822b60bb:0xcbd77f0b5e16e701\",\n      \"name\": \"Boston Public Garden\",\n      \"address\": \"Boston Public Garden, 4 Charles St, Boston, MA 02108\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709e822b60bb:0xcbd77f0b5e16e701?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"10:04\",\n      \"end\": \"11:04\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e37938f4f4116b:0xf445f129ae5414c8\",\n      \"name\": \"Arnold Arboretum of Harvard University\",\n      \"address\": \"Arnold Arboretum of Harvard University, 125 Arborway, Boston, MA 02130\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37938f4f4116b:0xf445f129ae5414c8?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"11:25\",\n      \"end\": \"12:25\",\n      \"cost\": 15\n    }\n  ]\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 7968,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1728,
+      "output_tokens_details": {
+        "thinking_tokens": 939
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

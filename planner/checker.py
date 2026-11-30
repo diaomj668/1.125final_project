@@ -35,7 +35,7 @@ def check_itinerary(itin, catalog, router=None):
     req = itin.request
     out = []
     seen = set()
-    used_meals = set()
+    used_meals = set(req.completed_meals)
     prev = None
     total = 0.0
 
@@ -45,11 +45,13 @@ def check_itinerary(itin, catalog, router=None):
             out.append(Violation(i, "record_exists", f"{s.business.name!r} is not in the data"))
             prev = s
             continue
+        if b.gmap_id in req.unavailable_ids:
+            out.append(Violation(i, "unavailable", f"{b.name!r} was reported closed by the user (not live verified)"))
         if req.scope_city and address_city(b.address).casefold() != req.scope_city.casefold():
             out.append(Violation(i, "city_scope", f"{b.name!r} is outside {req.scope_city}"))
         if s.interest not in interests_for(b, req.interests):
             out.append(Violation(i, "interest", "Stop does not match requested interests"))
-        if haversine_km(*req.anchor, b.lat, b.lon) > req.radius_km:
+        if haversine_km(*(req.area_anchor or req.anchor), b.lat, b.lon) > req.radius_km:
             out.append(Violation(i, "radius", "Stop is outside the search radius"))
         if b.rating < req.min_rating or b.n_reviews < req.min_reviews:
             out.append(Violation(i, "quality", "Stop fails the dataset quality threshold"))
@@ -103,6 +105,8 @@ def check_itinerary(itin, catalog, router=None):
                                  "not enough time to reach the end point before the day ends"))
     if len(itin.stops) > req.max_stops:
         out.append(Violation(None, "max_stops", "Too many stops"))
+    for meal in sorted(set(req.required_meals) - used_meals):
+        out.append(Violation(None, "required_meal", f"Required {meal.lower()} is missing; constraints were not relaxed"))
     if total > req.budget:
         out.append(Violation(None, "budget",
                              f"estimated total ${total:.0f} is over budget ${req.budget:.0f}"))

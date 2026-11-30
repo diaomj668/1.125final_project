@@ -28,7 +28,12 @@ from pathlib import Path
 from .agent import plan_trip
 from .data import load_businesses, address_city
 from .interests import INTEREST_NAMES
-from .planner import BOSTON_ANCHOR, DAYS, Request
+from .planner import BOSTON_ANCHOR, DAYS, Request, Itinerary
+from .agent import PlanResult
+from .recovery import replan_remaining
+from dataclasses import replace
+import secrets
+from collections import OrderedDict
 from .routing import Router, TripRouter, RoutingError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +56,7 @@ TRIP_TOOL = {
             "trip_date": {"type": ["string", "null"], "description": "Explicit departure date YYYY-MM-DD when user supplies a date; otherwise null and use first_day."},
             "first_day": {"type": "string", "enum": list(DAYS), "description": "first day of the trip"},
             "days": {"type": "integer", "minimum": 1, "maximum": 7, "description": "number of consecutive days"},
+            "required_meals": {"type": "array", "items": {"type": "string", "enum": ["Breakfast", "Lunch", "Dinner"]}, "description": "Meals explicitly required by the user; empty when meals are only optional"},
             "interests": {"type": "array", "items": {"type": "string", "enum": list(INTEREST_NAMES)}},
             "budget_per_day": {"type": "number", "description": "estimated spend per day, USD per person"},
             "start_time": {"type": "string", "description": "HH:MM, 24-hour"},
@@ -70,7 +76,7 @@ SYSTEM_PROMPT = (
     "1 day, interests food and culture, budget 80 per day, 10:00 to 20:00, 4 stops per day, start and end "
     "not fixed. If the user says in a city (such as Sunday in Salem), set destination_city to that city and start_place to that city unless another start is specified. All recommended stops must remain in that city. Default travel_mode walking; use driving or transit only if requested. Use Massachusetts place names for start_place and end_place. Put requests the planner cannot "
     "handle (for example booking or live availability) in notes. Always reply in English, regardless of the input language. Write notes in English. Then reply briefly in English, "
-    "saying what you assumed."
+    "saying what you assumed. Put explicitly required meals in required_meals and include food in interests; never silently omit an explicit meal request."
 )
 
 
@@ -261,7 +267,13 @@ def build_request(body, geocoder, known_cities=()):
         scope_city = start.get("city", "")
         if not scope_city:
             scope_city = next((city for city in known_cities if start_text.casefold() in (city.casefold(), city.casefold() + ", ma", city.casefold() + ", massachusetts")), "")
+    meals = body.get("required_meals", [])
+    if not isinstance(meals, list) or any(not isinstance(m, str) or m not in ("Breakfast", "Lunch", "Dinner") for m in meals):
+        raise HttpError(400, "Required meals must be Breakfast, Lunch or Dinner.")
+    if meals and "food" not in interests:
+        interests += ("food",)
     req = Request(
+        required_meals=tuple(dict.fromkeys(meals)),
         day=day, travel_mode=mode, trip_date=trip_date.isoformat(), scope_city=scope_city, max_leg_min=45 if mode == "walking" else None, interests=interests, budget=float(body.get("budget_per_day", body.get("budget", 80))),
         start_min=parse_clock(body.get("start_time", "10:00")), end_min=parse_clock(body.get("end_time", "20:00")),
         max_stops=int(body.get("max_stops_per_day", body.get("max_stops", 4))),
@@ -286,11 +298,11 @@ def serialize_plan(trip, req, start, end, router, day_count):
     for day, result in trip:
         attempts = []
         for a in result.attempts:
+            attempt = {"n": a["attempt"], "stops": a["stops"],
+                       "violations": [{"rule": v.rule, "message": v.message} for v in a.get("violations", [])]}
             if "note" in a:
-                attempts.append({"n": a["attempt"], "stops": 0, "note": a["note"], "violations": []})
-            else:
-                attempts.append({"n": a["attempt"], "stops": a["stops"],
-                                 "violations": [{"rule": v.rule, "message": v.message} for v in a["violations"]]})
+                attempt["note"] = a["note"]
+            attempts.append(attempt)
         stops = []
         if result.itinerary is not None:
             for s in result.itinerary.stops:
@@ -331,12 +343,24 @@ def serialize_plan(trip, req, start, end, router, day_count):
 
 
 class App:
-    def __init__(self, data_dir):
+    def __init__(self, data_dir, demo=False):
+        self.demo = demo
         print(f"Loading businesses from {data_dir} ...", flush=True)
-        self.businesses, self.stats = load_businesses(data_dir)
+        if demo:
+            from .demo import businesses
+            self.businesses = businesses()
+            self.stats = {"kept": len(self.businesses)}
+        else:
+            self.businesses, self.stats = load_businesses(data_dir)
         self.catalog = {b.gmap_id: b for b in self.businesses}
         self.cities = {address_city(b.address) for b in self.businesses} - {""}
-        self.geocoder = Geocoder()
+        if demo:
+            from .demo import DemoGeocoder
+            self.geocoder = DemoGeocoder()
+        else:
+            self.geocoder = Geocoder()
+        self.sessions = OrderedDict()
+        self.session_lock = threading.Lock()
         print(f"Loaded {self.stats['kept']} businesses.", flush=True)
 
     def plan(self, body):
@@ -345,13 +369,118 @@ class App:
             parking = int(body.get("parking_buffer_min", 5))
             if not 0 <= parking <= 60:
                 raise HttpError(400, "Parking buffer must be between 0 and 60 minutes.")
-            router = TripRouter(req.travel_mode, os.environ.get("GOOGLE_MAPS_API_KEY"), parking, req.trip_date)
+            router = self._router(req, parking)
             trip = plan_trip(self.businesses, self.catalog, req, n_days, router=router)
-            return serialize_plan(trip, req, start, end, router, n_days)
+            payload = serialize_plan(trip, req, start, end, router, n_days)
+            payload["plan_id"] = self._remember(req, trip, start, end, parking, [0] * n_days)
+            payload["required_meals"] = list(req.required_meals)
+            payload["demo"] = self.demo
+            return payload
         except RoutingError as exc:
             raise HttpError(503, str(exc))
         except ValueError:
             raise HttpError(400, "Invalid parking buffer.")
+
+
+    def _router(self, req, parking):
+        if self.demo:
+            from .demo import DemoRouter
+            return DemoRouter(req.travel_mode, parking)
+        return TripRouter(req.travel_mode, os.environ.get("GOOGLE_MAPS_API_KEY"), parking, req.trip_date)
+
+    def _remember(self, req, trip, start, end, parking, completed):
+        token = secrets.token_urlsafe(24)
+        with self.session_lock:
+            now = time.monotonic()
+            self.sessions = OrderedDict((k, v) for k, v in self.sessions.items() if now - v[0] < 7200)
+            while len(self.sessions) >= 100:
+                self.sessions.popitem(last=False)
+            self.sessions[token] = (now, req, trip, start, end, parking, completed)
+        return token
+
+    def replan(self, body):
+        token = body.get("plan_id")
+        if not isinstance(token, str):
+            raise HttpError(400, "Build a plan before replanning.")
+        with self.session_lock:
+            saved = self.sessions.get(token)
+        if not saved or time.monotonic() - saved[0] >= 7200:
+            raise HttpError(410, "Saved plan expired or server restarted. Build a new plan.")
+        _, req, trip, start, end, parking, counts = saved
+        index = body.get("day_index", 0)
+        if type(index) is not int or not 0 <= index < len(trip):
+            raise HttpError(400, "Invalid day index.")
+        day, original = trip[index]
+        if original.itinerary is None:
+            raise HttpError(400, "This day has no checked plan to revise.")
+        count = body.get("completed_count", counts[index])
+        if type(count) is not int or count < counts[index]:
+            raise HttpError(400, "Previously completed stops must remain completed.")
+        closed = body.get("closed_ids", [])
+        if not isinstance(closed, list) or any(not isinstance(x, str) for x in closed):
+            raise HttpError(400, "Closed places must be a list of record IDs.")
+        future_ids = {s.business.gmap_id for s in original.itinerary.stops}
+        if not set(closed) <= future_ids:
+            raise HttpError(400, "Report a stop from the saved day as closed.")
+        now = parse_clock(body.get("current_time", ""))
+        other_ids = {s.business.gmap_id for j, (_, r) in enumerate(trip) if j != index and r.itinerary for s in r.itinerary.stops}
+        try:
+            router = self._router(original.itinerary.request, parking)
+            recovery = replan_remaining(original.itinerary, self.businesses, self.catalog,
+                completed_count=count, now=now, closed_ids=closed,
+                current=body.get("current_position"), router=router, exclude=other_ids)
+            # Serialize the checked suffix, then restore completed cards unchanged.
+            suffix_start = {"lat": recovery.current[0], "lon": recovery.current[1], "label": "Current position (user-reported or last completed stop)"}
+            revised = serialize_plan([(day, recovery.result)], recovery.remaining_request, suffix_start, end, router, 1)["days"][0]
+            old_payload = serialize_plan(trip, req, start, end, router, len(trip))
+            old_payload["demo"] = self.demo
+            for j, d in enumerate(old_payload["days"]):
+                d["completed_count"] = counts[j]
+                for card in d["stops"][:counts[j]]:
+                    card["completed"] = True
+            prior = old_payload["days"][index]
+            done_cards = prior["stops"][:count]
+            for card in done_cards:
+                card["completed"] = True
+            revised["stops"] = done_cards + revised["stops"]
+            revised["completed_count"] = count
+            revised["travel_total_min"] += sum(s.travel_min for s in recovery.completed)
+            revised["waiting_total_min"] += sum(s.start_min-s.arrival_min for s in recovery.completed)
+            if recovery.status == "finished" and end:
+                from .planner import travel_lookup
+                minutes, source = travel_lookup(router, recovery.current, [recovery.remaining_request.end_point], now, recovery.remaining_request.trip_date)[0]
+                revised["end_leg"] = {"travel_min": minutes, "travel_source": source, "arrival": fmt(now+minutes)}
+                revised["travel_total_min"] += minutes
+            old_payload["days"][index] = revised
+            old_payload["total_cost"] = sum(s["cost"] for d in old_payload["days"] for s in d["stops"])
+            old_payload["required_meals"] = list(req.required_meals)
+            report = {
+                "status": recovery.status, "day_index": index,
+                "event_source": "User-reported disruption / simulation; no live closure verification",
+                "current_time": fmt(now), "current_position": suffix_start,
+                "spent_estimate": recovery.spent, "remaining_budget": recovery.remaining_request.budget,
+                "completed_count": count,
+                "closed_places": [self.catalog[x].name for x in closed],
+                "before": prior["stops"],
+                "checker_findings": [{"rule": v.rule, "message": v.message} for v in recovery.before_violations],
+                "after": revised["stops"],
+                "message": "Replacement suffix passed dataset checks; original deadline, city, mode and estimated budget retained." if recovery.status == "replanned" else "All visits completed; remaining obligations checked." if recovery.status == "finished" else "No checked continuation found by bounded search. Completed visits retained; no limits were relaxed. Try an explicit change to the request.",
+            }
+            old_payload["recovery"] = report
+            old_payload["plan_id"] = token
+            if recovery.result.itinerary is not None:
+                updated = list(trip)
+                full_req = replace(original.itinerary.request, unavailable_ids=recovery.remaining_request.unavailable_ids)
+                updated[index] = (day, PlanResult(Itinerary(full_req, recovery.completed + recovery.result.itinerary.stops), recovery.result.attempts, recovery.result.excluded))
+                new_counts = list(counts)
+                new_counts[index] = count
+                old_payload["plan_id"] = self._remember(req, updated, start, end, parking, new_counts)
+            # A failed revision leaves the saved original available for another attempt.
+            return old_payload
+        except RoutingError as exc:
+            raise HttpError(503, str(exc))
+        except ValueError as exc:
+            raise HttpError(400, str(exc))
 
 
 def make_handler(app):
@@ -405,6 +534,8 @@ def make_handler(app):
             try:
                 body = self._read_json()
                 if self.path == "/api/chat":
+                    if getattr(app, "demo", False):
+                        raise HttpError(400, "Synthetic demo uses the form; no chat API calls are made.")
                     message = body.get("message", "")
                     if not isinstance(message, str):
                         raise HttpError(400, "Message must be text.")
@@ -418,10 +549,10 @@ def make_handler(app):
                     if not LIMITER.take_daily():
                         raise HttpError(429, "The chat is full for today. Fill in the form instead, or try again tomorrow.")
                     self._send(200, call_claude_for_params(message))
-                elif self.path == "/api/plan":
+                elif self.path in ("/api/plan", "/api/replan"):
                     if not LIMITER.allow("plan:" + self._client(), PLAN_PER_IP_PER_HOUR):
                         raise HttpError(429, "Too many plans from you this hour. Try again later.")
-                    self._send(200, app.plan(body))
+                    self._send(200, app.replan(body) if self.path == "/api/replan" else app.plan(body))
                 else:
                     self._send(404, {"error": "not found"})
             except HttpError as e:
@@ -437,8 +568,9 @@ def main(argv=None):
     p.add_argument("--data", default=str(ROOT / "data" / "raw"))
     p.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
     p.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
+    p.add_argument("--demo", action="store_true", help="Use synthetic fixtures and offline routing; no dataset or API keys required")
     args = p.parse_args(argv)
-    app = App(args.data)
+    app = App(args.data, demo=args.demo)
     server = ThreadingHTTPServer((args.host, args.port), make_handler(app))
     server.daemon_threads = True
     print(f"Open http://{args.host}:{args.port} in your browser. Press Ctrl+C to stop.", flush=True)

@@ -103,7 +103,7 @@ def main():
         "",
         "Method: offline planner/checker evaluation using straight-line driving estimates; no live Google routing, geocoding or LLM calls.",
         "Dollar costs are explicit price-tier assumptions, not factual menu or admission prices. These checks do not establish current operating hours or optimal routes.",
-        "Not yet done: a plain-chatbot baseline on the same 20 requests.",
+        "See final_report.md for the separately collected matched Claude comparison and independent-review status.",
         "",
     ]
     out = Path(args.out)

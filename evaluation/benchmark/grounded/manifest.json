@@ -1,0 +1,17 @@
+{
+  "created": "2026-11-30T20:22:07.102136+00:00",
+  "track": "grounded",
+  "cases": 20,
+  "data_sha256": "56afa7ec4515f7411e14150e092bd10cac6062bef1577674d7a850f856a63f1f",
+  "stats": {
+    "total": 92520,
+    "permanently_closed": 4925,
+    "out_of_state": 31,
+    "bad_coordinates": 10,
+    "kept": 87554
+  },
+  "seed": 20261130,
+  "routing": "Both assessed with offline straight-line driving estimates; no live routing claim.",
+  "information_condition": "Both receive the same deterministic shortlist (up to 30 per requested interest).",
+  "independent_judgments": "Required; own checker alone does not establish usefulness or current-world feasibility."
+}

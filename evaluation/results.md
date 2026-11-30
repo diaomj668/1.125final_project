@@ -32,7 +32,5 @@ Data: 87554 businesses after removing 4925 permanently closed, 31 out-of-state a
 | 20 | Saturday | food, nightlife | $100 | yes | 4 | 1 | 0 | 0 | $100 |
 
 Method: offline planner/checker evaluation using straight-line driving estimates; no live Google routing, geocoding or LLM calls.
-
-Dollar costs are price-tier assumptions, not factual menu/admission prices. This does not establish current hours or globally optimal routes.
-
-Not yet done: a plain-chatbot baseline on the same 20 requests.
+Dollar costs are explicit price-tier assumptions, not factual menu or admission prices. These checks do not establish current operating hours or optimal routes.
+See final_report.md for the separately collected matched Claude comparison and independent-review status.

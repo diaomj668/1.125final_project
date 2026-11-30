@@ -1,0 +1,24 @@
+{
+  "local_clean_virtualenv": {
+    "exit_code": 0,
+    "tests": 59,
+    "packages_installed": 0,
+    "python": "3.14.2"
+  },
+  "docker_offline_tests": {
+    "exit_code": 0,
+    "tests": 59,
+    "python": "3.12",
+    "network": "disabled"
+  },
+  "synthetic_recovery": {
+    "passed": 9,
+    "total": 9
+  },
+  "public_frontend": "verified current source",
+  "public_claude_chat": "HTTP 200; required Lunch extracted",
+  "independent_human_pairs": 0,
+  "public_closure_recovery": "Verified in browser: two completed visits and $40 estimated spent retained; replacement checked",
+  "public_catalog_map_fallback": "Verified OpenStreetMap catalog markers after Google display authorization failed",
+  "reviewer_form": "Verified blank initial ratings and reviewer-alias validation in browser"
+}

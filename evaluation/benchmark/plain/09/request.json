@@ -1,0 +1,27 @@
+{
+  "day": "Tuesday",
+  "interests": [
+    "food",
+    "shopping"
+  ],
+  "budget": 40,
+  "start_min": 600,
+  "end_min": 1200,
+  "max_stops": 4,
+  "anchor": [
+    42.3601,
+    -71.0589
+  ],
+  "radius_km": 20.0,
+  "min_rating": 4.0,
+  "min_reviews": 5,
+  "travel_mode": "driving",
+  "trip_date": null,
+  "scope_city": "",
+  "max_leg_min": null,
+  "required_meals": [],
+  "completed_meals": [],
+  "unavailable_ids": [],
+  "area_anchor": null,
+  "end_point": null
+}

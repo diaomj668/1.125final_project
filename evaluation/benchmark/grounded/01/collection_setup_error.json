@@ -1,0 +1,9 @@
+{
+  "collected": "2026-11-30T20:46:00.547873+00:00",
+  "requested_model": "claude-sonnet-5-5",
+  "status": "api_error",
+  "error_type": "invalid_request_error",
+  "http_status": 400,
+  "reason": "temperature is deprecated for this model; no generation occurred",
+  "correction": "Removed unsupported parameter before generation"
+}

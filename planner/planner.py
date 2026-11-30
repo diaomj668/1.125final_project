@@ -38,6 +38,10 @@ class Request:
     trip_date: str = None
     scope_city: str = ""
     max_leg_min: int = None
+    required_meals: tuple = ()
+    completed_meals: tuple = ()
+    unavailable_ids: frozenset = frozenset()
+    area_anchor: tuple = None
     end_point: tuple = None      # optional (lat, lon); the day must end with a drive there
 
 
@@ -103,7 +107,7 @@ def build_plan(businesses, req, exclude=frozenset(), router=None):
     for b in businesses:
         if req.scope_city and address_city(b.address).casefold() != req.scope_city.casefold():
             continue
-        if b.gmap_id in exclude:
+        if b.gmap_id in exclude or b.gmap_id in req.unavailable_ids:
             continue
         if b.rating < req.min_rating or b.n_reviews < req.min_reviews:
             continue
@@ -113,7 +117,7 @@ def build_plan(businesses, req, exclude=frozenset(), router=None):
         parsed = parse_day_hours(b.hours.get(req.day))
         if parsed is None:  # hours not recorded: do not plan a stop we cannot verify
             continue
-        if haversine_km(req.anchor[0], req.anchor[1], b.lat, b.lon) > req.radius_km:
+        if haversine_km(*(req.area_anchor or req.anchor), b.lat, b.lon) > req.radius_km:
             continue
         pool.append((b, matched, parsed))
 
@@ -124,7 +128,7 @@ def build_plan(businesses, req, exclude=frozenset(), router=None):
     counts = {i: 0 for i in req.interests}
     cap = math.ceil(req.max_stops / len(req.interests))  # spread stops across interests
     used = set()
-    used_meals = set()
+    used_meals = set(req.completed_meals)
 
     while len(stops) < req.max_stops:
         # Rank only dataset records by review count, then rating and distance.
@@ -135,7 +139,8 @@ def build_plan(businesses, req, exclude=frozenset(), router=None):
             open_interests = [i for i in matched if (i == "food" and len(used_meals) < 3) or (i != "food" and counts[i] < cap)]
             if not open_interests:
                 continue
-            interest = min(open_interests, key=lambda i: counts[i])
+            pending_meals = set(req.required_meals) - used_meals
+            interest = "food" if pending_meals and "food" in open_interests else min(open_interests, key=lambda i: counts[i])
             if interest == "food" and not any(close >= cur_time + 60 and opening + 60 <= req.end_min for _, opening, close in meal_options(b, used_meals)):
                 continue
             cost, _ = estimate_cost(b)
@@ -169,9 +174,9 @@ def build_plan(businesses, req, exclude=frozenset(), router=None):
                     for name, opening, closing in meal_options(b, used_meals):
                         candidate_start = earliest_start(parsed, max(arrival, opening), duration)
                         if candidate_start is not None and candidate_start + duration <= min(closing, req.end_min):
-                            options.append((candidate_start, name))
+                            options.append((0 if name in set(req.required_meals) - used_meals else 1, candidate_start, name))
                     if not options: continue
-                    start, meal = min(options)
+                    _, start, meal = min(options)
                 else:
                     start = earliest_start(parsed, arrival, duration)
                 if start is None:
@@ -186,7 +191,7 @@ def build_plan(businesses, req, exclude=frozenset(), router=None):
                 cost, source = estimate_cost(b)
                 if spent + cost > req.budget:
                     continue
-                key = (0 if meal and start <= cur_time + 30 else 1 if not meal else 2, -(recommendation_score(b, km) - 0.04 * travel - 0.015 * (start-arrival)), start - cur_time, -b.n_reviews, b.gmap_id)
+                key = (-1 if meal in set(req.required_meals) - used_meals else 0 if meal and start <= cur_time + 30 else 1 if not meal else 2, -(recommendation_score(b, km) - 0.04 * travel - 0.015 * (start-arrival)), start - cur_time, -b.n_reviews, b.gmap_id)
                 if best is None or key < best[0]:
                     best = (key, b, interest, arrival, start, end, travel, tsrc, cost, source, meal)
 

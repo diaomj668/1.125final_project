@@ -16,6 +16,6 @@ if [ -z "${GOOGLE_MAPS_BROWSER_KEY:-}" ]; then
   printf '\n'
   export GOOGLE_MAPS_BROWSER_KEY
 fi
-docker compose --profile share up -d --build
+docker compose -p mit125-trip-planner --profile share up -d --build
 printf '\nLocal website: http://localhost:8000\nPublic link appears below (https://...trycloudflare.com):\n'
-docker compose logs -f tunnel
+docker compose -p mit125-trip-planner logs -f tunnel

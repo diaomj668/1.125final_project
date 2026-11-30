@@ -1,0 +1,66 @@
+{
+  "collected": "2026-11-30T20:47:19.701354+00:00",
+  "requested_model": "claude-sonnet-5-5",
+  "returned_model": "claude-sonnet-5-5",
+  "request_settings": {
+    "max_tokens": 4096,
+    "temperature": "model default (parameter unsupported)"
+  },
+  "elapsed_seconds": 5.319452625000849,
+  "usage": {
+    "input_tokens": 500,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 698,
+    "output_tokens_details": {
+      "thinking_tokens": 289
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "stop_reason": "end_turn",
+  "text": "```json\n{\n  \"status\": \"no_plan\",\n  \"notes\": \"No place catalog or dataset was supplied, so I cannot build a plan that meets the constraints. Opening hours, ratings (at least 4.0), review counts (at least 5), price tiers, addresses, URLs and dataset_ids for Friday are all unknown to me. A valid plan needs each of these, and I will not invent them. Unknowns: dataset_ids, recorded Friday opening hours, ratings, review counts, price tiers, exact coordinates and distances from Boston Common (42.3601, -71.0589), and any URLs. Well-known culture sites in Boston, such as Freedom Trail sites, the Museum of Fine Arts and the Isabella Stewart Gardner Museum, are probably within 20 km, but they are unverified leads and not part of a plan. If you supply the catalog, I will apply these rules: driving minutes = ceil(distance_km x 1.3 / 25 x 60), culture visits 90 min, food visits 60 min, at most 4 stops between 10:00 and 20:00, total estimated cost of $100 per person or less, no repeated meal type, and each visit fully inside opening hours.\",\n  \"stops\": []\n}\n```",
+  "raw": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011ChZmXSgyGe4CJH7wpHxob",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSiQsKEAgUGAI4AUIIdGhpbmtpbmcSDImGKxSDR8uqTM9toxoMAFhmDIAeqGkGBnwvIjAvRrNQtRRaYeqIJJqJGRuIRAPnPYv5wCUL7IvthSoV9KVztJSpiL89B4xyoZ6USrwqpgrfFY3n/eLt9sZvcnOlZmcAxz6p7idTznj8Fbd/cNqnTKrmyUqYWWAxYvJ/mrJ4Sr1qF516THxR6eXukVPxs4IWO+kGufi/ly1xb1kKFlMBf5Pl7sy/+LnQ3Mr24PybgGghPjgtFPyx9778dZHcWD7DjIfoa5YZ+Br3zIIX1HUAkV36ys4kKOBDrHRSPh4YCGL7hp7ZqTe70KCk/W18g4ceP30jbghvnWIxsB9+Gm/afAmzJXWFjzgGZkkBlsCnxoiawukvnaKZkeTGWfsUO+s5VMCYt/mqLcbtQhGy6+dZh08nvQT5n8r3caBNOQKSaXWUkD5VtV3catDNedWFqpCvy+aCEzHCYwyv/lhG9hdjJrn1OUvm3Fh8wBhD+uf91aks/J64sDsxTiMrSar+q9UOPnJ3pilUf96E5l/qzy5g08pK579EQnc1yepxCvkIay+kkpvmIe3Kp/rCbVyx8+9R0B+RUZKFAW50VPaHQ/rHlQr+gs3ADfkQpMj4MoJL87qziaV1erBc02TnROeySN+DZQEs6tJP2xuG/MXiubJa87LeMh7GYLd8u9yp+W/q4EazY87X04f05EUvJAnrIpFKsrDsxTqpcuxwGZuxFGkVmdAgboripw6/sgbwq5/RB4FH8k50L35jWqSCJyD6na89Dh5QdZiwOFhozriSZg5lnzd8k6VduyB+IuD4RrHhq2kz3Kenrpd8JdH1IMknYSHuhU441bnWegWT10jv4qTCsqYcMsspXg2dQQ27PiH01n8ldznjWDa8Cv09m2aH5oXkLX23t9MrOnjiW5E/mwljU2vjarP4YWjUYQi9+jam/ePDtXn0n4mT3+iyLX3A89a2i6v236u5nsuSP9Jsii6zpoz+ada1cP3LGduNFrsMOpBjBJsQFCsNbGxvKBRTbO/5QYs1WzwGuK1XCnJR6AYC4QWC7rfEq79V+aYH4/0hCPtyfXzymmGkf2DVNoHjK9EQqlw1Z9jlJa4d5Mev81bra7hRiMqtfzF9DGKlpehwB9r1KYa6246TmMkvusyiXdaYh2hIK3VPNhgnBplNw9fM8UbW2xBKeixdYAgzxtvnrtCw3ell5EAKEkuhTHHbaZLcDa1ftqg0NiMc/bkLSDu5C/CqJi+tpHjn9a2PcZKXxI1CMgPZauO17AV8bHAWgRgHv0gGojeqcS1hwskaV2MeKvOCErLUSXOlf5arjPeXceutgdmEOFaARp9hHj6gj9Vf7du99u0Y7aiUndflR25rP9uE9oJ1+PTkTA++bP8HlyAoOtNlGu71UJKt2YwZV3s+39ZbRteEtCV2mHVkCMXykbMhTtwnZ3SU6qN/Tx0bM52OKjImbUdVkxMqAINmFySTEKB7P/cWZHgDggJGuokR1U5PKcuSCv38VmBfs25nt4IxKldWfEUGEyjTqaGN5yUJL5VFL2JBslO4eK2n9EbCjFkyTILfW7gTVbtInWrhLqj+CWC1m2d7PyquXh77V60473jDu53Sdcq9ezOGWavFtmhqlG9udg/YHwyEnkYRwvMK4Q3bMQG1GtyPUKSSpOVNAdbhQQ9N3Q4CQG9hXDijKS4Cj4iSPMh0lJDkiq2/h6xZ0mbroPLKxOrcIa0aJ8YdG+thpc393q1fJWND/RUT6mr7T8bSLZUFYhf4SgDdAIpY6jRlgUgqIy9wEIs6o9LmrTDzda7KyQ8xHpsqS65n2Sw+prejZXKj/u63DM2yP/4PNeKK8Q8MKM4hVSuhlqz69pu7yD5IGAE="
+      },
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"status\": \"no_plan\",\n  \"notes\": \"No place catalog or dataset was supplied, so I cannot build a plan that meets the constraints. Opening hours, ratings (at least 4.0), review counts (at least 5), price tiers, addresses, URLs and dataset_ids for Friday are all unknown to me. A valid plan needs each of these, and I will not invent them. Unknowns: dataset_ids, recorded Friday opening hours, ratings, review counts, price tiers, exact coordinates and distances from Boston Common (42.3601, -71.0589), and any URLs. Well-known culture sites in Boston, such as Freedom Trail sites, the Museum of Fine Arts and the Isabella Stewart Gardner Museum, are probably within 20 km, but they are unverified leads and not part of a plan. If you supply the catalog, I will apply these rules: driving minutes = ceil(distance_km x 1.3 / 25 x 60), culture visits 90 min, food visits 60 min, at most 4 stops between 10:00 and 20:00, total estimated cost of $100 per person or less, no repeated meal type, and each visit fully inside opening hours.\",\n  \"stops\": []\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 500,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 698,
+      "output_tokens_details": {
+        "thinking_tokens": 289
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

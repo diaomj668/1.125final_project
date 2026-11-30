@@ -61,12 +61,18 @@
   .row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; }
   label.field { display: grid; gap: 6px; font-size: 12px; font-weight: 600; letter-spacing: .02em;
                 color: var(--muted); text-transform: uppercase; }
-  input, select { font: inherit; font-size: 15px; color: var(--ink); background: var(--bg);
+  input:not([type="checkbox"]):not([type="radio"]), select { font: inherit; font-size: 15px; color: var(--ink); background: var(--bg);
                   border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; min-height: 42px; width: 100%; }
   input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { position: relative; }
-  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip input { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: 0;
+                opacity: 0; overflow: hidden; clip-path: inset(50%); }
+  .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .meal-options { min-width: 0; border: 0; margin: 0; padding: 0; }
+  .meal-options legend { padding: 0; margin-bottom: 8px; color: var(--muted); font-size: 12px;
+                         font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+  .meal-options .hint { margin: 8px 0 0; font-size: 12px; line-height: 1.5; }
   .chip span { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
                border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; font-size: 14px; user-select: none; }
   .chip span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
@@ -137,7 +143,7 @@
   <div class="hero-inner">
     <p class="eyebrow">Trip planner · Massachusetts</p>
     <h1>Tell it what you want, get a checked plan</h1>
-    <p>Describe your trip in the chat, or fill in the fields. Every stop is checked against its opening hours, travel time and cost.</p>
+    <p>Describe your trip in the chat, or fill in the fields. Every stop is checked against recorded hours, travel estimates and estimated place costs.</p>
   </div>
 </header>
 
@@ -204,20 +210,31 @@
       <div class="field" style="margin-bottom:8px; font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase">Interests</div>
       <div class="chips" id="interests"></div>
     </div>
+    <fieldset id="requiredMeals" class="meal-options" aria-describedby="mealHint">
+      <legend>Meals to include</legend>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" value="Breakfast"><span>Breakfast</span></label>
+        <label class="chip"><input type="checkbox" value="Lunch"><span>Lunch</span></label>
+        <label class="chip"><input type="checkbox" value="Dinner"><span>Dinner</span></label>
+      </div>
+      <p id="mealHint" class="hint">Selected meals are required in your plan. Food is added automatically.</p>
+    </fieldset>
     <div class="actions">
       <span class="hint">Travel times are from the previous stop. Public transit uses your departure date. Click a place to locate it on the map. Dashed lines show visit order.</span>
       <button class="go" id="go" type="submit">Build plan</button>
     </div>
   </form>
 
+  <p class="panel" style="padding:16px">Historical data: September 2021. Confirm current hours, closures and prices before visiting. Dollar amounts are price-tier estimates, not current quotes. Transport, tax, tip and parking costs are excluded.</p>
   <div class="summary" id="summary"></div>
+  <section id="recoveryReport" aria-live="polite"></section>
 
   <div class="grid">
     <section id="result" aria-live="polite"></section>
     <aside class="map-col"><div id="map" role="region" aria-label="Map of the planned stops"></div><p id="mapStatus" class="hint" role="status">Dashed lines show visit order, not roads.</p></aside>
   </div>
 
-  <p class="foot">Data: Google Local business records (Massachusetts), snapshot September 2021. Prices and opening hours are from the dataset, not live verification. Transport and parking costs are excluded. Each day starts at the same starting place. Map attribution appears inside the map. <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></p>
+  <p class="foot">Data: Google Local business records (Massachusetts), snapshot September 2021. Recorded hours are historical. Dollar costs are assumptions mapped from price tiers, not current quoted prices. Transport and parking costs are excluded. Each day starts at the same starting place. Map attribution appears inside the map. <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -274,6 +291,7 @@
 
   function setForm(p) {
     if (!p) return;
+    document.querySelectorAll('#requiredMeals input').forEach(function (x) { x.checked = (p.required_meals || []).indexOf(x.value) >= 0; });
     $("scopeCity").value = p.destination_city || "";
     if (p.travel_mode) { $("travelMode").value = p.travel_mode; updateTravelMode(); }
     if (p.trip_date) $("tripDate").value = p.trip_date;
@@ -295,6 +313,7 @@
     var interests = Array.prototype.map.call(box.querySelectorAll("input:checked"), function (x) { return x.value; });
     return {
       destination_city: $("scopeCity").value.trim(), travel_mode: $("travelMode").value, trip_date: $("tripDate").value, parking_buffer_min: parseInt($("parkingBuffer").value, 10),
+      required_meals: Array.from(document.querySelectorAll("#requiredMeals input:checked")).map(function (x) { return x.value; }),
       day: daySel.value, days: parseInt(nSel.value, 10), interests: interests,
       budget: parseFloat($("budget").value) || 0, start_time: $("start").value, end_time: $("end").value,
       max_stops: parseInt($("maxStops").value, 10), start_place: $("startPlace").value.trim(), end_place: $("endPlace").value.trim()
@@ -342,7 +361,7 @@
 
   // ---- Map ----
   var map = null, layer = null, googleMap = null, googleOverlays = [], googleLoader = null;
-  var latestMapData = null;
+  var latestMapData = null, googleUnavailable = false;
   var stopMarkers = {}, selectedStop = null, pendingStop = null, stopInfoWindow = null;
   function selectStop(number) {
     selectedStop = String(number);
@@ -396,7 +415,7 @@
       if (!config.browser_key) throw new Error("Google map display key is not configured yet.");
       await new Promise(function (resolve, reject) {
         window.tripPlannerGoogleReady = resolve;
-        window.gm_authFailure = function () { reject(new Error("Google Maps rejected the display key. Check Maps JavaScript API and website restrictions.")); showMapError("Google Maps authorization failed. Check the map key's website restrictions and API access."); };
+        window.gm_authFailure = function () { reject(new Error("Google Maps authorization failed.")); showCatalogMap(); };
         var script = document.createElement("script");
         script.src = "https://maps.googleapis.com/maps/api/js?key=" + encodeURIComponent(config.browser_key) + "&loading=async&libraries=marker&callback=tripPlannerGoogleReady&v=weekly&language=en&region=US";
         script.async = true;
@@ -417,7 +436,7 @@
     $("mapStatus").textContent = "Loading Google Maps…";
     try {
       await loadGoogleMap();
-      if (latestMapData !== data) return;
+      if (latestMapData !== data || googleUnavailable) return;
       if (map) { map.remove(); map = null; layer = null; }
       if (!googleMap) {
         $("map").innerHTML = "";
@@ -443,7 +462,12 @@
         if (!day.stops.length) return;
         var color = DAY_COLORS[di % 7];
         var path = [{lat: data.start.lat, lng: data.start.lon}];
-        day.stops.forEach(function (stop) {
+        day.stops.forEach(function (stop, si) {
+          if (data.recovery && data.recovery.day_index === di && si === (day.completed_count || 0)) {
+            var current = data.recovery.current_position;
+            marker(current, "C", "Reported current position", "#8e44ad");
+            path.push({lat: current.lat, lng: current.lon});
+          }
           n += 1;
           var number = String(n);
           var entry = marker(stop, number, n + ". " + stop.name + " · " + day.day + " " + stop.start + "–" + stop.end, color);
@@ -456,12 +480,24 @@
         googleOverlays.push(new google.maps.Polyline({map: googleMap, path: path, strokeOpacity: 0, icons: [{icon: {path: "M 0,-1 0,1", strokeColor: color, strokeOpacity: 0.75, scale: 2}, offset: "0", repeat: "12px"}]}));
       });
       googleMap.fitBounds(bounds, 40);
-      google.maps.event.addListenerOnce(googleMap, "idle", function () { if (googleMap.getZoom() > 16) googleMap.setZoom(16); });
+      google.maps.event.addListenerOnce(googleMap, "idle", function () { if (googleMap && googleMap.getZoom() > 16) googleMap.setZoom(16); });
       if (pendingStop) selectStop(pendingStop);
       else $("mapStatus").textContent = "Click a stop card to locate it. Google Maps · numbered stops. Dashed lines show visit order, not road routes. Open a leg's route link for navigation.";
     } catch (error) {
-      showMapError(error.message);
+      showCatalogMap();
     }
+  }
+  function showCatalogMap() {
+    googleUnavailable = true;
+    if (stopInfoWindow) stopInfoWindow.close();
+    googleOverlays.forEach(function (item) { if (item.setMap) item.setMap(null); else item.map = null; });
+    googleOverlays = []; googleMap = null;
+    if (map) map.remove();
+    map = null; layer = null;
+    $("map").replaceChildren();
+    initMap();
+    if (latestMapData) drawMap(latestMapData);
+    showMapError("Google Maps unavailable. Showing catalog locations on OpenStreetMap. Use the Google Maps links for directions.");
   }
   function initMap() {
     if (typeof L === "undefined") return;
@@ -472,10 +508,11 @@
     layer = L.layerGroup().addTo(map);
   }
   function drawMap(data) {
-    if (data.uses_google || googleMap) { drawGoogleMap(data); return; }
+    if (!googleUnavailable && (data.uses_google || googleMap)) { drawGoogleMap(data); return; }
     document.querySelector(".map-col").hidden = false;
     document.querySelector(".grid").style.gridTemplateColumns = "";
     if (!map) return;
+    latestMapData = data;
     layer.clearLayers();
     stopMarkers = {};
     var all = [];
@@ -491,19 +528,24 @@
     data.days.forEach(function (d, di) {
       if (!d.stops.length) return;
       var pts = [[data.start.lat, data.start.lon]];
-      d.stops.forEach(function (s) {
+      d.stops.forEach(function (s, si) {
+        if (data.recovery && data.recovery.day_index === di && si === (d.completed_count || 0)) {
+          var current = data.recovery.current_position;
+          dot([current.lat, current.lon], "C", "Reported current position");
+          pts.push([current.lat, current.lon]); all.push([current.lat, current.lon]);
+        }
         n += 1;
         var ll = [s.lat, s.lon]; pts.push(ll); all.push(ll);
         var stopMarker = L.marker(ll, { icon: L.divIcon({ className: "", html: '<div class="pin" style="background:' + DAY_COLORS[di % 7] + '">' + n + "</div>",
           iconSize: [30, 30], iconAnchor: [15, 15] }) })
-          .bindTooltip(n + ". " + s.name + " · " + d.day + " " + s.start + "–" + s.end, { direction: "top", offset: [0, -14] })
+          .bindTooltip(n + ". " + s.name + " · " + d.day + (data.uses_google ? "" : " " + s.start + "–" + s.end), { direction: "top", offset: [0, -14] })
           .addTo(layer);
         stopMarker.bindPopup('<strong>' + n + '. ' + esc(s.name) + '</strong><br>' + esc(s.address));
         stopMarkers[String(n)] = {marker: stopMarker, stop: s, day: d.day};
         (function (number) { stopMarker.on("click", function () { selectStop(number); }); })(String(n));
       });
       if (data.end) pts.push([data.end.lat, data.end.lon]);
-      L.polyline(pts, { color: DAY_COLORS[di % 7], weight: 4, opacity: 0.7, dashArray: "6 8" }).addTo(layer);
+      if (!data.uses_google) L.polyline(pts, { color: DAY_COLORS[di % 7], weight: 4, opacity: 0.7, dashArray: "6 8" }).addTo(layer);
     });
     if (all.length > 1) map.fitBounds(L.latLngBounds(all).pad(0.2), { maxZoom: 13, animate: false });
     else map.setView([data.start.lat, data.start.lon], 12, { animate: false });
@@ -513,20 +555,58 @@
   // ---- Plan ----
   function attemptLog(attempts) {
     return attempts.map(function (a) {
-      if (a.note) return "attempt " + a.n + ": " + a.note;
+      if (a.note) return "attempt " + a.n + ": " + a.note + "\n" + a.violations.map(function (v) { return "[" + v.rule + "] " + v.message; }).join("\n");
       if (a.violations.length) return "attempt " + a.n + ": " + a.violations.length + " violation(s)\n" +
         a.violations.map(function (v) { return "    - [" + v.rule + "] " + v.message; }).join("\n");
       return "attempt " + a.n + ": " + a.stops + " stop(s), all checks passed";
     }).join("\n");
   }
 
+  var activePlan = null;
+  var recoveryBusy = false;
+  function recoveryControls(data, day, di) {
+    if (!data.plan_id) return "";
+    var original = data.recovery && data.recovery.day_index === di && data.recovery.status === "no_checked_plan" ? data.recovery.before : day.stops;
+    if (!original.length) return "";
+    var done = day.completed_count || 0;
+    var options = "";
+    for (var i = done; i <= original.length; i++) options += '<option value="' + i + '">' + i + ' completed</option>';
+    var closed = '<option value="">None — late start / time change</option>' + original.map(function (s, i) {
+      return i < done ? "" : '<option value="' + esc(s.dataset_id) + '">' + esc(s.name) + '</option>';
+    }).join("");
+    var time = done ? original[done-1].end : $("start").value;
+    if (data.recovery && data.recovery.day_index === di) time = data.recovery.current_time;
+    return '<section class="panel" style="padding:16px;margin-top:12px" data-recovery-day="' + di + '"><h3>Replan the remaining day</h3>' +
+      '<p class="hint">Report a closure or simulate a disruption. Completed visits stay fixed. Default position: last completed stop, or original start. This is a user report, not live closure detection.</p><div class="row">' +
+      '<label class="field">Visits completed in order<select data-completed>' + options + '</select></label>' +
+      '<label class="field">Current time<input data-now type="time" value="' + esc(time) + '"></label>' +
+      '<label class="field">Report a future place closed<select data-closed>' + closed + '</select></label></div>' +
+      '<details><summary>Use a different current position</summary><div class="row"><label class="field">Latitude<input data-lat type="number" step="any" placeholder="42.3601"></label>' +
+      '<label class="field">Longitude<input data-lon type="number" step="any" placeholder="-71.0589"></label></div></details>' +
+      '<button type="button" data-replan>Check original and replan</button><p data-replan-error role="alert"></p></section>';
+  }
+  function showRecovery(data) {
+    var r = data.recovery;
+    if (!r) { $("recoveryReport").innerHTML = ""; return; }
+    function visits(stops) { return stops.map(function (s) { return s.start + "–" + s.end + " " + s.name + (s.completed ? " (completed)" : ""); }).join(" → ") || "No remaining stops"; }
+    $("recoveryReport").innerHTML = '<section class="panel" style="padding:18px;margin-bottom:16px"><h2>' +
+      (r.status === 'no_checked_plan' ? 'No checked continuation found' : 'Recovery checked') + '</h2><p>' + esc(r.event_source) + '</p>' +
+      '<p>' + esc(r.message) + '</p><p>Reported closed: ' + esc(r.closed_places.join(', ') || 'none') +
+      ' · Current time ' + esc(r.current_time) + ' · Completed ' + r.completed_count + ' · Estimated spent $' + r.spent_estimate + ' · Remaining place budget $' + r.remaining_budget + '</p>' +
+      '<p><b>Original:</b> ' + esc(visits(r.before)) + '</p><p><b>Checker findings:</b> ' +
+      esc(r.checker_findings.map(function (v) { return '[' + v.rule + '] ' + v.message; }).join('; ') || 'Original suffix still passes; revised using reported state.') +
+      '</p><p><b>Revised:</b> ' + esc(visits(r.after)) + '</p></section>';
+  }
   function render(data) {
+    activePlan = data;
+    showRecovery(data);
+    if (data.demo) $("recoveryReport").insertAdjacentHTML('afterbegin', '<p class="panel" style="padding:16px"><b>SYNTHETIC DEMO</b> — fictional venues, simulated disruptions and offline distance estimates. This is not real-world evaluation evidence.</p>');
     selectedStop = null; pendingStop = null; stopMarkers = {};
     if (stopInfoWindow) stopInfoWindow.close();
     var planned = data.days.filter(function (d) { return d.planned; });
     var stopCount = 0;
     data.days.forEach(function (d) { stopCount += d.stops.length; });
-    var warn = data.road_routing_offline ? '<span class="pill"><b>Straight-line times</b> (road server unreachable)</span>' : "";
+    var warn = data.road_routing_offline && !data.demo ? '<span class="pill"><b>Straight-line times</b> (road server unreachable)</span>' : "";
     $("summary").innerHTML =
       (planned.length === data.days.length ? '<span class="pill ok"><b>✓ Dataset checks passed</b></span>' :
         '<span class="pill bad"><b>' + (data.days.length - planned.length) + '</b> day(s) without a checked plan</span>') +
@@ -534,6 +614,7 @@
       '<span class="pill"><b>' + stopCount + '</b> stops</span>' +
       '<span class="pill"><b>$' + Math.round(data.total_cost) + '</b> total · budget $' + data.budget_per_day + ' per day</span>' + warn;
 
+    if ((data.required_meals || []).length) $("summary").innerHTML += '<span class="pill">Required: ' + esc(data.required_meals.join(', ')) + '</span>';
     $("summary").innerHTML += '<span class="pill"><b>' + esc(cap(data.travel_mode)) + '</b> · ' + esc(data.trip_date) + '</span>';
     if (data.scope_city) $("summary").innerHTML += '<span class="pill"><b>' + esc(data.scope_city) + ' only</b></span>';
     if (data.max_leg_min) $("summary").innerHTML += '<span class="pill">Up to ' + data.max_leg_min + ' min walking per stop leg</span>';
@@ -552,19 +633,20 @@
         esc(attemptLog(d.attempts)) + "</pre></details>";
       if (!d.stops.length) {
         return '<section class="day">' + head + '<div class="panel empty">No checked plan for ' + esc(d.day) +
-          '. Try more interests, a bigger budget, or a later end time.</div>' + log + "</section>";
+          '. No limits were relaxed; bounded search does not prove that no solution exists.</div><p>' + esc(d.attempts.flatMap(function (a) { return a.violations.map(function (v) { return '[' + v.rule + '] ' + v.message; }); }).join('; ')) + '</p>' + ((data.required_meals || []).length ? '<p>Check that your time window covers required meals. Change the request explicitly to relax an obligation.</p>' : '') + log + recoveryControls(data, d, di) + "</section>";
       }
       var prevPoint = data.start;
       var cards = d.stops.map(function (s, si) {
         var origin = prevPoint;
+        if (data.recovery && data.recovery.day_index === di && si === (d.completed_count || 0)) origin = data.recovery.current_position;
         var routeLink = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(origin.lat + "," + origin.lon) + "&destination=" + encodeURIComponent(s.lat + "," + s.lon) + "&travelmode=" + data.travel_mode;
         prevPoint = s;
-        var from = si === 0 ? "start" : "previous stop";
+        var from = data.recovery && data.recovery.day_index === di && si === (d.completed_count || 0) ? "reported current position" : si === 0 ? "start" : "previous stop";
         num += 1;
         var travel = "~" + s.travel_min + " min";
-        var sourceLabel = s.travel_source === "google" ? "Google Routes" : s.travel_source === "road" ? "OSRM · no live traffic" : s.travel_source === "walking-estimate" ? "Distance estimate · not a walking route" : "Distance estimate";
+        var sourceLabel = s.travel_source === "demo-estimate" ? "Synthetic demo distance estimate" : s.travel_source === "google" ? "Google Routes" : s.travel_source === "road" ? "OSRM · no live traffic" : s.travel_source === "walking-estimate" ? "Distance estimate · not a walking route" : "Distance estimate";
         return '<article class="panel stop" data-stop="' + num + '"><button type="button" class="num" data-map-focus aria-pressed="false" aria-label="Show stop ' + num + ' on map" style="background:' + color + '">' + num + '</button><div>' +
-          '<div class="stop-top"><span class="time">' + s.start + " – " + s.end + '</span><span class="tag">' + esc(s.meal || s.interest) + "</span></div>" +
+          '<div class="stop-top"><span class="time">' + s.start + " – " + s.end + '</span><span class="tag">' + esc(s.meal || s.interest) + (s.completed ? " · Completed" : "") + "</span></div>" +
           '<button type="button" class="stop-name" data-map-focus aria-pressed="false" aria-label="Show ' + esc(s.name) + ' on map">' + esc(s.name) + '</button>' +
           '<div class="hint">' + esc(s.recommendation_reason || '') + '</div>' +
           '<div class="meta"><div>' + esc(s.address) + "</div>" +
@@ -574,18 +656,23 @@
           '<div class="stats"><div class="stat"><small>' + esc(cap(data.travel_mode)) + '</small><b>' + travel + '</b></div>' +
           '<div class="stat"><small>Est. place cost</small><b>$' + s.cost + '</b></div>' +
           '<div class="stat"><small>Visit</small><b>' + (s.end_min - s.start_min) + ' min</b></div></div>' +
+          '<p class="hint">' + esc(s.cost_source) + '/person; not a current quote. Confirm current hours and price before visiting.</p>' +
+          (!s.completed ? '<button type="button" data-report-closed="' + esc(s.dataset_id) + '" data-day="' + di + '">Report closed / simulate closure</button>' : '') +
           "</div></article>";
       }).join("");
       var dayCost = d.stops.reduce(function (t, s) { return t + s.cost; }, 0);
       return '<section class="day">' + head + '<div class="timeline">' + cards + "</div>" +
         (d.end_leg ? '<div class="panel empty">To ' + esc(data.end.label) + ': ~' + d.end_leg.travel_min + ' min ' + esc(data.travel_mode) + ' · arrival ' + esc(d.end_leg.arrival) + '</div>' : '') +
-        '<div class="total"><span>Day total</span><span>$' + Math.round(dayCost) + " of $" + data.budget_per_day + "</span></div>" + log + "</section>";
+        '<div class="total"><span>Day total</span><span>$' + Math.round(dayCost) + " of $" + data.budget_per_day + "</span></div>" + log + recoveryControls(data, d, di) + "</section>";
     }).join("");
     $("result").insertAdjacentHTML("afterbegin", recommendationNotice + routingNotice);
     drawMap(data);
+    if (!googleUnavailable) $("mapStatus").textContent = "Dashed lines show visit order, not roads." + (data.recovery ? " C marks the reported current position." : "");
+    else $("mapStatus").textContent = "Catalog locations on OpenStreetMap. Use Google Maps links for directions.";
   }
 
   function clearPlan() {
+    activePlan = null; $("recoveryReport").innerHTML = "";
     latestMapData = null; stopMarkers = {}; selectedStop = null; pendingStop = null;
     if (stopInfoWindow) stopInfoWindow.close();
     googleOverlays.forEach(function (item) { if (item.setMap) item.setMap(null); else item.map = null; });
@@ -616,6 +703,51 @@
       go.disabled = false;
     }
   }
+
+
+  $("result").addEventListener("change", function (event) {
+    if (!event.target.matches('[data-completed]')) return;
+    var panel = event.target.closest('[data-recovery-day]');
+    var di = Number(panel.dataset.recoveryDay), day = activePlan.days[di];
+    var source = activePlan.recovery && activePlan.recovery.day_index === di && activePlan.recovery.status === 'no_checked_plan' ? activePlan.recovery.before : day.stops;
+    var count = Number(event.target.value);
+    panel.querySelector('[data-now]').value = count ? source[count-1].end : $("start").value;
+    Array.from(panel.querySelector('[data-closed]').options).forEach(function (option) {
+      var index = source.findIndex(function (s) { return s.dataset_id === option.value; });
+      option.disabled = index >= 0 && index < count;
+    });
+    if (panel.querySelector('[data-closed]').selectedOptions[0].disabled) panel.querySelector('[data-closed]').value = '';
+  });
+  $("result").addEventListener("click", async function (event) {
+    var close = event.target.closest('[data-report-closed]');
+    if (close) {
+      var controls = $("result").querySelector('[data-recovery-day="' + close.dataset.day + '"]');
+      controls.querySelector('[data-closed]').value = close.dataset.reportClosed;
+      controls.scrollIntoView({behavior: 'smooth', block: 'center'});
+      return;
+    }
+    var button = event.target.closest('[data-replan]');
+    if (!button || recoveryBusy || !activePlan) return;
+    var panel = button.closest('[data-recovery-day]');
+    var error = panel.querySelector('[data-replan-error]'); error.textContent = '';
+    var body = {plan_id: activePlan.plan_id, day_index: Number(panel.dataset.recoveryDay), completed_count: Number(panel.querySelector('[data-completed]').value), current_time: panel.querySelector('[data-now]').value, closed_ids: []};
+    var closed = panel.querySelector('[data-closed]').value;
+    if (closed) body.closed_ids.push(closed);
+    var lat = panel.querySelector('[data-lat]').value, lon = panel.querySelector('[data-lon]').value;
+    if (lat || lon) {
+      if (!lat || !lon) { error.textContent = 'Enter both latitude and longitude.'; return; }
+      body.current_position = [Number(lat), Number(lon)];
+    }
+    recoveryBusy = true; button.disabled = true; $("go").disabled = true; button.textContent = 'Checking and replanning…';
+    try {
+      var response = await fetch('/api/replan', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body)});
+      var revised = await response.json();
+      if (!response.ok) throw new Error(revised.error || 'Replanning failed.');
+      render(revised);
+      $("recoveryReport").scrollIntoView({behavior: 'smooth', block: 'start'});
+    } catch (e) { error.textContent = e.message; }
+    finally { recoveryBusy = false; button.disabled = false; $("go").disabled = false; button.textContent = 'Check original and replan'; }
+  });
 
   $("form").addEventListener("submit", function (e) { e.preventDefault(); runPlan(); });
 

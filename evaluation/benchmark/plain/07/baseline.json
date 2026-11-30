@@ -1,0 +1,66 @@
+{
+  "collected": "2026-11-30T20:46:54.918110+00:00",
+  "requested_model": "claude-sonnet-5-5",
+  "returned_model": "claude-sonnet-5-5",
+  "request_settings": {
+    "max_tokens": 4096,
+    "temperature": "model default (parameter unsupported)"
+  },
+  "elapsed_seconds": 5.017179333997774,
+  "usage": {
+    "input_tokens": 505,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 631,
+    "output_tokens_details": {
+      "thinking_tokens": 175
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "stop_reason": "end_turn",
+  "text": "```json\n{\n  \"status\": \"no_plan\",\n  \"notes\": \"No place catalog or dataset was supplied, so I cannot verify any candidate against the required constraints: rating of at least 4.0, at least 5 reviews, recorded opening hours covering the full visit, price tier, address, URL, or dataset_id. I did not invent venues or facts, so the stops array is empty. The constraints I would apply once a catalog is available: start at Boston Common (42.3601, -71.0589) on Sunday at 10:00 and finish by 20:00. Use at most 4 stops, all within 20.0 km of the start. Interests are food and outdoors. Estimated total place cost must be at most $80 per person (price tiers $=12, $$=25, $$$=50, $$$$=90, missing=15). Driving minutes = ceil(distance_km x 1.3 / 25 x 60). Visit lengths are food 60 min and outdoors 60 min. Meal windows are Lunch 11:30-14:30 and Dinner 17:30-20:30, with no repeated meal type. Breakfast is not feasible because the day starts at 10:00 and its window closes at 10:30. Meals are optional. Please supply the catalog (name, coordinates, address, URL, category, rating, review count, price tier, Sunday hours) and I will build the itinerary.\",\n  \"stops\": []\n}\n```",
+  "raw": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011ChZmVdyKoYHY8n9TVLvBX",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "CAQSyQgKEAgUGAI4AUIIdGhpbmtpbmcSDBOGiDgoQlXqdBAyfhoMIGRs8D7KT7P2pQIOIjBfmnMoV2oreIcS5kqy8azsGn/aAHNGx6BWa+TjX/6mNIXi5c80mBTvZZYTvpGcvUkq5gdqAGEOW4/VUzIT1uf3RVzpcilEfkrgH/IhXmo1FyrDnD9DUXI2pCTLqmEvJ0whj2XNDOaD45PWtTVrv8GJEU2nnnbapwoRuOYxNAFGKbNK53hoYkuu03MhIXwp1rc0jUc/F7dEBcrxK43MsnvpIo+oaFcgG/v8+/HLCqW6Vkkrqs0Qb7AqHh92zWyXkdQqA0Womr18zf2Qi9wj/m5l90A4aG48gomBMYmHd6mWjUrcJXPDSq0xviKazwmjhhSHlGa1lyX41DVfPUkJMd42eOYHBNJ/HG6lkittvHxvFhyBtPaGbOW2GoU+n3GVCg11sMFNlH77pOPyMbNooEv7BhHpic5nWM/Y8PP20dMdMM/lqD4cHqew8VXeitJn5Ir1wLiW1ItWrBHtzz3EAMZrzEDPJD4D3f3NZFPKaYZxpIdcaMsooPBvZf32a2kKVeNUN0UjQa8MPE2B9loqWHU8YOLmLjjAEVdRsX1gykc+t36dQ8AR4UJhnDyHuOl3nCBAS1C+eHwIfqsBK0pFIkZ4Ce4zslP9cG3LgXrR7ToO1OogjIPAhraDA5KrhaA9DHTkiS0vT0akKBqNifb1QTsFfxZ74azkHeWjaxg2KG5amAgzFujuXD5qd50wtzpxKvxF1ygqK9clQmQ2UEfxD7GOAcZyTjrdidzH97HO52r+oOcAgEqWlM1yhw41P2k5/nAcvDL1OxsBi3KFPqofFVxLGV79P+eRM3X++4BrjRzGLuOiU4277rAmnoq/p9LW8Df0KEzJArv0b8XmyuceMaS4kwMrYmHmCRMLstH/7spoe+Szv9oO4Hu1C9NrJQqWaC4Zys81xOivdy7LTpTCoRCpqyDKJvT1FKgvDN6Tp6S2fBGunBQExU0/6Qz1n9FLu1Jz50JNzIrbCI9ashECjXNw8horyjrIogrVe+6k57XVORKADnKWfgX0a8/++1CFIi88tERw7Yk/ZlCwEFhWLu3iKURpgposcxpe4AKLVkOF5Yos4/BsICK6t7toXbUYBUxSoCiQfX4BAMi7VOv9UqqajysD+KhdO/MHqeKxZ845OUqPMQVVlosszlxJzSJ9+MhZBRoXXtQ3uGt8GoyxSb/7HUObM9kBQy4lRhBa9r2u/qV2A1w0+2CdYEJtGbPPX+iha/kD/gS8qRINGl2kraB46Y6CLYZZicpLsdnt3g/efPc75p9NsyaZpJRwnUPSKfs1ieN7zNVI3yfZxLThDtlcw3lAI1noILLn2Cl9N8u/njt3Bboxeei1mJCdKokCycj/ZZ/Jr6FRWPQh1yW9sHt4uSqGjBp1AWXOtBd6z/5vLuoO0mIWB0fDShgB"
+      },
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"status\": \"no_plan\",\n  \"notes\": \"No place catalog or dataset was supplied, so I cannot verify any candidate against the required constraints: rating of at least 4.0, at least 5 reviews, recorded opening hours covering the full visit, price tier, address, URL, or dataset_id. I did not invent venues or facts, so the stops array is empty. The constraints I would apply once a catalog is available: start at Boston Common (42.3601, -71.0589) on Sunday at 10:00 and finish by 20:00. Use at most 4 stops, all within 20.0 km of the start. Interests are food and outdoors. Estimated total place cost must be at most $80 per person (price tiers $=12, $$=25, $$$=50, $$$$=90, missing=15). Driving minutes = ceil(distance_km x 1.3 / 25 x 60). Visit lengths are food 60 min and outdoors 60 min. Meal windows are Lunch 11:30-14:30 and Dinner 17:30-20:30, with no repeated meal type. Breakfast is not feasible because the day starts at 10:00 and its window closes at 10:30. Meals are optional. Please supply the catalog (name, coordinates, address, URL, category, rating, review count, price tier, Sunday hours) and I will build the itinerary.\",\n  \"stops\": []\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 505,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 631,
+      "output_tokens_details": {
+        "thinking_tokens": 175
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

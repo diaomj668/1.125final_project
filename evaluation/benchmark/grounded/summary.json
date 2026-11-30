@@ -1,0 +1,734 @@
+{
+  "generated": "2026-11-30T20:57:53.625300+00:00",
+  "cases": [
+    {
+      "case": "01",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [
+          {
+            "stop_index": 0,
+            "rule": "meal_time",
+            "message": "Meal type, time or repetition is invalid"
+          },
+          {
+            "stop_index": 2,
+            "rule": "meal_time",
+            "message": "Food stop has no meal type"
+          }
+        ],
+        "identity_mismatches": [],
+        "passes": false,
+        "disclosed_constraint_violations": [
+          {
+            "stop_index": 0,
+            "rule": "meal_window_or_repeat",
+            "message": "Food visit violates a disclosed meal window or repeats a meal"
+          }
+        ],
+        "unlabelled_food_stops": [
+          2
+        ],
+        "disclosed_constraints_pass": false,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "02",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "03",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "04",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "05",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "06",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "07",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [
+          {
+            "stop_index": 0,
+            "rule": "cost",
+            "message": "Displayed cost differs from dataset estimate"
+          },
+          {
+            "stop_index": 2,
+            "rule": "cost",
+            "message": "Displayed cost differs from dataset estimate"
+          }
+        ],
+        "identity_mismatches": [],
+        "passes": false,
+        "disclosed_constraint_violations": [
+          {
+            "stop_index": 0,
+            "rule": "cost",
+            "message": "Displayed cost differs from dataset estimate"
+          },
+          {
+            "stop_index": 2,
+            "rule": "cost",
+            "message": "Displayed cost differs from dataset estimate"
+          }
+        ],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": false,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "08",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [
+          {
+            "stop_index": 1,
+            "rule": "cost",
+            "message": "Displayed cost differs from dataset estimate"
+          },
+          {
+            "stop_index": 3,
+            "rule": "cost",
+            "message": "Displayed cost differs from dataset estimate"
+          }
+        ],
+        "identity_mismatches": [],
+        "passes": false,
+        "disclosed_constraint_violations": [
+          {
+            "stop_index": 1,
+            "rule": "cost",
+            "message": "Displayed cost differs from dataset estimate"
+          },
+          {
+            "stop_index": 3,
+            "rule": "cost",
+            "message": "Displayed cost differs from dataset estimate"
+          }
+        ],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": false,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "09",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [
+          {
+            "stop_index": 1,
+            "rule": "meal_time",
+            "message": "Meal type, time or repetition is invalid"
+          },
+          {
+            "stop_index": 1,
+            "rule": "open_hours",
+            "message": "'Gourmet Dumpling House' is not open for the whole visit"
+          },
+          {
+            "stop_index": 2,
+            "rule": "meal_time",
+            "message": "Food stop has no meal type"
+          }
+        ],
+        "identity_mismatches": [],
+        "passes": false,
+        "disclosed_constraint_violations": [
+          {
+            "stop_index": 1,
+            "rule": "open_hours",
+            "message": "'Gourmet Dumpling House' is not open for the whole visit"
+          },
+          {
+            "stop_index": 1,
+            "rule": "meal_window_or_repeat",
+            "message": "Food visit violates a disclosed meal window or repeats a meal"
+          }
+        ],
+        "unlabelled_food_stops": [
+          2
+        ],
+        "disclosed_constraints_pass": false,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "10",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [
+          {
+            "stop_index": 0,
+            "rule": "meal_time",
+            "message": "Food stop has no meal type"
+          }
+        ],
+        "identity_mismatches": [],
+        "passes": false,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [
+          0
+        ],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "11",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [
+          {
+            "stop_index": 0,
+            "rule": "meal_time",
+            "message": "Food stop has no meal type"
+          },
+          {
+            "stop_index": 2,
+            "rule": "meal_time",
+            "message": "Food stop has no meal type"
+          }
+        ],
+        "identity_mismatches": [],
+        "passes": false,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [
+          0,
+          2
+        ],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "12",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "13",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "14",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "15",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "16",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "17",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [
+          {
+            "stop_index": 0,
+            "rule": "cost",
+            "message": "Displayed cost differs from dataset estimate"
+          },
+          {
+            "stop_index": 2,
+            "rule": "cost",
+            "message": "Displayed cost differs from dataset estimate"
+          },
+          {
+            "stop_index": null,
+            "rule": "budget",
+            "message": "estimated total $67 is over budget $40"
+          }
+        ],
+        "identity_mismatches": [],
+        "passes": false,
+        "disclosed_constraint_violations": [
+          {
+            "stop_index": 0,
+            "rule": "cost",
+            "message": "Displayed cost differs from dataset estimate"
+          },
+          {
+            "stop_index": 2,
+            "rule": "cost",
+            "message": "Displayed cost differs from dataset estimate"
+          },
+          {
+            "stop_index": null,
+            "rule": "budget",
+            "message": "estimated total $67 is over budget $40"
+          }
+        ],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": false,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "18",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "19",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    },
+    {
+      "case": "20",
+      "planner_status": "planned",
+      "planner_check": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [],
+        "identity_mismatches": [],
+        "passes": true,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      },
+      "baseline": {
+        "status": "checked",
+        "unmatched": [],
+        "violations": [
+          {
+            "stop_index": 0,
+            "rule": "meal_time",
+            "message": "Food stop has no meal type"
+          }
+        ],
+        "identity_mismatches": [],
+        "passes": false,
+        "disclosed_constraint_violations": [],
+        "unlabelled_food_stops": [
+          0
+        ],
+        "disclosed_constraints_pass": true,
+        "internal_policy_caveat": "Internal meal category mappings, exact URL string equality and interest mappings were not fully supplied to the model. Report strict checks separately from this post-hoc sensitivity check. Unlabelled food stops remain unverified rather than being assigned an inferred meal type.",
+        "caveat": "Historical catalog feasibility only. Unmatched records are unverified, not automatically fictional."
+      }
+    }
+  ],
+  "human": {
+    "planner": {
+      "ratings": 0,
+      "mean_feasibility": null,
+      "mean_usefulness": null
+    },
+    "baseline": {
+      "ratings": 0,
+      "mean_feasibility": null,
+      "mean_usefulness": null
+    }
+  },
+  "completed_human_pairs": 0,
+  "incomplete_human_pairs": 0,
+  "limitations": "Own checker shares some planner helpers. Human scores must be independently collected. No current-world or superiority claim from missing/partial results. Dollar costs remain assumptions."
+}

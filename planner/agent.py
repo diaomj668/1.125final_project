@@ -49,8 +49,8 @@ def plan_with_checks(businesses, catalog, req, max_attempts=5, initial_exclude=f
     for n in range(1, max_attempts + 1):
         itin = build_plan(businesses, req, exclude=frozenset(excluded), router=router)
         if not itin.stops:
-            attempts.append({"attempt": n, "stops": 0, "violations": [],
-                             "note": "no feasible stops with these constraints"})
+            attempts.append({"attempt": n, "stops": 0, "violations": check_itinerary(itin, catalog, router),
+                             "note": "No checked plan found by bounded search; no limits were relaxed. Required meals: " + (", ".join(req.required_meals) or "none")})
             break
         itin = improve_route(itin, router)
         violations = check_itinerary(itin, catalog, router)

@@ -1,0 +1,66 @@
+{
+  "collected": "2026-11-30T20:53:34.975406+00:00",
+  "requested_model": "claude-sonnet-5-5",
+  "returned_model": "claude-sonnet-5-5",
+  "request_settings": {
+    "max_tokens": 4096,
+    "temperature": "model default (parameter unsupported)"
+  },
+  "elapsed_seconds": 17.25983458400151,
+  "usage": {
+    "input_tokens": 12994,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 2479,
+    "output_tokens_details": {
+      "thinking_tokens": 1329
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+  },
+  "stop_reason": "end_turn",
+  "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"Plan starts at Boston Common at 10:00 and has three stops. It uses only catalog places with rating 4.0 or higher and at least 5 reviews, all within 20 km of the start. Driving minutes use distance x 1.3 / 25 km/h, rounded up, with straight-line distance estimated from the coordinates. Drive times: start to MFA 12 min, MFA to Back Bay Fens 2 min, Back Bay Fens to Isabella Stewart Gardner Museum 3 min. Costs follow the stated tier rule: the MFA and Back Bay Fens have no price tier, so each is counted at $15, and the Gardner Museum is $$ = $25. The total is $55 against the $60 budget. Actual admission prices are unknown and were not looked up. A fourth stop would exceed the budget, since the cheapest eligible stop here is $15. No meal stops were included because meals are optional. Food prices, parking and transport are excluded. Opening hours come from the catalog, which has no day-specific data, so Thursday availability is not confirmed. Each visit fits wholly inside its recorded hours (MFA 10AM-5PM, Back Bay Fens 6AM-11:30PM, Gardner Museum 11AM-5PM). The day ends at 14:17, well before 20:00.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e37a0de7e77a4b:0x2f033fd6c495d564\",\n      \"name\": \"Museum of Fine Arts, Boston\",\n      \"address\": \"Museum of Fine Arts, Boston, 465 Huntington Ave, Boston, MA 02115\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0de7e77a4b:0x2f033fd6c495d564?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"culture\",\n      \"meal\": \"\",\n      \"start\": \"10:12\",\n      \"end\": \"11:42\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e37a1e29987cdd:0x6e56493aa0fbdf69\",\n      \"name\": \"Back Bay Fens\",\n      \"address\": \"Back Bay Fens, 100 Park Dr, Boston, MA 02215\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a1e29987cdd:0x6e56493aa0fbdf69?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"11:44\",\n      \"end\": \"12:44\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e3798a92d68549:0xdac5a0cd0f233abd\",\n      \"name\": \"Isabella Stewart Gardner Museum\",\n      \"address\": \"Isabella Stewart Gardner Museum, 25 Evans Way, Boston, MA 02115\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3798a92d68549:0xdac5a0cd0f233abd?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"culture\",\n      \"meal\": \"\",\n      \"start\": \"12:47\",\n      \"end\": \"14:17\",\n      \"cost\": 25\n    }\n  ]\n}\n```",
+  "raw": {
+    "model": "claude-sonnet-5-5",
+    "id": "msg_011ChZmzE4TZX99DYr2QBsPx",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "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"
+      },
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"status\": \"planned\",\n  \"notes\": \"Plan starts at Boston Common at 10:00 and has three stops. It uses only catalog places with rating 4.0 or higher and at least 5 reviews, all within 20 km of the start. Driving minutes use distance x 1.3 / 25 km/h, rounded up, with straight-line distance estimated from the coordinates. Drive times: start to MFA 12 min, MFA to Back Bay Fens 2 min, Back Bay Fens to Isabella Stewart Gardner Museum 3 min. Costs follow the stated tier rule: the MFA and Back Bay Fens have no price tier, so each is counted at $15, and the Gardner Museum is $$ = $25. The total is $55 against the $60 budget. Actual admission prices are unknown and were not looked up. A fourth stop would exceed the budget, since the cheapest eligible stop here is $15. No meal stops were included because meals are optional. Food prices, parking and transport are excluded. Opening hours come from the catalog, which has no day-specific data, so Thursday availability is not confirmed. Each visit fits wholly inside its recorded hours (MFA 10AM-5PM, Back Bay Fens 6AM-11:30PM, Gardner Museum 11AM-5PM). The day ends at 14:17, well before 20:00.\",\n  \"stops\": [\n    {\n      \"dataset_id\": \"0x89e37a0de7e77a4b:0x2f033fd6c495d564\",\n      \"name\": \"Museum of Fine Arts, Boston\",\n      \"address\": \"Museum of Fine Arts, Boston, 465 Huntington Ave, Boston, MA 02115\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0de7e77a4b:0x2f033fd6c495d564?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"culture\",\n      \"meal\": \"\",\n      \"start\": \"10:12\",\n      \"end\": \"11:42\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e37a1e29987cdd:0x6e56493aa0fbdf69\",\n      \"name\": \"Back Bay Fens\",\n      \"address\": \"Back Bay Fens, 100 Park Dr, Boston, MA 02215\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a1e29987cdd:0x6e56493aa0fbdf69?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"outdoors\",\n      \"meal\": \"\",\n      \"start\": \"11:44\",\n      \"end\": \"12:44\",\n      \"cost\": 15\n    },\n    {\n      \"dataset_id\": \"0x89e3798a92d68549:0xdac5a0cd0f233abd\",\n      \"name\": \"Isabella Stewart Gardner Museum\",\n      \"address\": \"Isabella Stewart Gardner Museum, 25 Evans Way, Boston, MA 02115\",\n      \"url\": \"https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3798a92d68549:0xdac5a0cd0f233abd?authuser=-1&hl=en&gl=us\",\n      \"interest\": \"culture\",\n      \"meal\": \"\",\n      \"start\": \"12:47\",\n      \"end\": \"14:17\",\n      \"cost\": 25\n    }\n  ]\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 12994,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 2479,
+      "output_tokens_details": {
+        "thinking_tokens": 1329
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}
