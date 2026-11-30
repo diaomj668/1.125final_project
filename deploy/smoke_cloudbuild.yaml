@@ -1,0 +1,10 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        docker run -d --name planner-smoke -e PORT=8080 '${_IMAGE}'
+        trap 'docker logs planner-smoke; docker rm -f planner-smoke' EXIT
+        docker exec planner-smoke python -c 'import time,urllib.request; exec("for attempt in range(30):\\n try:\\n  response=urllib.request.urlopen(\"http://127.0.0.1:8080/healthz\",timeout=2); print(response.status,response.read().decode()); break\\n except OSError:\\n  time.sleep(1)\\nelse:\\n raise SystemExit(\"Container failed readiness check\")".replace("\\n", "\n"))'
+timeout: 180s
