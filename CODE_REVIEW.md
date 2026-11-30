@@ -27,3 +27,5 @@ Scope: planner/checker/recovery, HTTP and cloud state, browser interface, config
 - Native Cloud Run lifecycle cleanup is asynchronous; a two-hour session expiry is not a promise of immediate physical deletion.
 
 This review finds and fixes specific defects; passing tests does not establish the absence of other defects.
+
+The corrections are published on GitHub and deployed as Cloud Run revision `massachusetts-trip-planner-00003-5dc`. Public HTTP checks verified the updated privacy page and frontend. Browser verification confirmed an invalid selected breakfast clears the old pass badge and itinerary. GitHub Actions passed on the audited code commit.

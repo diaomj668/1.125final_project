@@ -27,7 +27,7 @@ Before public deployment, review the resource plan and explicitly authorize secr
 
 ## Verified deployment
 
-Live URL: https://massachusetts-trip-planner-687668765244.us-east1.run.app/. Revision `massachusetts-trip-planner-00002-2d5` uses the pinned image digest recorded in `evaluation/deployment.json`. The isolated managed container readiness build passed; the public homepage, actual Claude form filling, saved plans and closure recovery were verified. The public Google frontend returns 404 for `/healthz`; the container readiness probe succeeds internally, and external uptime checks should request `/`.
+Live URL: https://massachusetts-trip-planner-687668765244.us-east1.run.app/. Revision `massachusetts-trip-planner-00003-5dc` uses the pinned image digest recorded in `evaluation/deployment.json`. The isolated managed container readiness build passed; the public homepage, actual Claude form filling, saved plans and closure recovery were verified. The public Google frontend returns 404 for `/healthz`; the container readiness probe succeeds internally, and external uptime checks should request `/`.
 
 The Maps display key is not authorized for the new hostname, so the interface uses the existing OpenStreetMap catalog fallback. Google Routes calculations and Google Maps navigation links remain available.
 
