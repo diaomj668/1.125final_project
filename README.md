@@ -51,7 +51,9 @@ Twenty shared-catalog requests received twenty complete anonymous AI judgments u
 
 Usefulness preferences: **Planner 2, Claude 17, ties 1**. Planner has the higher mean AI feasibility score; Claude has the higher mean usefulness score. These are exploratory model judgments, not human ratings or verified current-world feasibility. The judge shares the baseline model, the requests informed development, and explanation/style may influence ratings. Independent human ratings remain uncollected.
 
-[Read the final report](evaluation/final_report.md), [inspect the retained evidence](evaluation/final/README.md), or [use the anonymous reviewer bundle](deliverables/README.md). The code has 94 passing offline tests and 9/9 saved synthetic disruption cases. Synthetic tests demonstrate specific behaviors, not real-world success rates.
+[Read the final report](evaluation/final_report.md), [inspect the retained evidence](evaluation/final/README.md), or [use the anonymous reviewer bundle](deliverables/README.md). The code has 97 passing offline tests and 9/9 saved synthetic disruption cases. Synthetic tests demonstrate specific behaviors, not real-world success rates.
+
+Four real-catalog hard cases (in [hard_cases.md](evaluation/hard_cases.md)) use the saved metadata with straight-line travel estimates: a simulated closure of a catalog venue that drops the reported-closed lunch stop and rebuilds from checked alternatives, and three rejection cases (impossible $3 budget, breakfast after the window, a sparse 5 km nightlife area). These are controlled disruptions, not observed live closures. The budget rejection reports the missing lunch it causes, not the budget itself.
 
 ## Install and run
 
@@ -100,7 +102,13 @@ python3 -m unittest discover -s tests -v
 python3 scripts/evaluate_recovery.py --out /tmp/recovery.json
 ```
 
-These checks use synthetic fixtures and need no real dataset, API credentials or paid calls. The recovery command writes its JSON and Markdown results outside the checkout.
+These checks use synthetic fixtures or inspect saved evidence and need no real dataset, API credentials or paid calls. The recovery command writes its JSON and Markdown results outside the checkout.
+
+To rerun the four real-catalog hard cases, first obtain the metadata as described above. This command needs the real dataset but uses offline travel estimates and makes no API calls:
+
+```bash
+python3 scripts/hard_cases.py --data data/raw --out /tmp/hard_cases.json
+```
 
 For the retained AI study, inspect the [score CSV](evaluation/final/scores_AI_ONLY.csv), [summary](evaluation/final/summary.json), [raw anonymous judgments](evaluation/final/ai_review/) and [evidence hashes](evaluation/final/evidence_hashes.json). [The protocol](evaluation/PROTOCOL.md) explains inputs, score anchors and limits. Twenty scores per system produce the reported means; the report also shows each case and the score totals.
 

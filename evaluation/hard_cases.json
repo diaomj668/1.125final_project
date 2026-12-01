@@ -1,0 +1,177 @@
+{
+  "source": "Real metadata snapshot (Sep 2021); simulated disruptions; straight-line travel estimates; no live APIs",
+  "catalog_records": 87554,
+  "passed": 4,
+  "total": 4,
+  "cases": [
+    {
+      "case": "real_closure_replan",
+      "expected": "replanned without the closed place",
+      "actual": "replanned",
+      "passed": true,
+      "closed_place": "Regina Pizzeria",
+      "original": [
+        {
+          "dataset_id": "0x89e37096418c1c2f:0x57bac693677036c5",
+          "name": "Museum of Science",
+          "address": "Museum of Science, 1 Museum Of Science Driveway, Boston, MA 02114",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37096418c1c2f:0x57bac693677036c5?authuser=-1&hl=en&gl=us",
+          "interest": "culture",
+          "meal": "",
+          "start": "10:05",
+          "end": "11:35",
+          "cost": 15,
+          "cost_source": "no price recorded (default estimate)"
+        },
+        {
+          "dataset_id": "0x89e3708eb0148c6f:0x9068102cef5e449c",
+          "name": "Regina Pizzeria",
+          "address": "Regina Pizzeria, 11 1/2 Thacher St, Boston, MA 02113",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3708eb0148c6f:0x9068102cef5e449c?authuser=-1&hl=en&gl=us",
+          "interest": "food",
+          "meal": "Lunch",
+          "start": "11:39",
+          "end": "12:39",
+          "cost": 25,
+          "cost_source": "price tier $$ (estimate)"
+        },
+        {
+          "dataset_id": "0x89e370f4778a4f39:0xa5c2057045470ca5",
+          "name": "USS Constitution Museum",
+          "address": "USS Constitution Museum, Building 22, Charlestown Navy Yard, Charlestown, MA 02129",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370f4778a4f39:0xa5c2057045470ca5?authuser=-1&hl=en&gl=us",
+          "interest": "culture",
+          "meal": "",
+          "start": "12:42",
+          "end": "14:12",
+          "cost": 15,
+          "cost_source": "no price recorded (default estimate)"
+        },
+        {
+          "dataset_id": "0x89e370803c04bce1:0xd1ee7b7f9a93b4b3",
+          "name": "Boston Tea Party Ships & Museum",
+          "address": "Boston Tea Party Ships & Museum, 306 Congress St, Boston, MA 02210, United States",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370803c04bce1:0xd1ee7b7f9a93b4b3?authuser=-1&hl=en&gl=kr",
+          "interest": "culture",
+          "meal": "",
+          "start": "14:20",
+          "end": "15:50",
+          "cost": 15,
+          "cost_source": "no price recorded (default estimate)"
+        }
+      ],
+      "checker_findings_before_rebuild": [
+        {
+          "stop_index": 0,
+          "rule": "unavailable",
+          "message": "'Regina Pizzeria' was reported closed by the user (not live verified)"
+        }
+      ],
+      "completed": [
+        "Museum of Science"
+      ],
+      "revised_suffix": [
+        {
+          "dataset_id": "0x89e37085f3085631:0x57b1c27214abd128",
+          "name": "Union Oyster House",
+          "address": "Union Oyster House, 41 Union St, Boston, MA 02108",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37085f3085631:0x57b1c27214abd128?authuser=-1&hl=en&gl",
+          "interest": "food",
+          "meal": "Lunch",
+          "start": "11:40",
+          "end": "12:40",
+          "cost": 25,
+          "cost_source": "price tier $$ (estimate)"
+        },
+        {
+          "dataset_id": "0x89e370803c04bce1:0xd1ee7b7f9a93b4b3",
+          "name": "Boston Tea Party Ships & Museum",
+          "address": "Boston Tea Party Ships & Museum, 306 Congress St, Boston, MA 02210, United States",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370803c04bce1:0xd1ee7b7f9a93b4b3?authuser=-1&hl=en&gl=kr",
+          "interest": "culture",
+          "meal": "",
+          "start": "12:44",
+          "end": "14:14",
+          "cost": 15,
+          "cost_source": "no price recorded (default estimate)"
+        },
+        {
+          "dataset_id": "0x89e370f4778a4f39:0xa5c2057045470ca5",
+          "name": "USS Constitution Museum",
+          "address": "USS Constitution Museum, Building 22, Charlestown Navy Yard, Charlestown, MA 02129",
+          "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370f4778a4f39:0xa5c2057045470ca5?authuser=-1&hl=en&gl=us",
+          "interest": "culture",
+          "meal": "",
+          "start": "14:22",
+          "end": "15:52",
+          "cost": 15,
+          "cost_source": "no price recorded (default estimate)"
+        }
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "stops": 3,
+          "violations": []
+        }
+      ],
+      "search_notes": [],
+      "remaining_budget": 105
+    },
+    {
+      "case": "impossible_budget",
+      "expected": "no checked plan",
+      "actual": "no_checked_plan",
+      "passed": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "stops": 0,
+          "violations": [
+            {
+              "stop_index": null,
+              "rule": "required_meal",
+              "message": "Required lunch is missing; constraints were not relaxed"
+            }
+          ],
+          "note": "No checked plan found by bounded search; no limits were relaxed. Required meals: Lunch"
+        }
+      ]
+    },
+    {
+      "case": "breakfast_after_window",
+      "expected": "no checked plan",
+      "actual": "no_checked_plan",
+      "passed": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "stops": 0,
+          "violations": [
+            {
+              "stop_index": null,
+              "rule": "required_meal",
+              "message": "Required breakfast is missing; constraints were not relaxed"
+            }
+          ],
+          "note": "No checked plan found by bounded search; no limits were relaxed. Required meals: Breakfast"
+        }
+      ]
+    },
+    {
+      "case": "sparse_area_fewer_stops",
+      "expected": "fewer than four stops or none, with no violations",
+      "actual": "no_checked_plan",
+      "passed": true,
+      "stops": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "stops": 0,
+          "violations": [],
+          "note": "No checked plan found by bounded search; no limits were relaxed. Required meals: none"
+        }
+      ]
+    }
+  ]
+}
