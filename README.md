@@ -1,12 +1,20 @@
 # Massachusetts Trip Planner
 
+An individual MIT 1.125 Agentic Engineering project for planning Massachusetts trips under time, travel, meal and estimated place-budget constraints. Claude translates a natural-language request into structured parameters. Python selects catalog venues, checks the proposed itinerary and can rebuild the remaining day after a user-reported disruption.
+
 ## Live demo
 
 [Open Massachusetts Trip Planner](https://massachusetts-trip-planner-687668765244.us-east1.run.app/)
 
 The demo runs on Google Cloud Run independently of the author's computer. No personal API key or installation is required. A cold start may take longer. Public chat is limited to 20 Claude calls per UTC day; form planning remains available when that allowance is exhausted. The evaluated source is identified by hashes in the final evidence. Cloud Run revision `massachusetts-trip-planner-00004-w5q` serves that runtime source; deployment provenance and public smoke checks are recorded in [deployment evidence](evaluation/deployment.json).
 
-An individual MIT 1.125 Agentic Engineering project. Claude translates a natural-language request into structured parameters. Python selects catalog venues, checks the proposed itinerary and can rebuild the remaining day after a user-reported disruption.
+**Data notice:** venues and recorded hours come from September 2021. Costs are assumptions derived from price tiers, not current quotes. Confirm hours, closures and prices before visiting.
+
+To try the core workflow:
+
+1. Use the form: leave Start blank for Boston Common, choose Saturday, Walking, 10:00–20:00, Food + Culture, a $120 estimated place budget, up to four stops and required Lunch. Click **Build plan**. Alternatively, describe your trip in chat, review the filled fields, then build.
+2. Inspect the stop cards, map, source records and plan notes. Exact places and times depend on routing and the available catalog.
+3. In **Replan the remaining day**, mark completed visits in order, set a current time after those visits and report a future stop closed. Compare Original → Checker findings → Revised. This simulates a closure; the app does not detect live closures.
 
 ## What works
 
@@ -21,6 +29,16 @@ An individual MIT 1.125 Agentic Engineering project. Claude translates a natural
 - Map/card interaction, per-leg directions and daily travel/wait totals. An OpenStreetMap catalog map is available when Google map display authorization is unavailable.
 
 Historical hours and estimated prices are disclosed at the point of use. Plan notes explain compact early finishes, missing interests, evening starts and default prices.
+
+Selected meals must fit a full 60-minute visit inside both the trip's time range and the relevant meal window:
+
+| Required meal | Meal window | Latest possible meal start, before travel/opening-hour checks |
+|---|---|---|
+| Breakfast | 07:00–10:30 | 09:30 |
+| Lunch | 11:30–14:30 | 13:30 |
+| Dinner | 17:30–20:30 | 19:30 |
+
+Enough time alone does not guarantee a suitable restaurant: travel, recorded hours, estimated budget and the stop cap must also fit. For example, a 10:00 departure cannot include required Breakfast. Change the request explicitly; required meals are never silently removed. Interest coverage, variety and pacing are preferences rather than guaranteed quotas. “Dataset checks passed” refers to the supplied records and routing assumptions, not current venue availability.
 
 ## Final evaluation
 
@@ -39,6 +57,13 @@ Usefulness preferences: **Planner 2, Claude 17, ties 1**. Planner has the higher
 
 Use Python 3.10 or newer; runtime Python code uses only the standard library. Docker uses Python 3.12.
 
+Clone the repository and run the following commands from its root:
+
+```bash
+git clone https://github.com/diaomj668/1.125final_project.git
+cd 1.125final_project
+```
+
 A deterministic fallback needs no dataset or paid services:
 
 ```bash
@@ -47,13 +72,15 @@ python3 -m planner.server --demo --port 8001
 
 Open `http://127.0.0.1:8001`. This mode uses prominently labelled fictional venues and offline routes; chat and transit are unavailable. Optional map tiles need internet. It is not a real recommendation or real-data evaluation.
 
-For the historical catalog, obtain the Massachusetts business metadata from the [UCSD Google Local dataset](https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/) and place `meta-Massachusetts.json.gz` in `data/raw/`. Review-text files are not required. The large metadata file is not in Git; respect the source dataset's terms.
+For the historical catalog, obtain the Massachusetts business metadata from the [UCSD Google Local dataset](https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/) and place `meta-Massachusetts.json.gz` in `data/raw/` (create the directory if needed). Keep it compressed. Review-text files are not required. The large metadata file is not in Git; respect the source dataset's terms. The [evaluation manifest](evaluation/final/manifest.json) records its SHA-256 and the evaluated source-file hashes.
 
 ```bash
 python3 -m planner.server --data data/raw
 ```
 
 Open `http://127.0.0.1:8000`. Form planning requires no Claude key. Geocoding and optional services need internet.
+
+Export optional service credentials in the shell before starting the server, then restart it after configuration changes. A direct `python3 -m planner.server` launch does **not** load a `.env` file automatically. Do not commit credentials. Without paid services, walking uses labelled distance estimates and driving can use OSRM or a labelled estimate; transit requires Google Routes. [Synthetic demo mode](#install-and-run) remains the option without external planning services.
 
 | Environment variable | Purpose |
 |---|---|
@@ -71,10 +98,21 @@ See [Docker/local setup](DEPLOYMENT.md) and [Cloud Run deployment](deploy/CLOUD_
 ```bash
 python3 -m unittest discover -s tests -v
 python3 scripts/evaluate_recovery.py --out /tmp/recovery.json
+```
+
+These checks use synthetic fixtures and need no real dataset, API credentials or paid calls. The recovery command writes its JSON and Markdown results outside the checkout.
+
+For the retained AI study, inspect the [score CSV](evaluation/final/scores_AI_ONLY.csv), [summary](evaluation/final/summary.json), [raw anonymous judgments](evaluation/final/ai_review/) and [evidence hashes](evaluation/final/evidence_hashes.json). [The protocol](evaluation/PROTOCOL.md) explains inputs, score anchors and limits. Twenty scores per system produce the reported means; the report also shows each case and the score totals.
+
+Maintainer-only report regeneration:
+
+```bash
 python3 scripts/final_evaluation.py summarize
 ```
 
-The final command verifies retained responses and regenerates the final report without API calls. [The protocol](evaluation/PROTOCOL.md) explains inputs, score anchors and limits. A legacy CLI is also available with fewer options than the web app:
+This command verifies saved scores against raw responses and makes no API calls, but requires `evaluation/final/benchmark/review_key_private.json`. That identity mapping is intentionally excluded from Git and anonymous reviewer packets; a fresh public clone cannot run the command without it. It regenerates the report and summary, not new Planner or Claude answers. The application and synthetic checks do not require this private file. This is a reproducibility limitation of the named-score aggregation, separate from running the application.
+
+A legacy CLI is also available with fewer options than the web app:
 
 ```bash
 python3 -m planner --data data/raw --day Saturday --days 2 --interests food,culture --budget 80 --travel straight
@@ -97,11 +135,11 @@ python3 -m planner --data data/raw --day Saturday --days 2 --interests food,cult
 | planner/server.py | HTTP endpoints, geocoding and Claude parameter extraction |
 | web/index.html | Form, chat, itinerary cards, explanations and maps |
 
-This is deterministic checked planning with LLM-assisted parameter extraction. The project owner is responsible for understanding and explaining the submitted system. No third-party algorithm implementation is claimed as original research.
+Claude extracts request parameters; it does not invent the venues returned by the application. The planner builds candidates from catalog records, and the checker returns concrete violations before a bounded rebuild. Completed visits and estimated spending are preserved when recovery replans the suffix. The checker is a separate component but shares helpers with the planner, so its verdicts are not independent evaluation evidence.
 
 ## Resources and limits
 
-External resources include [UCSD McAuley Lab Google Local data](https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/), [Anthropic Claude](https://www.anthropic.com/), [Google Maps/Routes](https://developers.google.com/maps/documentation), Google Cloud Run/Cloud Storage/Secret Manager, [OpenStreetMap](https://www.openstreetmap.org/), [OSRM](https://project-osrm.org/), [Leaflet](https://leafletjs.com/) 1.9.4 via cdnjs, Python, Docker and optional [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/). UCTopic and Personalized Showcases are proposal background references, not implemented algorithms. pandas is not a runtime dependency.
+External resources include [UCSD McAuley Lab Google Local data](https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/), [Anthropic Claude](https://www.anthropic.com/), [Google Maps/Routes](https://developers.google.com/maps/documentation), Google Cloud Run/Cloud Storage/Secret Manager, [OpenStreetMap](https://www.openstreetmap.org/), [Nominatim](https://nominatim.org/) for place-name lookup, [OSRM](https://project-osrm.org/), [Leaflet](https://leafletjs.com/) 1.9.4 via cdnjs, Python, Docker and optional [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/).
 
 - The catalog is a September 2021 snapshot; current hours, closures and prices are unverified.
 - Costs are explicit per-person assumptions: $→12, $$→25, $$$→50, $$$$→90; missing price→15 USD. Transport, parking, tax and tip are excluded. Unknown prices are not verified free admission.
