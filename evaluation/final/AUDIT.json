@@ -1,5 +1,5 @@
 {
-  "verified_utc": "2026-12-01T03:04:09.874494+00:00",
+  "verified_utc": "2026-12-01T21:03:57.772026+00:00",
   "completion": "COMPLETE",
   "completed_pairs": 20,
   "raw_response_rating_matches": 20,
@@ -33,6 +33,7 @@
   "human_completed_pairs": 0,
   "human_form_rows_blank": 40,
   "planner_source_hashes_match": true,
-  "tests_passed": 94,
-  "aggregation_script_sha256": "613eb4c5fb44a5933331426b15a79add23b87e973ccfa1051d80fbd2fdfcf98e"
+  "tests_passed": 97,
+  "aggregation_script_sha256": "c6815a775967c1d78eadaa135c64610cab04927b41e27dcbce5de0829d48f1e7",
+  "controlled_real_catalog_hard_cases_passed": 4
 }

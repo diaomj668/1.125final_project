@@ -15,7 +15,7 @@ Scope: planner/checker/recovery, HTTP and cloud state, browser interface, config
 
 ## Verification
 
-94 offline regression tests pass, including new configuration, CLI and reviewer-evidence regressions. Nine synthetic recovery scenarios pass. Python compilation and deployment-shell syntax checks pass. Browser validation confirms that an invalid required meal no longer shows the prior pass badge or itinerary. Credential-pattern checks cover tracked text and history without printing secrets.
+97 offline regression and saved-evidence tests pass, including new configuration, CLI and reviewer-evidence regressions. Nine synthetic recovery scenarios and four controlled real-catalog hard cases pass. The real-catalog closures are simulated, not observed live closures. Python compilation and deployment-shell syntax checks pass. Browser validation confirms that an invalid required meal no longer shows the prior pass badge or itinerary. Credential-pattern checks cover tracked text and history without printing secrets.
 
 ## Remaining limits
 
@@ -28,4 +28,4 @@ Scope: planner/checker/recovery, HTTP and cloud state, browser interface, config
 
 This review finds and fixes specific defects; passing tests does not establish the absence of other defects.
 
-The evaluated source and final report are published on GitHub. Cloud Run revision `massachusetts-trip-planner-00004-w5q` serves the runtime source from commit `d5d70f7`; the pinned image and public verification are recorded in evaluation/deployment.json. Public planning and simulated closure recovery passed smoke checks; these checks do not establish real-world venue availability.
+The evaluated source and final report are published on GitHub. Cloud Run revision `massachusetts-trip-planner-00005-cf4` serves the runtime source from commit `dcafb42`; the pinned image and public verification are recorded in evaluation/deployment.json. Public planning and simulated closure recovery passed smoke checks; these checks do not establish real-world venue availability.

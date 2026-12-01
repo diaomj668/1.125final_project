@@ -27,7 +27,7 @@ Before public deployment, review the resource plan and explicitly authorize secr
 
 ## Verified deployment
 
-Live URL: https://massachusetts-trip-planner-687668765244.us-east1.run.app/. Revision `massachusetts-trip-planner-00004-w5q` serves 100% of traffic using the pinned image digest in `evaluation/deployment.json`, built from runtime source commit `d5d70f7`. The existing service identity, Secret Manager references, private state storage and runtime limits were preserved.
+Live URL: https://massachusetts-trip-planner-687668765244.us-east1.run.app/. Revision `massachusetts-trip-planner-00005-cf4` serves 100% of traffic using the pinned image digest in `evaluation/deployment.json`, built from runtime source commit `dcafb42`. The existing service identity, Secret Manager references, private state storage and runtime limits were preserved.
 
 Public checks confirmed that the homepage, terms and privacy pages match the runtime source byte for byte. A walking plan included required lunch and passed dataset checks. Simulating a future restaurant closure rebuilt a checked four-stop plan while retaining the completed first visit and its $15 estimated spending; the revised $80 total remained inside the original $120 estimated place budget. These checks use historical venue records and are not live venue verification. Claude form filling was verified on an earlier revision; this redeployment did not generate another Claude request.
 

@@ -5,9 +5,9 @@ This audit distinguishes the final-project guidance on https://github.com/onexi/
 | Final requirement | Current evidence | Remaining work |
 |---|---|---|
 | Working project | Catalog planner, checker, bounded candidate comparison, maps, chat extraction, required meals and disruption recovery | The student must be able to explain the system and its limits |
-| Source and build/run files | Python source, Docker/deployment configuration, external dataset instructions and synthetic fallback | Published on GitHub; Cloud Run revision `00004-w5q` verified against the evaluated runtime source |
+| Source and build/run files | Python source, Docker/deployment configuration, external dataset instructions and synthetic fallback | Published on GitHub; Cloud Run revision `00005-cf4` verified against the evaluated runtime source |
 | README | Functionality, installation, architecture and cited external resources | Keep final video/source links accessible |
-| Testing | 94 passing offline tests and 9 synthetic disruption cases | Do not turn offline/synthetic results into live reliability claims |
+| Testing | 97 passing offline tests, 9 synthetic disruption cases and 4 controlled real-catalog hard cases | Do not turn offline/synthetic results into live reliability claims |
 | Concise demonstration | Seven slides with timed narration and code/demo cues | Record and submit the video/presentation |
 | Evaluation | Twenty matched shared-catalog pairs and twenty real anonymous AI judgments; final report and raw evidence | Independent human feedback remains uncollected; the webpage specifies no mandatory reviewer count |
 | Historical data disclosure | September 2021 date, recorded hours and price-tier/default estimates shown in the interface | Travelers must verify current details |

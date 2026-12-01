@@ -6,7 +6,7 @@ An individual MIT 1.125 Agentic Engineering project for planning Massachusetts t
 
 [Open Massachusetts Trip Planner](https://massachusetts-trip-planner-687668765244.us-east1.run.app/)
 
-The demo runs on Google Cloud Run independently of the author's computer. No personal API key or installation is required. A cold start may take longer. Public chat is limited to 20 Claude calls per UTC day; form planning remains available when that allowance is exhausted. The evaluated source is identified by hashes in the final evidence. Cloud Run revision `massachusetts-trip-planner-00004-w5q` serves that runtime source; deployment provenance and public smoke checks are recorded in [deployment evidence](evaluation/deployment.json).
+The demo runs on Google Cloud Run independently of the author's computer. No personal API key or installation is required. A cold start may take longer. Public chat is limited to 20 Claude calls per UTC day; form planning remains available when that allowance is exhausted. The evaluated source is identified by hashes in the final evidence. Cloud Run revision `massachusetts-trip-planner-00005-cf4` serves that runtime source; deployment provenance and public smoke checks are recorded in [deployment evidence](evaluation/deployment.json).
 
 **Data notice:** venues and recorded hours come from September 2021. Costs are assumptions derived from price tiers, not current quotes. Confirm hours, closures and prices before visiting.
 
@@ -28,7 +28,7 @@ To try the core workflow:
 - Closure/late-start recovery preserves completed visits and their estimated spending, and retains the endpoint, city, mode and deadline. Closures are user reports/simulations, not live detection.
 - Map/card interaction, per-leg directions and daily travel/wait totals. An OpenStreetMap catalog map is available when Google map display authorization is unavailable.
 
-Historical hours and estimated prices are disclosed at the point of use. Plan notes explain compact early finishes, missing interests, evening starts and default prices.
+Historical hours and estimated prices are disclosed at the point of use. Plan notes explain compact early finishes, missing interests, evening starts and default prices. Per-stop status chips distinguish **Verified** (matches the 2021 record only), **Estimated** (travel and price assumptions) and **Unknown** (missing prices). Current closures, events and current hours remain unknown and are disclosed once per plan.
 
 Selected meals must fit a full 60-minute visit inside both the trip's time range and the relevant meal window:
 

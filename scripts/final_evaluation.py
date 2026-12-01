@@ -137,9 +137,10 @@ def summarize(args):
         'Therefore these counts cannot by themselves establish an architectural advantage or independent correctness.','',
         'Required Breakfast/Lunch/Dinner remain explicit obligations. An unlabelled snack must have a supported primary bakery/cafe category, fit 10:00–17:30 and last the standard 60 minutes; it never satisfies a required meal. '
         'Time limits, recorded hours, budget, venue identity, duplicates and endpoint reachability are still checked.','',
-        'The code has 94 passing offline regression tests and 9/9 saved synthetic disruption scenarios. '
+        'The combined codebase has 97 passing offline regression and saved-evidence tests and 9/9 saved synthetic disruption scenarios. '
         'The fault cases exercise closure recovery, late starts, impossible budgets or meal timing, unreachable routes, service errors and rejecting/rebuilding a stale draft. '
         'Synthetic scenarios are reproducible behavior evidence, not real-world success-rate estimates.','',
+        'Four additional [real-catalog hard cases](hard_cases.md) use the historical metadata with offline travel estimates: one simulated reported-closure replan, an impossible-budget rejection, a breakfast-window conflict and a sparse-area no-plan result. These are controlled disruptions, not observed live closures or additional AI comparison pairs.','',
         '## Interpretation','',
         'The feasibility and usefulness results measure different qualities. The Planner provides explicit constraint enforcement and traceable failure/recovery behavior. '
         'The judge nevertheless prefers Claude in most usefulness comparisons. A checked plan can still be repetitive, end early or leave a long gap before evening activities. '
