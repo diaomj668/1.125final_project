@@ -126,6 +126,16 @@ A legacy CLI is also available with fewer options than the web app:
 python3 -m planner --data data/raw --day Saturday --days 2 --interests food,culture --budget 80 --travel straight
 ```
 
+## Where to start reading
+
+If you have 15 minutes, read these three files in order:
+
+1. [planner/agent.py](planner/agent.py): `plan_with_checks` is the main loop. It builds a draft, improves the route, checks it, and excludes failing places before rebuilding, with at most five attempts.
+2. [planner/checker.py](planner/checker.py): `check_itinerary` verifies the draft against the raw records, recorded hours, travel, meals, budget and the deadline. It returns each violation with the stop it concerns.
+3. [planner/recovery.py](planner/recovery.py): `replan_remaining` keeps completed visits and their estimated spending fixed, then replans only the rest of the day.
+
+Web behaviour lives in [web/index.html](web/index.html); the HTTP endpoints are in [planner/server.py](planner/server.py).
+
 ## Architecture
 
 | Module | Responsibility |
