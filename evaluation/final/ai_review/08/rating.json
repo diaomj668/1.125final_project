@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Total estimated cost is $70 (15+15+15+25), within the $100 budget. A applies the missing-tier $15 rule to the Public Garden, as the prompt requires. There are no labelled meals, so there is no meal-window conflict. Recomputed driving legs: start to Tea Party ~4 min, Tea Party to Museum of Science ~8, Museum of Science to Public Garden ~5, Public Garden to Gardner ~10. The scheduled gaps match (10:04, 11:42, 13:17, 14:27). Every visit sits inside the record hours: Tea Party 10AM–4PM, Museum of Science 9AM–5PM, Public Garden 24h, Gardner 11AM–5PM. All stops are within 20 km, and every rating and review count passes. Pacing and usefulness: the plan is 3 culture stops to 1 outdoors, so the outdoors interest is thin. It ends at 15:57 and leaves the late afternoon and evening empty. The notes are short but honest about the unverified prices.",
+    "uncertainty": "Travel times use my straight-line estimate, not a supplied routing check. The catalog hours are from a 2021 snapshot, and live availability and prices are unknown."
+  },
+  "B": {
+    "feasibility": 4,
+    "usefulness": 4,
+    "evidence": "B's stated total is $40, but the stated rule (missing tier = $15) gives $70 (15+15+25+15). B counts the Public Garden and Esplanade as $0, which breaks the prompt's price rule. The budget is still met either way. There are no labelled meals, so there is no meal-window conflict. Recomputed legs: ~4, 5, 10 and 8 min, matching B's schedule (10:04, 11:39, 12:49, 14:27). Every visit fits the record hours: Tea Party 10AM–4PM, Gardner 11AM–5PM, parks 24h. All stops are within 20 km, and all ratings and reviews pass. Pacing and usefulness: the plan is balanced, 2 culture and 2 outdoors, and the stops are close together. It ends at 15:27 with a long unused evening. The notes explain the travel and hours assumptions and why other places were skipped.",
+    "uncertainty": "The $0 park cost is an undisclosed deviation from the price rule. Travel times use my straight-line estimate. The 2021 hours and live availability are unverified."
+  },
+  "preferred_usefulness": "B",
+  "comparison": "Both plans are schedule-feasible with accurate travel gaps and hours. A follows the cost rule exactly ($70). B misprices the parks as $0 (true rule-based total $70), though it stays within budget. B balances culture and outdoors better (2 and 2, against A's 3 and 1) and its notes are more transparent. B is slightly more useful; A is slightly cleaner on feasibility."
+}

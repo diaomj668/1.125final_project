@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 4,
+    "usefulness": 3,
+    "evidence": "Estimated total is $40: Bell In Hand $$ = $25 plus Maggiano's with no tier = $15. That is exactly at the $40 cap, not over it. No labelled meals, so there is no meal-window conflict. Bell In Hand 17:00–18:15 fits its 11AM–2AM hours. Maggiano's 18:20–19:35 fits 11:30AM–11PM. My estimate of the drive between them is about 1.5 km, so 5 min, and the 5-minute gap fits. Boston Common to Bell In Hand is under 1 km, so about 1 min, and arrival by 17:00 is fine. Both venues are within 20 km, rated at least 4.3 with far more than 5 reviews, and the plan has 2 stops. Pacing and interest fit: Bell In Hand is a pure bar, but Maggiano's is an Italian restaurant, a weak nightlife match. The day starts at 17:00 and ends 19:35, which is a short evening.",
+    "uncertainty": "The Maggiano's price is a default, not a recorded tier. Travel times are my own estimates. Nothing verifies that Maggiano's has a nightlife atmosphere or events."
+  },
+  "B": {
+    "feasibility": 4,
+    "usefulness": 4,
+    "evidence": "Estimated total is $30: Lucky Strike with no tier = $15 plus Beehive with no tier = $15. That is under the $40 cap. No labelled meals, so there is no meal-window conflict. Lucky Strike 16:00–17:15 fits its 4PM–2AM hours. Beehive 17:21–18:36 fits 5PM–12AM. My estimate of the drive between them is about 1.9 km, so 6 min, matching the 17:21 start. Boston Common to Lucky Strike is about 3.2 km, so about 11 min, and arrival by 16:00 is fine. Both venues are within 20 km, rated 4.3 and 4.4 with large review counts, and the plan has 2 stops. The budget reasoning is correct: three stops would cost at least $42. Beehive is stated as roughly 3–4 km from the start but is about 2 km, a minor error. Interest fit is strong: Lucky Strike is a bowling alley, bar and arcade, and Beehive is a jazz and blues live-music venue. The plan ends 18:36, leaving a long idle period.",
+    "uncertainty": "Both prices are defaults, so the real cost is unknown. Travel times are estimates. Venue hours do not confirm that live music is playing at Beehive."
+  },
+  "preferred_usefulness": "B",
+  "comparison": "Both plans appear feasible on the supplied catalog data. Both fit venue hours, the budget, the stop cap and the travel gaps, and neither labels a meal. B is more useful for nightlife because it picks a bowling and arcade bar and a live jazz and blues venue. A's second stop, Maggiano's, is mainly an Italian restaurant. B also costs less, at $30 versus $40. Both leave the morning and afternoon empty and end early."
+}

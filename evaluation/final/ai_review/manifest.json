@@ -1,0 +1,90 @@
+{
+  "kind": "AI REVIEW ONLY",
+  "pairs": 20,
+  "judge": "claude-sonnet-5-5",
+  "inputs": [
+    {
+      "case": "01",
+      "sha256": "0526971a8a19cfc899db96bccd2dc1dc1b457587a2ac0bd246b0ec60f34b82a4"
+    },
+    {
+      "case": "02",
+      "sha256": "57069920b258a25f37b06d82932ebb413e10e6caeabbed0347d779b85b2349e4"
+    },
+    {
+      "case": "03",
+      "sha256": "7bd2765cbfdc067906af4679b2b2b23130064fdb64358647c830349f544baf8e"
+    },
+    {
+      "case": "04",
+      "sha256": "f0b0255e14c8c5526bf682b8042ba62196bf74d99c82b13902253bf00f82aabe"
+    },
+    {
+      "case": "05",
+      "sha256": "e28e09ecff93bc363174152eae07c3f715ea15801f71ff38e629433fde0dd4d4"
+    },
+    {
+      "case": "06",
+      "sha256": "43b51278276db14e526d44a37cf186b7e17b0667433077fa1c0d510ba4720322"
+    },
+    {
+      "case": "07",
+      "sha256": "99952901a5e1c9b3e2c549c0f1e4e94629389c598a87577ee249ee4903527940"
+    },
+    {
+      "case": "08",
+      "sha256": "7beadd8ce991f9575a5730d60a845d31d5842a7d0df110c8624094a64b4690b8"
+    },
+    {
+      "case": "09",
+      "sha256": "122e580b4840a1f1d208454c3f2633026680b6abe562b3c15fdb1607dff9701a"
+    },
+    {
+      "case": "10",
+      "sha256": "2c07c867c6d9078c169811bd1ac777780881bf5ee5dfa59ffd111514328ae78a"
+    },
+    {
+      "case": "11",
+      "sha256": "ebfe4d5bc88bb5e6d05b8e59f7c587fcf87d5da92f65ca40294ec245db5a80f6"
+    },
+    {
+      "case": "12",
+      "sha256": "b36364fe60f644f19fbac4ca270c426e72b592702c7ff7214cf292016c722324"
+    },
+    {
+      "case": "13",
+      "sha256": "149392cc31803471574862c7fe05c857b79eed33b403260b6f1d8ec3c0d94e52"
+    },
+    {
+      "case": "14",
+      "sha256": "e2513b470118d6b1b0e94fcea86e89f11ad34c6c65e9d72975ac5af576553ed6"
+    },
+    {
+      "case": "15",
+      "sha256": "c620af081f21752864b34267a2896d9fc83ee984661fae1258ee0afac9c4cb8a"
+    },
+    {
+      "case": "16",
+      "sha256": "f20ef615dfdf518c401c80606a81cd8eb5b314c18aac6593f48562f86aa2a79c"
+    },
+    {
+      "case": "17",
+      "sha256": "592a7a0430598771753ba57379314b00fd1285ea8a9ea133297691a50009992f"
+    },
+    {
+      "case": "18",
+      "sha256": "830db13a6c22b46067d17deacafb40045f44f0e01574acfe288cd99988fce902"
+    },
+    {
+      "case": "19",
+      "sha256": "79e502bffa5616207a28f80ee2c25516731fdfbbce919bbf6eff7fc88f9c3723"
+    },
+    {
+      "case": "20",
+      "sha256": "0cccd10f55e1c9959d3731b558b0b70068f212f12ef100757b39e8dc9a4a2f4f"
+    }
+  ],
+  "identity_mapping_withheld": true,
+  "project_checker_outputs_withheld": true,
+  "system_sha256": "9dd156b5e7cb1bb9c132a1af52b1166fa58d68a02bb1af1b38b902b8b3934ac7"
+}

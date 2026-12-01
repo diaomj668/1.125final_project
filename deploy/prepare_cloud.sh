@@ -16,7 +16,7 @@ fi
 python3 - <<'PY'
 from pathlib import Path
 import hashlib,json
-expected=json.loads(Path('evaluation/benchmark/grounded/manifest.json').read_text())['data_sha256']
+expected=json.loads(Path('evaluation/final/manifest.json').read_text())['data_sha256']
 actual=hashlib.sha256(Path('data/raw/meta-Massachusetts.json.gz').read_bytes()).hexdigest()
 if actual!=expected: raise SystemExit('Dataset checksum differs from the evaluated dataset. Deployment stopped.')
 print('Dataset checksum verified.')

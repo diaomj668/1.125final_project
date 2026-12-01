@@ -1,0 +1,49 @@
+{
+  "status": "planned",
+  "stops": [
+    {
+      "dataset_id": "0x89e370831a20027b:0x3e605f0e8ad396c4",
+      "name": "Primark",
+      "address": "Primark, 10 Summer St, Boston, MA 02110",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370831a20027b:0x3e605f0e8ad396c4?authuser=-1&hl=en&gl=us",
+      "interest": "shopping",
+      "meal": "",
+      "start": "10:02",
+      "end": "10:47",
+      "cost": 12,
+      "cost_source": "price tier $ (estimate)"
+    },
+    {
+      "dataset_id": "0x89e37082c8c2fab3:0x7c672999348bbeb6",
+      "name": "Macy's",
+      "address": "Macy's, 450 Washington St, Boston, MA 02111",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37082c8c2fab3:0x7c672999348bbeb6?authuser=-1&hl=en&gl",
+      "interest": "shopping",
+      "meal": "",
+      "start": "11:00",
+      "end": "11:45",
+      "cost": 25,
+      "cost_source": "price tier $$ (estimate)"
+    },
+    {
+      "dataset_id": "0x89e3711977e1f5b1:0xd9f08c668be05d7",
+      "name": "Total Wine & More",
+      "address": "Total Wine & More, 11 Mystic View Rd, Everett, MA 02149",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3711977e1f5b1:0xd9f08c668be05d7?authuser=-1&hl=en&gl=us",
+      "interest": "shopping",
+      "meal": "",
+      "start": "12:01",
+      "end": "12:46",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "stops": 3,
+      "violations": []
+    }
+  ],
+  "notes": "This compact plan's last visit ends at 12:46; later time is unplanned, not extra sightseeing. Remaining estimated place budget: $8. Missing prices use the $15 default estimate, including public spaces; no zero-cost admission or current price has been verified."
+}

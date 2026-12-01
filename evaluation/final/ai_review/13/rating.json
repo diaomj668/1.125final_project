@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 3,
+    "evidence": "Total estimated cost is $30 ($15 + $15 missing-tier defaults) against the $40 budget. There are no labelled meals, so there is no meal-window conflict. Start to Boston Common is about 0.8 km, about 3 min, so 10:03 is consistent. The Common is open 6AM–11:30PM, so 10:03–11:03 fits. Common to Boston National Historical Park is about 2.2 km, about 7 min by my calculation, so 11:10 fits. The Park is open 10AM–5PM, so 11:10–12:10 fits. Both stops are within 20 km, and both ratings and review counts qualify. Pacing and usefulness: the first stop is the start location itself. The second is partly a history museum or visitor center, so it is a weaker outdoors match. The plan ends at 12:10, leaving about 8 hours unused. Only 2 of 4 stops are used, but a third at the $15 default would exceed the budget.",
+    "uncertainty": "Travel times are my own estimates. The data is a 2021 snapshot. Admission prices are unknown and defaulted to $15. How much of the Navy Yard stop is outdoors is uncertain."
+  },
+  "B": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Total estimated cost is $30 against the $40 budget. There are no labelled meals, so there is no meal-window conflict. Start to Public Garden is about 1.16 km, about 4 min, so 10:04 fits. The Garden is open 24 hours, so 10:04–11:04 fits. Garden to Arnold Arboretum is about 6.7 km, about 21 min by my calculation, so 11:25 is consistent. The Arboretum is open 7AM–7PM, so 11:25–12:25 fits. The Arboretum is about 7.8 km from the start, within 20 km. Ratings are 4.8 and 4.8 with more than 2,800 reviews each. Pacing and usefulness: both stops are clearly outdoors and varied, a garden and an arboretum. The plan ends at 12:25, leaving about 7.5 hours unused. A third stop at the $15 default would exceed the budget.",
+    "uncertainty": "Travel times are my own estimates. The data is a 2021 snapshot. Admission prices are unknown and defaulted to $15. Actual costs are probably lower."
+  },
+  "preferred_usefulness": "B",
+  "comparison": "Both plans are feasible against the supplied catalog: hours, budget, travel timing and radius all check out, and neither has a meal conflict. Both stop early and use only 2 of 4 stops, which the $15 default pricing explains. B better fits the outdoors interest with two true green spaces and no start-point repetition. A's second stop is partly a museum or visitor center."
+}

@@ -1,0 +1,49 @@
+{
+  "status": "planned",
+  "stops": [
+    {
+      "dataset_id": "0x89e370831a20027b:0x3e605f0e8ad396c4",
+      "name": "Primark",
+      "address": "Primark, 10 Summer St, Boston, MA 02110",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370831a20027b:0x3e605f0e8ad396c4?authuser=-1&hl=en&gl=us",
+      "interest": "shopping",
+      "meal": "",
+      "start": "10:02",
+      "end": "10:47",
+      "cost": 12,
+      "cost_source": "price tier $ (estimate)"
+    },
+    {
+      "dataset_id": "0x89e370bdb219dc35:0xdfa758dd70dfd698",
+      "name": "CambridgeSide",
+      "address": "CambridgeSide, 100 Cambridgeside Pl, Cambridge, MA 02141",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370bdb219dc35:0xdfa758dd70dfd698?authuser=-1&hl=en&gl=us",
+      "interest": "shopping",
+      "meal": "",
+      "start": "11:00",
+      "end": "11:45",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    },
+    {
+      "dataset_id": "0x89e37a783db0392b:0x1158d83df4de9423",
+      "name": "Gourmet Dumpling House",
+      "address": "Gourmet Dumpling House, 52 Beach St, Boston, MA 02111",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a783db0392b:0x1158d83df4de9423?authuser=-1&hl=en&gl=us",
+      "interest": "food",
+      "meal": "Lunch",
+      "start": "11:53",
+      "end": "12:53",
+      "cost": 12,
+      "cost_source": "price tier $ (estimate)"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "stops": 3,
+      "violations": []
+    }
+  ],
+  "notes": "This compact plan's last visit ends at 12:53; later time is unplanned, not extra sightseeing. Remaining estimated place budget: $1. Missing prices use the $15 default estimate, including public spaces; no zero-cost admission or current price has been verified."
+}

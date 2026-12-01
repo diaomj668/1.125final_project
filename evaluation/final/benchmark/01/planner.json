@@ -1,0 +1,37 @@
+{
+  "status": "planned",
+  "stops": [
+    {
+      "dataset_id": "0x89e37a0548a16b3d:0x7aaa015e08ce0c04",
+      "name": "Trident Booksellers & Cafe",
+      "address": "Trident Booksellers & Cafe, 338 Newbury St, Boston, MA 02115",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0548a16b3d:0x7aaa015e08ce0c04?authuser=-1&hl=en&gl=us",
+      "interest": "food",
+      "meal": "",
+      "start": "10:09",
+      "end": "11:09",
+      "cost": 25,
+      "cost_source": "price tier $$ (estimate)"
+    },
+    {
+      "dataset_id": "0x89e37a7332665ff1:0xd8c0a184ba4be6a5",
+      "name": "The Friendly Toast Restaurant",
+      "address": "The Friendly Toast Restaurant, 35 Stanhope St, Boston, MA 02116, United States",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a7332665ff1:0xd8c0a184ba4be6a5?authuser=-1&hl=en&gl=kr",
+      "interest": "food",
+      "meal": "Lunch",
+      "start": "11:30",
+      "end": "12:30",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "stops": 2,
+      "violations": []
+    }
+  ],
+  "notes": "Snack / cafe visits are optional recorded-category food experiences. They do not replace required meals; estimated food visit length remains 60 minutes. This compact plan's last visit ends at 12:30; later time is unplanned, not extra sightseeing. Remaining estimated place budget: $0. Missing prices use the $15 default estimate, including public spaces; no zero-cost admission or current price has been verified."
+}

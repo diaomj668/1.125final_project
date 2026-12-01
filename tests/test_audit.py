@@ -27,7 +27,8 @@ class AuditTests(unittest.TestCase):
 
     def test_meals_and_missing_meal_validation(self):
         records=[biz(str(i),42.3601,-71.0589,'Open 24 hours',cats=('Restaurant','Breakfast restaurant')) for i in range(4)]
-        req=Request('Saturday',('food',),200,start_min=480,end_min=1260,max_stops=6)
+        req=Request('Saturday',('food',),200,start_min=480,end_min=1260,max_stops=6,
+                    required_meals=('Breakfast','Lunch','Dinner'))
         plan=build_plan(records,req)
         self.assertEqual([s.meal for s in plan.stops],['Breakfast','Lunch','Dinner'])
         self.assertEqual([s.meal for s in improve_route(plan).stops],['Breakfast','Lunch','Dinner'])

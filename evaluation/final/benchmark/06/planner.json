@@ -1,0 +1,49 @@
+{
+  "status": "planned",
+  "stops": [
+    {
+      "dataset_id": "0x89e37096418c1c2f:0x57bac693677036c5",
+      "name": "Museum of Science",
+      "address": "Museum of Science, 1 Museum Of Science Driveway, Boston, MA 02114",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37096418c1c2f:0x57bac693677036c5?authuser=-1&hl=en&gl=us",
+      "interest": "culture",
+      "meal": "",
+      "start": "10:05",
+      "end": "11:35",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    },
+    {
+      "dataset_id": "0x89e3708eb0148c6f:0x9068102cef5e449c",
+      "name": "Regina Pizzeria",
+      "address": "Regina Pizzeria, 11 1/2 Thacher St, Boston, MA 02113",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3708eb0148c6f:0x9068102cef5e449c?authuser=-1&hl=en&gl=us",
+      "interest": "food",
+      "meal": "Lunch",
+      "start": "11:39",
+      "end": "12:39",
+      "cost": 25,
+      "cost_source": "price tier $$ (estimate)"
+    },
+    {
+      "dataset_id": "0x89e370f4778a4f39:0xa5c2057045470ca5",
+      "name": "USS Constitution Museum",
+      "address": "USS Constitution Museum, Building 22, Charlestown Navy Yard, Charlestown, MA 02129",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370f4778a4f39:0xa5c2057045470ca5?authuser=-1&hl=en&gl=us",
+      "interest": "culture",
+      "meal": "",
+      "start": "12:42",
+      "end": "14:12",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "stops": 3,
+      "violations": []
+    }
+  ],
+  "notes": "This compact plan's last visit ends at 14:12; later time is unplanned, not extra sightseeing. Remaining estimated place budget: $5. Missing prices use the $15 default estimate, including public spaces; no zero-cost admission or current price has been verified."
+}

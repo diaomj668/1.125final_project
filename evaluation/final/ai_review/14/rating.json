@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 3,
+    "evidence": "Estimated cost is $52 (Primark $12, Macy's $25 at the $$ tier, Total Wine $15 default for a missing tier), under the $60 budget. No meals are labelled, so there is no meal-window conflict. Start to Primark is about 0.52 km, which is 2 min, so the 10:02 start works. Primark to Macy's is about 1 min, followed by a wait for the 11AM opening, so 11:00–11:45 fits 11AM–7PM. Macy's to Everett is about 5 km, which is 16 min, so 11:45 to 12:01 works. Total Wine at 12:01–12:46 fits 10AM–8PM. Everything is within 20 km, with 3 stops against a maximum of 4. Ratings and review counts meet the thresholds.",
+    "uncertainty": "Travel times are my own calculation from the catalog coordinates. The Primark-to-Macy's leg and the Everett distance are approximate."
+  },
+  "B": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Estimated cost is $54 (12+12+15+15), under the $60 budget. No meals are labelled, so there is no meal-window conflict. Start to Primark is 2 min, so 10:02–10:47 works. Primark to T.J. Maxx is about 0.11 km, 1 min, so 10:48–11:33 fits 10AM–8PM. Marshalls is in the same building, 1 min, so 11:34–12:19 fits 10AM–8PM. Marshalls to Nordstrom Rack is about 1.4 km, which is 5 min, so 12:24–13:09 fits 11AM–7PM. The plan has 4 stops, all within about 2 km. One note error: adding Macy's would make the total $79, not $64, which does not affect the plan.",
+    "uncertainty": "Travel times are my own calculation and approximate. The notes call the hours generic, but the catalog says they are for the requested weekday."
+  },
+  "preferred_usefulness": "B",
+  "comparison": "Both plans are feasible and within budget. Both skip a meal and end early (12:46 and 13:09), leaving most of the 10:00–20:00 window unused. B is more cohesive for a shopping interest: four clothing and discount stores within about 2 km, and a tight route. Its weakness is redundancy, since T.J. Maxx and Marshalls share one building. A has more variety, adding Macy's, but ends in a liquor store in Everett after a 16 min drive, which fits a shopping interest less well. I give B a slight usefulness edge."
+}

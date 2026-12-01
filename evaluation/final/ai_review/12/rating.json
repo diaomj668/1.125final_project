@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Estimated total is $70: MFA $15 (no tier), Gardner $25 ($$), Tea Party $15 and USS Constitution Museum $15 (no tiers). No labelled meals, so there are no meal-window conflicts. My drive times match the stated ones: Common to MFA ~12 min, MFA to Gardner ~2, Gardner to Tea Party ~14, Tea Party to USS ~8. All visits are 90 min and fit the recorded hours: MFA 10:12–11:42 (10–5), Gardner 11:44–13:14 (11–5), Tea Party 13:28–14:58 (10–4), USS 15:06–16:36 (10–5). All stops are within 20 km, there are 4 stops, and the budget is respected. Pacing and usefulness: MFA and Gardner give strong art coverage, plus two history sites. The route doubles back west to east to north, and the day ends at 16:36, leaving the evening unused.",
+    "uncertainty": "The catalog hours are not Friday-specific, and the notes state this. Drive times are my own calculations. Real ticket prices are unknown."
+  },
+  "B": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Estimated total is $70: Museum of Science $15, USS Constitution Museum $15, Tea Party $15 and ICA $25 ($$). The notes' $30 remaining matches. No labelled meals, so there are no meal-window conflicts. My drive times: Common to MoS ~5 min, MoS to USS ~5, USS to Tea Party ~8, Tea Party to ICA ~3. All visits are 90 min and fit the recorded hours: MoS 10:05–11:35 (9–9), USS 11:40–13:10 (10–5), Tea Party 13:18–14:48 (10–4), ICA 14:51–16:21 (10–9). All stops are within 20 km. Pacing and usefulness: the route is compact with little backtracking and mixes science, naval history, colonial history and contemporary art. The science museum fits 'culture' less directly. The day ends at 16:21, leaving the evening unused. The notes are thin and do not mention Friday hours.",
+    "uncertainty": "The catalog hours are not Friday-specific, and the notes do not flag this. Drive times are my own calculations. Real ticket prices are unknown."
+  },
+  "preferred_usefulness": "A",
+  "comparison": "Both plans are feasible on the supplied evidence. Each costs $70, has no labelled meals and has no meal-window conflicts. A fits the culture interest slightly better, with the MFA and Gardner, and it flags the Friday-hours assumption. B is more efficient geographically and more varied, but it relies on a science museum for culture. The difference is small."
+}

@@ -1,0 +1,61 @@
+{
+  "status": "planned",
+  "stops": [
+    {
+      "dataset_id": "0x89e37a0548a16b3d:0x7aaa015e08ce0c04",
+      "name": "Trident Booksellers & Cafe",
+      "address": "Trident Booksellers & Cafe, 338 Newbury St, Boston, MA 02115",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0548a16b3d:0x7aaa015e08ce0c04?authuser=-1&hl=en&gl=us",
+      "interest": "food",
+      "meal": "",
+      "start": "10:09",
+      "end": "11:09",
+      "cost": 25,
+      "cost_source": "price tier $$ (estimate)"
+    },
+    {
+      "dataset_id": "0x89e37a0dfd6ee6cf:0x5d78c9f7f1ab1fdc",
+      "name": "The Cheesecake Factory",
+      "address": "The Cheesecake Factory, 115 Huntington Ave, Boston, MA 02199",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0dfd6ee6cf:0x5d78c9f7f1ab1fdc?authuser=-1&hl=en&gl=us",
+      "interest": "food",
+      "meal": "Lunch",
+      "start": "11:30",
+      "end": "12:30",
+      "cost": 25,
+      "cost_source": "price tier $$ (estimate)"
+    },
+    {
+      "dataset_id": "0x89e370831a20027b:0x3e605f0e8ad396c4",
+      "name": "Primark",
+      "address": "Primark, 10 Summer St, Boston, MA 02110",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370831a20027b:0x3e605f0e8ad396c4?authuser=-1&hl=en&gl=us",
+      "interest": "shopping",
+      "meal": "",
+      "start": "12:37",
+      "end": "13:22",
+      "cost": 12,
+      "cost_source": "price tier $ (estimate)"
+    },
+    {
+      "dataset_id": "0x89e370bdb219dc35:0xdfa758dd70dfd698",
+      "name": "CambridgeSide",
+      "address": "CambridgeSide, 100 Cambridgeside Pl, Cambridge, MA 02141",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370bdb219dc35:0xdfa758dd70dfd698?authuser=-1&hl=en&gl=us",
+      "interest": "shopping",
+      "meal": "",
+      "start": "13:29",
+      "end": "14:14",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "stops": 4,
+      "violations": []
+    }
+  ],
+  "notes": "Snack / cafe visits are optional recorded-category food experiences. They do not replace required meals; estimated food visit length remains 60 minutes. This compact plan's last visit ends at 14:14; later time is unplanned, not extra sightseeing. Remaining estimated place budget: $3. Missing prices use the $15 default estimate, including public spaces; no zero-cost admission or current price has been verified."
+}

@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 4,
+    "usefulness": 4,
+    "evidence": "Total estimated cost is $55: MFA $15 and Back Bay Fens $15 (no tier, so default), plus Gardner $25 ($$). That is under the $60 budget. There are no labelled meals, so there are no meal-window conflicts. My drive estimates match A's: start to MFA about 12 min (10:12 start OK), MFA to Fens about 1 min (A allows 2), Fens to Gardner about 3 min. Each visit sits inside its record hours: MFA 10:12–11:42 (10AM–5PM), Fens 11:44–12:44 (6AM–11:30PM), Gardner 12:47–14:17 (11AM–5PM). All stops are within 20 km, there are 3 stops, and ratings and reviews pass. Pacing: it is compact, with little driving, and it covers both interests (2 culture, 1 outdoors). It ends at 14:17, so about 5.7 hours of the day are unused. The notes honestly flag that Thursday availability is unconfirmed.",
+    "uncertainty": "Thursday opening and real admission prices are unverified, and the catalog hours are not day-specific. Drive times are my own haversine-based estimates."
+  },
+  "B": {
+    "feasibility": 4,
+    "usefulness": 4,
+    "evidence": "Total estimated cost is $60 (4 × $15 default), exactly at the budget cap. There are no labelled meals, so there are no meal-window conflicts. Drive estimates check out: Common to Tea Party about 4 min, Tea Party to USS Constitution about 8 min, USS Constitution to Museum of Science about 4 min, all within the gaps used. Hours fit: Common 10:03–11:03 (6AM–11:30PM), Tea Party 11:07–12:37 (10AM–4PM), USS 12:45–14:15 (10AM–5PM), Science 14:20–15:50 (9AM–5PM). It has 4 stops, within the cap, and all are within 20 km. Pacing: it covers more of the day and more varied culture (history and science). But the only outdoors stop is Boston Common, the start point, which takes a stop slot and $15. The route crosses the city (Charlestown, then back). It ends at 15:50, and the notes do not mention that Thursday hours are unconfirmed.",
+    "uncertainty": "Thursday availability and actual prices are unverified. Drive times are my own estimates. Counting Boston Common at $15 follows the default-tier rule but is arguably odd."
+  },
+  "preferred_usefulness": "tie",
+  "comparison": "Both plans are feasible under the stated rules, with no meal conflicts and costs of $55 (A) and $60 (B). B fills more of the day with four culture-heavy stops, but its single outdoors stop is the starting park. A offers a real outdoors stop (the Fens) and a compact, low-travel route, but only three stops and an early 14:17 finish. I see these as roughly equal in usefulness."
+}

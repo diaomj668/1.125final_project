@@ -1,0 +1,61 @@
+{
+  "status": "planned",
+  "stops": [
+    {
+      "dataset_id": "0x89e370803c04bce1:0xd1ee7b7f9a93b4b3",
+      "name": "Boston Tea Party Ships & Museum",
+      "address": "Boston Tea Party Ships & Museum, 306 Congress St, Boston, MA 02210, United States",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e370803c04bce1:0xd1ee7b7f9a93b4b3?authuser=-1&hl=en&gl=kr",
+      "interest": "culture",
+      "meal": "",
+      "start": "10:04",
+      "end": "11:34",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    },
+    {
+      "dataset_id": "0x89e37096418c1c2f:0x57bac693677036c5",
+      "name": "Museum of Science",
+      "address": "Museum of Science, 1 Museum Of Science Driveway, Boston, MA 02114",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37096418c1c2f:0x57bac693677036c5?authuser=-1&hl=en&gl=us",
+      "interest": "culture",
+      "meal": "",
+      "start": "11:42",
+      "end": "13:12",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    },
+    {
+      "dataset_id": "0x89e3709e822b60bb:0xcbd77f0b5e16e701",
+      "name": "Boston Public Garden",
+      "address": "Boston Public Garden, 4 Charles St, Boston, MA 02108",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3709e822b60bb:0xcbd77f0b5e16e701?authuser=-1&hl=en&gl=us",
+      "interest": "outdoors",
+      "meal": "",
+      "start": "13:17",
+      "end": "14:17",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    },
+    {
+      "dataset_id": "0x89e3798a92d68549:0xdac5a0cd0f233abd",
+      "name": "Isabella Stewart Gardner Museum",
+      "address": "Isabella Stewart Gardner Museum, 25 Evans Way, Boston, MA 02115",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e3798a92d68549:0xdac5a0cd0f233abd?authuser=-1&hl=en&gl=us",
+      "interest": "culture",
+      "meal": "",
+      "start": "14:27",
+      "end": "15:57",
+      "cost": 25,
+      "cost_source": "price tier $$ (estimate)"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "stops": 4,
+      "violations": []
+    }
+  ],
+  "notes": "This compact plan's last visit ends at 15:57; later time is unplanned, not extra sightseeing. Remaining estimated place budget: $30. Missing prices use the $15 default estimate, including public spaces; no zero-cost admission or current price has been verified."
+}

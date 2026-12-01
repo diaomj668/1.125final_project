@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Estimated cost is $74 (12+25+25+12), within the $80 budget. Labelled meals: Lunch at Union Oyster House 11:30–12:30 is inside 11:30–14:30. Dinner at Santarpio's 17:30–18:30 is inside 17:30–20:30. No labelled-meal end-time conflicts, and no repeated meal type. Opening hours all contain the visits: Mike's 8AM–10PM, Union Oyster 11AM–8PM, Toscanini's 12–11PM, Santarpio's 11:30AM–9PM. My rough drive estimates are about 2, 1, 6 and 12 min, consistent with the schedule. All places are within 20 km, with ratings of at least 4.1 and thousands of reviews. Pacing and usefulness: the plan is food-focused, with a local lunch and dinner plus two snack stops. The 13:36–17:30 gap is idle, and the day ends at 18:30 although it could run to 20:00.",
+    "uncertainty": "Thursday-specific hours and waits are unverified, since the catalog gives one set of hours per place. Distances are my own rough calculations."
+  },
+  "B": {
+    "feasibility": 5,
+    "usefulness": 3,
+    "evidence": "Estimated cost is $75 (25+25+25), within the $80 budget. The only labelled meal is Lunch at The Cheesecake Factory 11:30–12:30, inside 11:30–14:30. No labelled-meal end-time conflicts. Opening hours contain every visit: Trident 8AM–9PM, Cheesecake Factory 11AM–10PM, Toscanini's 12–11PM. Rough drive estimates are about 9, 2 and 8 min, consistent with the schedule. All places are within 20 km and meet the rating and review thresholds. Pacing and usefulness: the plan is valid but thin, with 3 stops that all end by 13:38. It leaves the 13:38–20:00 stretch unused, including dinner. Trident is a cafe/bookstore, and the Cheesecake Factory is a generic chain choice. Fewer stops is not a feasibility problem, but it serves a food day less well.",
+    "uncertainty": "Thursday-specific hours and waits are unverified. Distances are my own rough calculations. Leaving the afternoon and evening unplanned may suit some travelers."
+  },
+  "preferred_usefulness": "A",
+  "comparison": "Both plans are feasible, stay within budget and have no labelled-meal window conflicts. A is more useful: it includes both lunch and dinner at well-reviewed local restaurants, and uses 4 stops across the day. B stops at 13:38, skips dinner, and relies on a chain restaurant for lunch. A's 4-hour midday gap is a weakness, but B leaves even more of the day empty."
+}

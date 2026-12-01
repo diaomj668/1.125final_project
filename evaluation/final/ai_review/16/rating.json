@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Estimated total is $80: ICA $25, Bunker Hill $15 (missing-tier default), Union Oyster House $25, Museum of Science $15. That is under $100. The only labelled meal is Lunch 13:23-14:23, which ends inside the 11:30-14:30 window, so there is no meal-end conflict. My drive checks (distance x1.3/25 km/h) all fit the gaps: start to ICA 5 min, ICA to Bunker Hill about 10 min against the 12 allowed, Bunker Hill to Union about 6, Union to Museum of Science about 5. Visits fall inside recorded hours: ICA 10-5, Bunker Hill 10-5, Union 11-8, Museum of Science 9-5. There are 4 stops, all well within 20 km. Pacing: the culture mix is varied (art, history, science) with one iconic historic lunch. The route zigzags a little, and the day ends at 15:58 with no evening use.",
+    "uncertainty": "The notes say the catalog hours are not tied to a weekday, which is minor and inaccurate. Real admission prices are unknown. Drive times are my own calculations."
+  },
+  "B": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Estimated total is $80: Museum of Science $15, Regina $25, ICA $25, MIT Museum $15. That is under $100, and the notes' $20 remaining figure is consistent. The only labelled meal is Lunch 11:39-12:39, which ends inside the 11:30-14:30 window, so there is no meal-end conflict. My drive checks all fit: start to Museum of Science about 5 min, then Regina 4, Regina to ICA 6, ICA to MIT about 15 (14:15 to 14:30 exactly). Visits fall inside hours: Museum of Science 9-5, Regina 11-9, ICA 10-5, MIT 10-5. There are 4 stops, all within 20 km. Pacing: the route is compact and the lunch is well rated (4.6). Two science museums make the culture mix less varied, and the day ends at 16:00 with the evening unused.",
+    "uncertainty": "The ICA to MIT leg has zero slack by my calculation. Missing prices use the $15 default, and real prices are unknown."
+  },
+  "preferred_usefulness": "A",
+  "comparison": "Both plans are feasible with identical $80 totals, lunches that end inside the window, and visits inside recorded hours. A is slightly more useful for food and culture: it covers art, Revolutionary-era history and science, and its lunch is the historic Union Oyster House. B is tighter geographically but repeats science museums (Museum of Science and MIT), so its culture mix is narrower."
+}

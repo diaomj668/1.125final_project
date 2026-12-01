@@ -1,0 +1,38 @@
+{
+  "verified_utc": "2026-12-01T02:53:30.266903+00:00",
+  "completion": "COMPLETE",
+  "completed_pairs": 20,
+  "raw_response_rating_matches": 20,
+  "unique_response_ids": 20,
+  "evidence_hashes_verified": 160,
+  "score_totals": {
+    "planner": {
+      "feasibility": 96,
+      "usefulness": 66
+    },
+    "baseline": {
+      "feasibility": 87,
+      "usefulness": 77
+    }
+  },
+  "means": {
+    "planner": {
+      "feasibility": 4.8,
+      "usefulness": 3.3
+    },
+    "baseline": {
+      "feasibility": 4.35,
+      "usefulness": 3.85
+    }
+  },
+  "preference_counts": {
+    "planner": 2,
+    "baseline": 17,
+    "tie": 1
+  },
+  "human_completed_pairs": 0,
+  "human_form_rows_blank": 40,
+  "planner_source_hashes_match": true,
+  "tests_passed": 94,
+  "aggregation_script_sha256": "cf11be4616cee6039594d54d7d0c87ba4326ed3f62d6a60d958e704406a58448"
+}

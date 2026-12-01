@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 3,
+    "evidence": "Total estimated cost is $48 (4 × $12), under the $60 budget. Labelled meals: Gourmet Dumpling House Lunch 11:30–12:30 fits 11:30–14:30. Tasty Burger Dinner 17:30–18:30 fits 17:30–20:30. No labelled-meal end-time conflict. Mike's Pastry is an unlabelled snack, so uncertain, not invalid. Record hours cover every visit: Mike's 8AM–10PM, GDH 11AM–9:30PM, Tasty Burger 11AM–10PM, Pour House 8AM–2AM. My travel estimates are about 2, 5, 10 and 4 min, so the 18:35 Pour House start holds. Ratings are 4.2+ with 2,000+ reviews. Nightlife is 75 min (18:35–19:50). The one-minute travel understatement (9 vs 10 min) is harmless given the 5-hour gap.\nPacing: 12:30–17:30 is a 5-hour empty gap. Only one nightlife stop, and three of four stops are cheap quick-service food.",
+    "uncertainty": "Travel minutes are my straight-line estimates, not verified routing. Day-specific closures and events are not in the catalog. Whether the Pour House works as nightlife at 18:35 is uncertain."
+  },
+  "B": {
+    "feasibility": 5,
+    "usefulness": 3,
+    "evidence": "Total estimated cost is $52 ($25 Trident $$ + $15 Friendly Toast missing-tier default + $12 Pour House), under $60. Labelled meal: Friendly Toast Lunch 11:30–12:30 fits 11:30–14:30. No labelled-meal end-time conflict. Trident is an unlabelled cafe stop (uncertain, not invalid). Hours cover every visit: Trident 8AM–9PM, Friendly Toast 8AM–3PM, Pour House 8AM–2AM. My travel estimates are about 9, 4 and 3 min, so all start times work. Ratings are 4.3+ with 1,800+ reviews. Nightlife is 75 min (17:00–18:15). Stays within 20 km.\nPacing: there is a 4.5-hour idle gap (12:30–17:00) and the day ends at 18:15, leaving 1h45 unused. The only nightlife stop starts at 17:00, which is early for nightlife. Only 3 stops, no dinner, and the notes don't mention the gap.",
+    "uncertainty": "Travel minutes are my straight-line estimates. The $15 default for Friendly Toast is an assumption. Venue events and day-specific exceptions are unverified."
+  },
+  "preferred_usefulness": "A",
+  "comparison": "Both are feasible with no labelled-meal window conflicts and costs under $60 ($48 for A, $52 for B). A is somewhat more useful. It adds a dinner stop and puts the single nightlife visit later (18:35–19:50), so the day runs closer to the 20:00 end. B's early 17:00 bar visit is a weaker nightlife fit and leaves the evening unused. Both have long midday gaps and only one nightlife stop. B's venues are well rated, but that does not offset its weaker evening coverage."
+}

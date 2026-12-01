@@ -215,6 +215,7 @@
     <div>
       <div class="field" style="margin-bottom:8px; font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase">Interests</div>
       <div class="chips" id="interests"></div>
+      <p id="nightlifeHint" class="hint" aria-live="polite" hidden></p>
     </div>
     <fieldset id="requiredMeals" class="meal-options" aria-describedby="mealHint mealAvailability">
       <legend>Meals to include</legend>
@@ -223,7 +224,7 @@
         <label class="chip"><input type="checkbox" value="Lunch"><span>Lunch<small>11:30–14:30</small></span></label>
         <label class="chip"><input type="checkbox" value="Dinner"><span>Dinner<small>17:30–20:30</small></span></label>
       </div>
-      <p id="mealHint" class="hint">Each meal needs 60 minutes entirely within its window, plus travel time. Selecting a meal makes it required and adds Food automatically.</p>
+      <p id="mealHint" class="hint">Each meal needs 60 minutes entirely within its window, plus travel time. Selecting a meal makes it required and adds Food automatically. Optional snack / cafe visits never replace a required meal.</p>
       <p class="hint">Latest possible meal start: breakfast 09:30 · lunch 13:30 · dinner 19:30. Budget, restaurant hours and stop limits must also fit.</p>
       <p id="mealAvailability" class="hint" aria-live="polite"></p>
     </fieldset>
@@ -298,7 +299,17 @@
   syncDate();
 
   var mealWindows = {Breakfast: [420, 630], Lunch: [690, 870], Dinner: [1050, 1230]};
+  function updateNightlifeAvailability() {
+    var selected = box.querySelector('input[value="nightlife"]').checked;
+    var hint = $("nightlifeHint"); hint.hidden = !selected;
+    if (!selected) return;
+    function min(value) { var p = value.split(':'); return Number(p[0]) * 60 + Number(p[1]); }
+    var start = min($("start").value), end = min($("end").value);
+    hint.textContent = end - Math.max(start, 1020) < 75 ? 'Nightlife is planned from 17:00 and needs 75 minutes plus travel. It cannot fit this time range; extend the end time or choose other interests.' : start < 1020 ? 'Nightlife is planned from 17:00. If you select only Nightlife, daytime is left free; choose a later start to avoid a long initial wait, or add daytime interests. Confirm venue hours and any event separately.' : 'Allow 75 minutes per nightlife visit plus travel. Recorded venue hours do not verify current events or performances.';
+  }
+  box.addEventListener('change', updateNightlifeAvailability);
   function updateMealAvailability() {
+    updateNightlifeAvailability();
     function minutes(value) { var parts = value.split(':'); return Number(parts[0]) * 60 + Number(parts[1]); }
     var start = minutes($("start").value), end = minutes($("end").value);
     var invalid = [], unavailable = [];
@@ -340,6 +351,7 @@
     if (Array.isArray(p.interests)) {
       Array.prototype.forEach.call(box.querySelectorAll("input"), function (x) { x.checked = p.interests.indexOf(x.value) >= 0; });
     }
+    updateNightlifeAvailability();
   }
 
   function readForm() {
@@ -653,7 +665,7 @@
     $("summary").innerHTML += '<span class="pill"><b>' + esc(cap(data.travel_mode)) + '</b> · ' + esc(data.trip_date) + '</span>';
     if (data.scope_city) $("summary").innerHTML += '<span class="pill"><b>' + esc(data.scope_city) + ' only</b></span>';
     if (data.max_leg_min) $("summary").innerHTML += '<span class="pill">Up to ' + data.max_leg_min + ' min walking per stop leg</span>';
-    var recommendationNotice = '<p class="hint">Recommended within your selected area using review popularity, rating, visitor relevance and distance; minimum 4.0 stars. Only dataset places that fit your interests, recorded hours and budget are selected. Review counts are from the September 2021 snapshot, not live visitor counts. Meals, when selected and feasible, are scheduled in breakfast (7–10:30), lunch (11:30–14:30), and dinner (17:30–20:30) windows; max stops and budget may limit meals.</p>';
+    var recommendationNotice = '<p class="hint">Recommended within your selected area using review popularity, rating, visitor relevance and distance; minimum 4.0 stars. Review counts are from September 2021. Meals use breakfast (7–10:30), lunch (11:30–14:30), and dinner (17:30–20:30) windows. Selected meals remain mandatory. To reduce idle time, optional meals after the first visit are omitted when they require over 30 minutes of waiting. Interests are balanced flexibly; the maximum stop count is a limit, not a target.</p>';
     var routingNotice = '<p class="hint">' + (data.routing_notes || []).map(esc).join(' ') + '</p>';
     if (data.uses_google) {
       var modeNote = data.travel_mode === "walking" ? "Walking routes may be missing sidewalks or pedestrian paths." : data.travel_mode === "driving" ? "No live traffic. Includes " + data.parking_buffer_min + " min buffer per leg." : "Transit times use your trip date and each leg's departure time.";
@@ -666,8 +678,9 @@
         '</b> · ' + esc(d.day) + ' · Travel ' + d.travel_total_min + ' min · Waiting ' + d.waiting_total_min + ' min</div>';
       var log = '<details class="log"><summary>Checker log for ' + esc(d.day) + '</summary><pre class="log">' +
         esc(attemptLog(d.attempts)) + "</pre></details>";
+      var planNotes = (d.planning_notes || []).length ? '<details class="panel" style="padding:16px;margin-bottom:16px" open><summary>Plan notes</summary><ul>' + d.planning_notes.map(function (note) { return '<li>' + esc(note) + '</li>'; }).join('') + '</ul></details>' : '';
       if (!d.stops.length) {
-        return '<section class="day">' + head + '<div class="panel empty">No checked plan for ' + esc(d.day) +
+        return '<section class="day">' + head + planNotes + '<div class="panel empty">No checked plan for ' + esc(d.day) +
           '. No limits were relaxed; bounded search does not prove that no solution exists.</div><p>' + esc(d.attempts.flatMap(function (a) { return a.violations.map(function (v) { return '[' + v.rule + '] ' + v.message; }); }).join('; ')) + '</p>' + ((data.required_meals || []).length ? '<p>Check that your time window covers required meals. Change the request explicitly to relax an obligation.</p>' : '') + log + recoveryControls(data, d, di) + "</section>";
       }
       var prevPoint = data.start;
@@ -681,7 +694,7 @@
         var travel = "~" + s.travel_min + " min";
         var sourceLabel = s.travel_source === "demo-estimate" ? "Synthetic demo distance estimate" : s.travel_source === "google" ? "Google Routes" : s.travel_source === "road" ? "OSRM · no live traffic" : s.travel_source === "walking-estimate" ? "Distance estimate · not a walking route" : "Distance estimate";
         return '<article class="panel stop" data-stop="' + num + '"><button type="button" class="num" data-map-focus aria-pressed="false" aria-label="Show stop ' + num + ' on map" style="background:' + color + '">' + num + '</button><div>' +
-          '<div class="stop-top"><span class="time">' + s.start + " – " + s.end + '</span><span class="tag">' + esc(s.meal || s.interest) + (s.completed ? " · Completed" : "") + "</span></div>" +
+          '<div class="stop-top"><span class="time">' + s.start + " – " + s.end + '</span><span class="tag">' + esc(s.meal || s.food_role || s.interest) + (s.completed ? " · Completed" : "") + "</span></div>" +
           '<button type="button" class="stop-name" data-map-focus aria-pressed="false" aria-label="Show ' + esc(s.name) + ' on map">' + esc(s.name) + '</button>' +
           '<div class="hint">' + esc(s.recommendation_reason || '') + '</div>' +
           '<div class="meta"><div>' + esc(s.address) + "</div>" +
@@ -691,12 +704,13 @@
           '<div class="stats"><div class="stat"><small>' + esc(cap(data.travel_mode)) + '</small><b>' + travel + '</b></div>' +
           '<div class="stat"><small>Est. place cost</small><b>$' + s.cost + '</b></div>' +
           '<div class="stat"><small>Visit</small><b>' + (s.end_min - s.start_min) + ' min</b></div></div>' +
+          (s.waiting_min > 0 ? '<p class="hint"><strong>Wait ' + esc(s.waiting_min) + ' min.</strong> ' + esc(s.waiting_reason) + '</p>' : '') +
           '<p class="hint">' + esc(s.cost_source) + '/person; not a current quote. Confirm current hours and price before visiting.</p>' +
           (!s.completed ? '<button type="button" data-report-closed="' + esc(s.dataset_id) + '" data-day="' + di + '">Report closed / simulate closure</button>' : '') +
           "</div></article>";
       }).join("");
       var dayCost = d.stops.reduce(function (t, s) { return t + s.cost; }, 0);
-      return '<section class="day">' + head + '<div class="timeline">' + cards + "</div>" +
+      return '<section class="day">' + head + planNotes + '<div class="timeline">' + cards + "</div>" +
         (d.end_leg ? '<div class="panel empty">To ' + esc(data.end.label) + ': ~' + d.end_leg.travel_min + ' min ' + esc(data.travel_mode) + ' · arrival ' + esc(d.end_leg.arrival) + '</div>' : '') +
         '<div class="total"><span>Day total</span><span>$' + Math.round(dayCost) + " of $" + data.budget_per_day + "</span></div>" + log + recoveryControls(data, d, di) + "</section>";
     }).join("");

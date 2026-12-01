@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Total estimated cost is $74 (12+25+12+25), within the $80 budget. No labelled-meal end-time conflict: Lunch 11:30–12:30 is inside 11:30–14:30, and Dinner 17:30–18:30 is inside 17:30–20:30. Meal types are not repeated. Every stop fits the recorded hours: Primark 10AM–8PM, Union Oyster House 11AM–9PM, T.J. Maxx 9:30AM–9PM, Regina 11AM–10PM. My rough coordinate checks give 2–4 minute drives, matching the stated gaps. All stops are within about 1.5 km of the start. Ratings and review counts are above the thresholds. Pacing and usefulness: shopping and food both appear, with a real lunch and dinner. There is a 43-minute wait after Primark and a 13:17–17:30 gap of over four hours. Primark and T.J. Maxx are similar budget shopping stops.",
+    "uncertainty": "Travel times are my approximate straight-line calculations. The catalog hours are assumed to apply on Friday. Real prices and wait times are unknown."
+  },
+  "B": {
+    "feasibility": 5,
+    "usefulness": 3,
+    "evidence": "Total estimated cost is $77 (25+25+12+15), within $80; the $3 remainder in the notes is correct. The only labelled meal is Lunch 11:30–12:30, inside 11:30–14:30, so there is no labelled-meal end-time conflict. Trident is an unlabelled snack/cafe visit for 60 minutes. Hours are satisfied: Trident 8AM–9PM, Cheesecake Factory 11AM–11PM, Primark 10AM–8PM, CambridgeSide 11AM–8PM. My rough checks give about 9, 7 and 7 minute drives, consistent with the start times (10:09, 12:37, 13:29). All stops are within 20 km and meet the rating and review thresholds. Pacing and usefulness: the cafe visit and the lunch fall within about 80 minutes of each other. The plan ends at 14:14, leaving six hours of the window unused. It does include a mall and Primark, which suit the shopping interest. The $15 missing-price default for CambridgeSide is handled properly.",
+    "uncertainty": "Travel times are my approximate calculations. The cafe and mall costs are estimates. Whether a 60-minute cafe stop counts as a meal is uncertain, though it is not a violation."
+  },
+  "preferred_usefulness": "A",
+  "comparison": "Both plans appear feasible, with costs under budget and hours satisfied. A is more useful because it spaces a real lunch and dinner across the day and stays compact. Its long afternoon gap is a weakness. B bunches a cafe stop and lunch back to back, then stops at 14:14. It does have a stronger shopping stop in CambridgeSide."
+}

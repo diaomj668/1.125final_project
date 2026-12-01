@@ -24,6 +24,7 @@ INTEREST_CATEGORIES = {
     ],
     "nightlife": [
         "Bar", "Bar & grill", "Brewery", "Cocktail bar", "Pub",
+        "Night club", "Lounge", "Live music venue",
     ],
 }
 
@@ -47,6 +48,8 @@ def visit_minutes(interest):
 MEAL_WINDOWS = (("Breakfast", 7*60, 10*60+30), ("Lunch", 11*60+30, 14*60+30), ("Dinner", 17*60+30, 20*60+30))
 BREAKFAST_CATEGORIES = {"breakfast restaurant", "brunch restaurant", "bakery", "bagel shop", "cafe", "coffee shop", "donut shop", "diner"}
 MAIN_MEAL_CATEGORIES = {"restaurant", "american restaurant", "italian restaurant", "pizza restaurant", "seafood restaurant", "chinese restaurant", "sandwich shop", "fast food restaurant", "bar & grill", "diner"}
+SNACK_CATEGORIES = {"bakery", "bagel shop", "ice cream shop", "donut shop", "cafe", "coffee shop"}
+NIGHTLIFE_START = 17 * 60
 
 
 def meal_options(business, used_meals):
@@ -57,3 +60,21 @@ def meal_options(business, used_meals):
         allowed = BREAKFAST_CATEGORIES if name == "Breakfast" else MAIN_MEAL_CATEGORIES
         if cats & allowed:
             yield name, opening, closing
+
+
+def food_options(business, used_meals):
+    """True meals plus optional, unlabelled daytime bakery/cafe experiences.
+
+    An empty label is allowed only for these recorded snack categories. It
+    never satisfies Breakfast/Lunch/Dinner and keeps the usual 60-min duration.
+    """
+    yield from meal_options(business, used_meals)
+    # Secondary cafe tags on parks/rinks/museums do not establish a standalone
+    # food experience. Use the record's primary business category for snacks.
+    if business.categories and business.categories[0].casefold() in SNACK_CATEGORIES:
+        yield "", 10*60, 17*60+30
+
+
+def activity_start(interest, arrival):
+    """Evening scheduling preference; opening hours alone do not imply nightlife."""
+    return max(arrival, NIGHTLIFE_START) if interest == "nightlife" else arrival

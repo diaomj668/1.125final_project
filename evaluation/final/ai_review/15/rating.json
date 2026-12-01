@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 3,
+    "evidence": "Total estimated cost is $50 (25 + 25), within the $80 budget. No meal is labelled, so there is no labelled-meal end-time conflict. Bell In Hand runs 17:00–18:15 and its record hours are 11AM–12AM. Regina runs 18:17–19:32 and its hours are 11AM–9PM, so the visit ends before closing. Boston Common to Bell In Hand is about 0.2 km, roughly 1 min. Bell In Hand to Regina is about 0.4 km, roughly 2 min, which fits the 2-minute gap (my calculation). Both stops are well within 20 km and above 4.0 rating. Pacing and usefulness: only two stops, with 10:00–17:00 idle. Regina is a pizza restaurant with a bar tag, so it is a weak nightlife pick. The stops are compact and the visits end by 19:32.",
+    "uncertainty": "Monday hours are taken from the catalog. Regina's nightlife character is uncertain. The notes are generic and do not state cost or travel times."
+  },
+  "B": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Total estimated cost is $77 (12 + 15 + 50), within the $80 budget. Yard House has no price tier, so the $15 default applies. The only labelled meal is Yvonne's Dinner, 17:30–18:45, which fits the 17:30–20:30 window entirely, so there is no end-time conflict. Pour House 14:00–15:15 is inside 8AM–2AM. Yard House 15:20–16:35 is inside 11AM–11:30PM. Yvonne's is inside 5PM–12AM. My drive estimates are about 8, 5 and 11 min, and all fit the gaps. Pacing and usefulness: three stops spread over the day. Two are afternoon pub/sports-bar visits, which are less nightlife-like. Yvonne's (4.6 rating, bar) is a stronger evening nightlife stop. The plan ends at 18:45, leaving 75 min unused.",
+    "uncertainty": "Monday hours are assumed from the catalog. The $15 for Yard House is a default. Actual spend, nightlife atmosphere and afternoon vibe are unknown."
+  },
+  "preferred_usefulness": "B",
+  "comparison": "Both plans are feasible on the supplied evidence, with no labelled-meal conflicts. B has more stops, a stronger evening anchor in Yvonne's, and a fuller use of the day, though its afternoon bar stops are less nightlife-like. A is evening-timed but has only two stops and one is a pizzeria. B is modestly more useful."
+}

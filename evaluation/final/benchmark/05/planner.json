@@ -1,0 +1,37 @@
+{
+  "status": "planned",
+  "stops": [
+    {
+      "dataset_id": "0x89e37085f37b311d:0x27b6c1651a29f981",
+      "name": "The Bell In Hand Tavern",
+      "address": "The Bell In Hand Tavern, 45 Union St, Boston, MA 02108",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37085f37b311d:0x27b6c1651a29f981?authuser=-1&hl=en&gl=us",
+      "interest": "nightlife",
+      "meal": "",
+      "start": "17:00",
+      "end": "18:15",
+      "cost": 25,
+      "cost_source": "price tier $$ (estimate)"
+    },
+    {
+      "dataset_id": "0x89e37a742cd16be7:0x568421f5eeffa08d",
+      "name": "Maggiano's Little Italy",
+      "address": "Maggiano's Little Italy, 4 Columbus Ave, Boston, MA 02116, United States",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a742cd16be7:0x568421f5eeffa08d?authuser=-1&hl=en&gl=kr",
+      "interest": "nightlife",
+      "meal": "",
+      "start": "18:20",
+      "end": "19:35",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "stops": 2,
+      "violations": []
+    }
+  ],
+  "notes": "Nightlife is scheduled from 17:00 and must fit recorded venue hours and your end time. Venue hours do not verify events or performances. This is an evening itinerary; daytime before the first visit is unplanned. A later start time can avoid arriving hours before the first activity. Some evening stops are restaurants with secondary bar categories. Confirm their evening atmosphere, services and current availability before visiting. Missing prices use the $15 default estimate, including public spaces; no zero-cost admission or current price has been verified."
+}

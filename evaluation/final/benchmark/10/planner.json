@@ -1,0 +1,49 @@
+{
+  "status": "planned",
+  "stops": [
+    {
+      "dataset_id": "0x89e37a0548a16b3d:0x7aaa015e08ce0c04",
+      "name": "Trident Booksellers & Cafe",
+      "address": "Trident Booksellers & Cafe, 338 Newbury St, Boston, MA 02115",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0548a16b3d:0x7aaa015e08ce0c04?authuser=-1&hl=en&gl=us",
+      "interest": "food",
+      "meal": "",
+      "start": "10:09",
+      "end": "11:09",
+      "cost": 25,
+      "cost_source": "price tier $$ (estimate)"
+    },
+    {
+      "dataset_id": "0x89e37a7332665ff1:0xd8c0a184ba4be6a5",
+      "name": "The Friendly Toast Restaurant",
+      "address": "The Friendly Toast Restaurant, 35 Stanhope St, Boston, MA 02116, United States",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a7332665ff1:0xd8c0a184ba4be6a5?authuser=-1&hl=en&gl=kr",
+      "interest": "food",
+      "meal": "Lunch",
+      "start": "11:30",
+      "end": "12:30",
+      "cost": 15,
+      "cost_source": "no price recorded (default estimate)"
+    },
+    {
+      "dataset_id": "0x89e37a0feb6f384f:0x26155ce29476bb4f",
+      "name": "The Pour House",
+      "address": "The Pour House, 907 Boylston St #21, Boston, MA 02115",
+      "url": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x89e37a0feb6f384f:0x26155ce29476bb4f?authuser=-1&hl=en&gl=us",
+      "interest": "nightlife",
+      "meal": "",
+      "start": "17:00",
+      "end": "18:15",
+      "cost": 12,
+      "cost_source": "price tier $ (estimate)"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "stops": 3,
+      "violations": []
+    }
+  ],
+  "notes": "Nightlife is scheduled from 17:00 and must fit recorded venue hours and your end time. Venue hours do not verify events or performances. Snack / cafe visits are optional recorded-category food experiences. They do not replace required meals; estimated food visit length remains 60 minutes. Some evening stops are restaurants with secondary bar categories. Confirm their evening atmosphere, services and current availability before visiting. Missing prices use the $15 default estimate, including public spaces; no zero-cost admission or current price has been verified."
+}

@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 2,
+    "usefulness": 3,
+    "evidence": "Estimated cost under the stated rule (missing tier = $15) is $67, over the $40 budget: Boston Common $15, Gourmet Dumpling House $12, Castle Island $15, Regina $25. A costs both parks at $0 and reports $37, which contradicts the rule. No labelled-meal end-time conflict: Lunch 11:30-12:30 fits 11:30-14:30, and Dinner 17:30-18:30 fits 17:30-20:30. Opening hours fit: Common 6AM-11:30PM, GDH 11AM-9:30PM, Castle Island 6:30AM-7PM, Regina 11AM-9PM. My drive estimates match A's: about 3, 2, 14 and 15 min. All stops are well inside 20 km. Pacing: it covers outdoors and two meals, but there is a 3.5-hour idle gap (12:30-16:00) and Castle Island is a long detour for one hour.",
+    "uncertainty": "Rating and review thresholds are not shown in the supplied catalog rows for all stops. My distance calculations are manual approximations."
+  },
+  "B": {
+    "feasibility": 5,
+    "usefulness": 3,
+    "evidence": "Total estimated cost is $40 (Common $15 default for a missing tier, Cheers $$ = $25), exactly at the $40 budget. No labelled-meal end-time conflict: Lunch 11:30-12:30 fits 11:30-14:30. Opening hours fit: Common 6AM-11:30PM, Cheers 11AM-10PM. The Common to Cheers drive is about 2 min and both stops are near the start. B applies the missing-tier rule correctly. Pacing: only two stops. The plan ends at 12:30 and leaves 7.5 hours unused, with no dinner or further outdoors. A cheaper lunch such as Gourmet Dumpling House at $12 could have added a third stop within budget.",
+    "uncertainty": "Rating and review thresholds are not displayed for Cheers or the Common in the supplied rows. Walk-in availability is unknown."
+  },
+  "preferred_usefulness": "B",
+  "comparison": "A is richer, with four stops and both meal types. But under the stated pricing rule it costs about $67 against a $40 budget, which is a hard-constraint failure. B is sparse and leaves most of the 10:00-20:00 window unused, yet it is a valid, usable plan that stays exactly at budget. Because A needs stops removed to be valid, B is preferred."
+}

@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Total estimated cost $55 (Bunker Hill $15 + Museum of Science $15 + ICA $25), within the $60 budget. No labelled meals, so no meal-window conflicts. My drive checks (haversine × 1.3 / 25 km/h, rounded up) match the plan: start→Bunker Hill about 6 min, →Museum of Science 5 min, →ICA 9 min. Timings 10:06–11:36, 11:41–13:11, 13:20–14:50 each fit 90-minute culture visits. Recorded hours cover them: Bunker Hill 10AM–5PM, Museum of Science 9AM–5PM, ICA 10AM–5PM. There are 3 stops (max 4), all within 20 km, and all meet the rating and review thresholds. Pacing: a varied mix of monument, science museum and art museum. The day ends at 14:50, leaving a long unused evening, though a fourth stop would break the budget under the missing-tier $15 rule.",
+    "uncertainty": "Real admission prices, timed entry and Bunker Hill climbing demands are unknown. The $15 for no-tier stops is only a default estimate. Hours are assumed to apply to Tuesday, as the catalog header states."
+  },
+  "B": {
+    "feasibility": 5,
+    "usefulness": 3,
+    "evidence": "Total estimated cost $55 (ICA $25 + Museum of Science $15 + MIT Museum $15), within the $60 budget. No labelled meals, so no meal-window conflicts. My drive checks: start→ICA about 5 min, →Museum of Science 9 min, →MIT Museum 8 min (7.01 rounds up). Timings 10:05–11:35, 11:44–13:14, 13:22–14:52 match these. Recorded hours cover them: ICA 10AM–5PM, Museum of Science 9AM–5PM, MIT Museum 10AM–5PM. There are 3 stops, all within 20 km, and all meet the rating and review thresholds. Pacing: it is feasible, but two of the three stops are science or technology museums, so it is less varied. MIT Museum has the lowest rating (4.3). The day ends at 14:52, with the evening unused. Notes are brief and do not explain exclusions.",
+    "uncertainty": "Real prices and ticketing are unknown, and the $15 default is only an estimate. Hours are assumed to apply to Tuesday. Cross-river drive times rest on straight-line distance, not real routing."
+  },
+  "preferred_usefulness": "A",
+  "comparison": "Both plans are feasible by my checks, with identical $55 cost, 3 stops, and no labelled-meal issues. A is somewhat more useful for a culture day because it mixes a historic landmark, a science museum and an art museum. B repeats the science-museum theme and includes the lowest-rated option. A's notes also explain its exclusions and the budget limit more clearly."
+}

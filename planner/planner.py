@@ -13,13 +13,15 @@ from dataclasses import dataclass, field
 from .data import Business, address_city
 from .geo import haversine_km, travel_minutes
 from .hours import earliest_start, parse_day_hours
-from .interests import interests_for, visit_minutes, meal_options
+from .interests import interests_for, visit_minutes, meal_options, food_options, activity_start
+from .preferences import theme_affinity, variety_penalty, activity_family, itinerary_quality
 
 DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 PRICE_ESTIMATE = {"$": 12, "$$": 25, "$$$": 50, "$$$$": 90}  # USD per person, estimates
 MISSING_PRICE_ESTIMATE = 15
 BOSTON_ANCHOR = (42.3601, -71.0589)  # Boston Common; override with --anchor
 SHORTLIST = 25  # candidates per step that get a road-time lookup
+OPTIONAL_MEAL_WAIT_MIN = 30  # omit long-wait optional meals after the first visit
 
 
 @dataclass(frozen=True)
@@ -96,7 +98,7 @@ def recommendation_score(business, distance_km):
         relevance += 0.5
     return math.log1p(business.n_reviews) + 2 * (business.rating - 4) + relevance - 0.8 * distance_km
 
-def build_plan(businesses, req, exclude=frozenset(), router=None):
+def _build_plan(businesses, req, exclude=frozenset(), router=None, value_weight=0.0):
     if req.day not in DAYS:
         raise ValueError(f"unknown day: {req.day}")
     if not req.interests:
@@ -126,27 +128,41 @@ def build_plan(businesses, req, exclude=frozenset(), router=None):
     cur_loc = req.anchor
     cur_time = req.start_min
     counts = {i: 0 for i in req.interests}
-    cap = math.ceil(req.max_stops / len(req.interests))  # spread stops across interests
     used = set()
     used_meals = set(req.completed_meals)
+    # Conservative lower bounds reserve budget and stop slots for obligations.
+    # They do not claim that a particular restaurant is reachable or available.
+    meal_cost_floor = {}
+    meal_latest_start = {}
+    for b, matched, parsed in pool:
+        if "food" not in matched:
+            continue
+        for name, opening, closing in meal_options(b, used_meals):
+            start = earliest_start(parsed, max(req.start_min, opening), 60)
+            if start is not None and start + 60 <= min(closing, req.end_min):
+                meal_cost_floor[name] = min(meal_cost_floor.get(name, math.inf), estimate_cost(b)[0])
+                meal_latest_start[name] = min(closing, req.end_min) - 60
 
     while len(stops) < req.max_stops:
         # Rank only dataset records by review count, then rating and distance.
         cands = []
+        pending_meals = set(req.required_meals) - used_meals
         for b, matched, parsed in pool:
             if b.gmap_id in used:
                 continue
-            open_interests = [i for i in matched if (i == "food" and len(used_meals) < 3) or (i != "food" and counts[i] < cap)]
+            # Interest diversity is a preference, not an undisclosed category cap.
+            open_interests = [i for i in matched if i != "food" or len(used_meals) < 3]
             if not open_interests:
                 continue
-            pending_meals = set(req.required_meals) - used_meals
-            interest = "food" if pending_meals and "food" in open_interests else min(open_interests, key=lambda i: counts[i])
-            if interest == "food" and not any(close >= cur_time + 60 and opening + 60 <= req.end_min for _, opening, close in meal_options(b, used_meals)):
+            meal_due = any(name in pending_meals and opening <= cur_time+30 <= closing-30
+                           for name, opening, closing in meal_options(b, used_meals))
+            interest = "food" if meal_due and "food" in open_interests else min(open_interests, key=lambda i: (counts[i], -theme_affinity(b, i)))
+            if interest == "food" and not any(close >= cur_time + 60 and opening + 60 <= req.end_min for _, opening, close in food_options(b, used_meals)):
                 continue
             cost, _ = estimate_cost(b)
             if spent + cost > req.budget:
                 continue
-            earliest = earliest_start(parsed, cur_time, visit_minutes(interest))
+            earliest = earliest_start(parsed, activity_start(interest, cur_time), visit_minutes(interest))
             if earliest is None or earliest + visit_minutes(interest) > req.end_min:
                 continue
             km = haversine_km(cur_loc[0], cur_loc[1], b.lat, b.lon)
@@ -154,9 +170,16 @@ def build_plan(businesses, req, exclude=frozenset(), router=None):
         if not cands:
             break
         def meal_priority(candidate):
-            if candidate[3] != "food": return 1
-            return 0 if any(opening - 30 <= cur_time <= closing - 60 for _, opening, closing in meal_options(candidate[2], used_meals)) else 2
-        cands.sort(key=lambda c: (meal_priority(c), -recommendation_score(c[2], c[0]), -c[2].n_reviews, c[1]))
+            if candidate[3] != "food":
+                return 2 if activity_start(candidate[3],cur_time)>cur_time+30 else 1
+            if any(name in pending_meals and opening-30 <= cur_time <= closing-60 for name,opening,closing in meal_options(candidate[2],used_meals)):
+                return 0
+            return 1 if any(opening-30 <= cur_time <= closing-60 for _,opening,closing in food_options(candidate[2],used_meals)) else 2
+        def preference(b, interest, km):
+            return (recommendation_score(b, km) + theme_affinity(b, interest)
+                    - variety_penalty(b, interest, stops) - 1.5*counts[interest]
+                    - value_weight*estimate_cost(b)[0])
+        cands.sort(key=lambda c: (meal_priority(c), -preference(c[2],c[3],c[0]), -c[2].n_reviews, c[1]))
         batch_size = getattr(router, "shortlist_limit", SHORTLIST)
         best = None
         # Stop after the first feasible popularity batch; avoid routing the whole catalog.
@@ -171,27 +194,55 @@ def build_plan(businesses, req, exclude=frozenset(), router=None):
                 meal = ""
                 if interest == "food":
                     options = []
-                    for name, opening, closing in meal_options(b, used_meals):
+                    for name, opening, closing in food_options(b, used_meals):
                         candidate_start = earliest_start(parsed, max(arrival, opening), duration)
                         if candidate_start is not None and candidate_start + duration <= min(closing, req.end_min):
-                            options.append((0 if name in set(req.required_meals) - used_meals else 1, candidate_start, name))
+                            pending_after = pending_meals - {name}
+                            if len(stops) + 1 + len(pending_after) > req.max_stops:
+                                continue
+                            if any(candidate_start + duration > meal_latest_start.get(m, -1) for m in pending_after):
+                                continue
+                            reserve = sum(meal_cost_floor.get(m, math.inf) for m in pending_after)
+                            if spent + estimate_cost(b)[0] + reserve > req.budget:
+                                continue
+                            if stops and name not in pending_meals and candidate_start-arrival > OPTIONAL_MEAL_WAIT_MIN:
+                                continue
+                            # A distant required dinner must not displace an earlier
+                            # feasible meal/activity solely because it is required.
+                            due = name in pending_meals and candidate_start <= cur_time + OPTIONAL_MEAL_WAIT_MIN
+                            options.append((0 if due else 1, candidate_start, name))
                     if not options: continue
                     _, start, meal = min(options)
                 else:
-                    start = earliest_start(parsed, arrival, duration)
+                    start = earliest_start(parsed, activity_start(interest, arrival), duration)
                 if start is None:
                     continue
                 end = start + duration
                 if end > req.end_min:
+                    continue
+                pending_after = set(req.required_meals) - used_meals - {meal}
+                if len(stops) + 1 + len(pending_after) > req.max_stops:
+                    continue
+                if any(end > meal_latest_start.get(name, -1) for name in pending_after):
+                    continue
+                # Fewer coherent stops are preferable to appending a meal the
+                # user did not require after hours of idle time. Initial visits
+                # and explicitly required meals may still need a longer wait.
+                wait = start - arrival
+                if stops and interest == "food" and meal not in pending_meals and wait > OPTIONAL_MEAL_WAIT_MIN:
                     continue
                 if req.end_point:
                     back = travel_lookup(router, (b.lat, b.lon), [req.end_point], end, req.trip_date)[0][0]
                     if end + back > req.end_min:
                         continue
                 cost, source = estimate_cost(b)
-                if spent + cost > req.budget:
+                reserve = sum(meal_cost_floor.get(name, math.inf) for name in pending_after)
+                if spent + cost + reserve > req.budget:
                     continue
-                key = (-1 if meal in set(req.required_meals) - used_meals else 0 if meal and start <= cur_time + 30 else 1 if not meal else 2, -(recommendation_score(b, km) - 0.04 * travel - 0.015 * (start-arrival)), start - cur_time, -b.n_reviews, b.gmap_id)
+                ready_meal = meal and (start <= cur_time + OPTIONAL_MEAL_WAIT_MIN or wait == 0)
+                priority = -1 if ready_meal and meal in pending_meals else 0 if ready_meal else 1 if not meal else 2
+                score = preference(b, interest, km) - 0.04 * travel - 0.03 * wait
+                key = (priority, -score, start - cur_time, -b.n_reviews, b.gmap_id)
                 if best is None or key < best[0]:
                     best = (key, b, interest, arrival, start, end, travel, tsrc, cost, source, meal)
 
@@ -210,3 +261,42 @@ def build_plan(businesses, req, exclude=frozenset(), router=None):
         cur_time = end
 
     return Itinerary(req, stops)
+
+
+def build_plan(businesses, req, exclude=frozenset(), router=None):
+    """Compare at most three greedy drafts when coverage/theme/variety is weak.
+
+    Alternatives exclude one selected venue at a time. Only checker-approved
+    alternatives may replace the first draft; required meals and all original
+    constraints remain unchanged. This is bounded search, not global optimality.
+    """
+    from .checker import check_itinerary
+    businesses = list(businesses)
+    first = _build_plan(businesses, req, exclude, router)
+    catalog = {b.gmap_id:b for b in businesses}
+    if not first.stops or req.max_stops <= 1 or check_itinerary(first,catalog,router):
+        return first  # agent.py retains the normal failed-draft/rebuild log
+    best, branch = first, first
+    trial_exclude = set(exclude)
+    for _ in range(2):
+        stops = branch.stops
+        families = [activity_family(s.business,s.interest) for s in stops]
+        missing = set(req.interests)-{s.interest for s in stops}
+        weak = [s for s in stops if theme_affinity(s.business,s.interest)<0]
+        repetitive = [s for s in stops if families.count(activity_family(s.business,s.interest))>=3]
+        thin_food = req.interests == ("food",) and len(stops)<min(3,req.max_stops)
+        long_gap = any(s.start_min-s.arrival_min>90 for s in stops[1:])
+        costly_food = [s for s in stops if s.interest=="food"] if long_gap else []
+        choices = weak or repetitive or costly_food or (stops if missing or thin_food else [])
+        if not choices:
+            break
+        remove = max(choices,key=lambda s:(s.cost,-theme_affinity(s.business,s.interest),s.business.gmap_id))
+        trial_exclude.add(remove.business.gmap_id)
+        candidate = _build_plan(businesses,req,frozenset(trial_exclude),router,
+                                value_weight=.25 if thin_food or long_gap else 0.0)
+        if not candidate.stops or check_itinerary(candidate,catalog,router):
+            break
+        if itinerary_quality(candidate)>itinerary_quality(best):
+            best = candidate
+        branch = candidate
+    return best

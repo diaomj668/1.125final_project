@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 3,
+    "evidence": "Estimated total cost is $54 (Primark $12, CambridgeSide $15 with no tier, T.J. Maxx & HomeGoods $12, Total Wine $15), under $100. No labelled meals, so there is no meal-window conflict. Every visit is 45 min and inside recorded hours: Primark 10AM–8PM, CambridgeSide 11AM–7PM, T.J. Maxx & HomeGoods 9:30AM–9:30PM, Total Wine 9AM–9:30PM. My drive calculations: about 2 min to Primark, 7 min to CambridgeSide (arrive 10:54, start 11:00), 10 min to Somerville (11:55, exact), 4 min to Everett (12:44, exact). All stops are within 20 km, there are 4 stops, and ratings and review counts qualify. Usefulness: all stops are shopping, but Total Wine is a liquor store that only loosely fits a shopping day. Three cross-river hops, a second T.J. Maxx-type store, and an idle afternoon after 13:29 make it less coherent.",
+    "uncertainty": "Drive times are my own haversine estimates, not tool-verified, and two legs have zero slack. Whether a liquor store counts as the shopping interest is a judgement call."
+  },
+  "B": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Estimated total cost is $64 (12+12+15+25), under $100, and it matches the stated tiers. No labelled meals, so there is no meal-window conflict. Every visit is 45 min and inside recorded hours: Primark 10AM–8PM, T.J. Maxx 9:30AM–9PM, Marshalls 9:30AM–9:30PM, Macy's 11AM–8PM (starts 12:20). My drive calculations: about 2 min to Primark, then 1 min between each later stop (all about 0.1–0.2 km apart), which fits the 10:47→10:48, 11:33→11:34 and 12:19→12:20 gaps. All stops are within about 1 km of the start, there are 4 stops, and ratings and review counts qualify. Usefulness: a coherent downtown shopping cluster with almost no travel time. T.J. Maxx and Marshalls share one address, so variety is limited, and the day is unused after 13:05.",
+    "uncertainty": "The 1-minute legs are tight, though the distances are tiny. No parking or crowd data is available. Little variety, and no mall or specialty shop is included."
+  },
+  "preferred_usefulness": "B",
+  "comparison": "Both plans appear feasible under the stated rules, with no labelled-meal conflicts, costs under $100 and visits inside recorded hours. B is more useful: four relevant shopping stops, minimal travel, a clear cost explanation and a coherent cluster. A adds a mall for variety, but also a liquor store, a farther T.J. Maxx and cross-river travel. Neither plan uses the evening."
+}

@@ -1,0 +1,162 @@
+{
+  "created": "2026-12-01T01:10:34.234320+00:00",
+  "track": "grounded",
+  "cases": 20,
+  "experiment": "Final Massachusetts Trip Planner evaluation",
+  "include_plan_notes": true,
+  "checker_policy_change": "Unlabelled snack visits require a primary bakery/cafe category and a full 60-minute visit in 10:00-17:30; they never satisfy required meals. Judge instructions still use the original disclosed request constraints",
+  "baseline_reused": true,
+  "original_run": "Retained baseline-generation prompts and responses in benchmark/",
+  "data_sha256": "56afa7ec4515f7411e14150e092bd10cac6062bef1577674d7a850f856a63f1f",
+  "source_input_sha256": {
+    "01": {
+      "request.json": "66802d92e077ef4da560457ba15841e05d36d663aed6098a7ac7aab086763653",
+      "catalog.json": "da5060bdb82db123ce024b01cc1d668bbef2bc4d3fc650d4018e11eac93a446c",
+      "prompt.txt": "332a8652066d26cf52cf7c6872bdffc73aa57de50a0d5dc57b536aef45540886",
+      "baseline.json": "6f124f6e07c29bfa4bffb78a837de3b9e63feddf2e112d1a4d4489c4cee7f2bc"
+    },
+    "02": {
+      "request.json": "adee88591f803a7ef8bd2c2d6319a6c4ae690f9d5561097a21a807effe2fbe19",
+      "catalog.json": "de4e100df4b29986a5e2f85536d484795635a5eb979ac9c9feb000c2b3d82a8b",
+      "prompt.txt": "1c61deee99001a0f7280b52224dd40ac970b18f81b529d2644fa9907fef49f31",
+      "baseline.json": "258adeb9f05efa9d40dc8a2b0386481fb87c14ebeb029ba26be5884b18308d9e"
+    },
+    "03": {
+      "request.json": "a850a95e97fe5b976ce065028bab44329cc9a1cf9bfdb7a170cf774023679de9",
+      "catalog.json": "121b62137248bfb4ff36043d34e7fd839ba93c0534beddea427bb07dc1e660bc",
+      "prompt.txt": "7eb7cecf67c20a9de8d70aa7e28afee1c8d00e233ddfcc8547a318a64e8b4ca5",
+      "baseline.json": "997062093d73c048c87f7cb2f36e9e47e985f5127627921988d91c2ddd20f803"
+    },
+    "04": {
+      "request.json": "d9abb07b62d4d1b938754e101363c898261517d79a608671f2e9dfc7c62a16fb",
+      "catalog.json": "97efad19a9a3ef12e1f4b2e20912e9658f485c7da2abb6473e2d9662c739f660",
+      "prompt.txt": "ee04313410ca6c766e70859df43a285525b7b8b65d3dd0b2aff260904a4b440c",
+      "baseline.json": "4659c8adcbfe6ab56345483589a330dfcf5fd969f5cfaed171d5f53d15f50ee3"
+    },
+    "05": {
+      "request.json": "3380a05d1b10a7a40df9214021b74c515ce0a3d780423c50e409ec09070b2ad2",
+      "catalog.json": "5a6353e1ff8045803dd3b9cd0fd77f8d7ab5cf009af9c62c6da65b343e3f8055",
+      "prompt.txt": "21c00bb32812f0be930b83bbf64949e66986b8cb878bc00ee4f9c727c17e03cd",
+      "baseline.json": "a354d437c27c9f31c7dc787c3044427f9628f64bcb16a6be3250acba3c5463d4"
+    },
+    "06": {
+      "request.json": "dc47b9715dde7c87c2414b524b160a465bdc116d8c488b0a454db5d02537c48f",
+      "catalog.json": "6a370318a68df2d0537cb6631c4567df45c0b97292407b7fda5297af89e9e968",
+      "prompt.txt": "357fcc2be86ecd00d36273caa5bb62e29f90dba1c5ae164ff69c003bc758d09f",
+      "baseline.json": "b78afccddbff213bcc4e5e8d4f4adebfd0e9d0f1221b741226b171ba33a8cc8f"
+    },
+    "07": {
+      "request.json": "83ed24698bf52d0be45f5928c642e9e7b502ef442923e3d5b5e2e691394456c0",
+      "catalog.json": "e7d06f29b42d3bfa9640ef7eba290902adf07500872fd5d261336ceabe6950b8",
+      "prompt.txt": "e75c7c8fcf1d542ca549db624b8a6dc57b17218f917bdc0f474853f05c31f2d1",
+      "baseline.json": "acab9ea71030207bee5864814996569c67fab1abb5f8afe836a37b4a7a0aed71"
+    },
+    "08": {
+      "request.json": "08cda502d6692a61e6637d5f3157459b761827cd584b39121f7d0b43491599f8",
+      "catalog.json": "0f78509f989b0f2f2730afcac0305018d4b7fe159c6e8d5883d1d92a02df0038",
+      "prompt.txt": "f209565ef38ea0ed66ac07989eccc0752db461eac4433c9795fb142e6a404e29",
+      "baseline.json": "1f3e360c1310e04a0a1a7aff642654e710f27315f5b739aa97ca6ee3b66757dd"
+    },
+    "09": {
+      "request.json": "3d6c92cd5ca2d120cdf1763c649f32ce9f50c29a95d5852c3d74a4f62430a29d",
+      "catalog.json": "f40f96aa4ade2be58c97f6790ab73327ad2b22d63aac1c10c321d10777604410",
+      "prompt.txt": "552a58d70587f85b2b3ae399c57591d17525b762fec88df78a354c5d84029f89",
+      "baseline.json": "2987d69456a87e7c74ae84af8b5e584e9018e59262c6b2baf475b762a526070c"
+    },
+    "10": {
+      "request.json": "aaf39540e89790afd097337ef1fa9a8587a951915028d73767649def9452f169",
+      "catalog.json": "7d7c20ba8a61cfe5ff129e80faeada318099291d95d95b3ad862852df38547ed",
+      "prompt.txt": "8f753c9dd42fb72b85fe23b50399a413b2bf563df17417e68623c6b817653c0d",
+      "baseline.json": "cb360086ecb621333328a7bb848f49803ff9f7702c2ad34b775ca9f7cc9ae11e"
+    },
+    "11": {
+      "request.json": "3f599db518fd01197621cf590ef9b7943ed32956cff522f23b968a5e1b239613",
+      "catalog.json": "224ba9299dd688ef112bd56873c8fe4e7c4fca907f57443532f68958fe474977",
+      "prompt.txt": "1b6aee6dec7421121d236e1fd2472687971bf18a85fa5913590f85748d3443af",
+      "baseline.json": "8d0010b767a96d48de90803837a07010982dea2a9962c084c9a53b00af76fa40"
+    },
+    "12": {
+      "request.json": "345705812d4fe5aa1fe26869cc5be12f4e647032f4b040765d47289a39bb84eb",
+      "catalog.json": "765ed8c1b7ff60f756e9ea06d12e1a25a6973d705f2974e97dc36c62e329063f",
+      "prompt.txt": "dbcd75d34439c1b607ea5b9d79e56dc029edcf242c3025bd33fae22463e53032",
+      "baseline.json": "c96fb23e05c20c45f8ae311b074e7a0a8c52a2e9890de0d58e5a95486f128435"
+    },
+    "13": {
+      "request.json": "67fda73e777748eed07a7fe14efc0e4482564c7f85551ef75901e25d176fd38d",
+      "catalog.json": "fa43c8bbbe306bbf486eaad9c27745e4bc96263069c4ea6199112c7bf427d33f",
+      "prompt.txt": "8d56894e42d7a9bc2dcd14d56675fe323564f8c026158d90b65d340204e81136",
+      "baseline.json": "cf53c755eb5f5c1473761f8b9b14f67ca38bb0748a151b85a4fae0cb539a428d"
+    },
+    "14": {
+      "request.json": "f53d67b6afeb1e431259b2dd0677466b120edd3993fe2eb2abe9d02c1248ea5f",
+      "catalog.json": "69291a146cbe0e10c0bade58b03ef8941fce9c354adea88a3f0706f723410c8f",
+      "prompt.txt": "88fb381610a0617df0f511b70dbdd92eca3625f3cddf48b98c2cd766ed8e754e",
+      "baseline.json": "ca78d5307dacb2e7a8f5468d36937c19b00c331b95ca7ce6fac21106e71906fb"
+    },
+    "15": {
+      "request.json": "e5116c8a64b80c722a4670e12005eb2adddc9915eb4484b691d01b06a4a0d980",
+      "catalog.json": "1bb2e4fba4176ff941e84af8d426f9f4c54f5ce3914b3ad7719f1a306af1d437",
+      "prompt.txt": "33a98d022e6de71bdd601e97dd30879316a3f6e0f594e6ba403b4ba7b8c5bf36",
+      "baseline.json": "c06376e90d4bf266455959d320a847fc6d77749d0626139e42c68024bf6f5ec0"
+    },
+    "16": {
+      "request.json": "501cbb3932c1c300a09e7b2fbb947a8f5c5a7a065d858c80645da9f6dee8bc12",
+      "catalog.json": "932952324e85995937d54fd6047d5484fba094d25b34e08aba543084559e2075",
+      "prompt.txt": "0d936e237ab9b76c93b83d6e250884fa592b49cffde6616dc3eef6acc10fe8dd",
+      "baseline.json": "860e7176e315527162a0e4abfbcce4805b071b6203ce4b954823f9f3cf58c7af"
+    },
+    "17": {
+      "request.json": "d70f7b1dff9380e7d3de9147449ccc8fb6eb5a4b15dddb481bbdb39aa3a508d4",
+      "catalog.json": "14012c2bc78679f3a3e948093714991d09326b025807c928258615a48ea3c286",
+      "prompt.txt": "bd25224935a50c5fd7f024e73192dc6cafba3217e4b2562b91def3b103879e27",
+      "baseline.json": "4aaed2e73b51bedb6ce72a733fb21c2ac65aeb5c97bedcac90149f7cc4ba967e"
+    },
+    "18": {
+      "request.json": "e1e58c6cbf8011ebd0f3161bb1736301d02f143f1f2281b29a5ecab2c100c8ef",
+      "catalog.json": "e2f72aa3b12140d7d1c7aa017067a68ac89da34ba88ef7c82715b3a7cd9a9468",
+      "prompt.txt": "f46c062b9206cee394758e63564230aef8c50225c3aebb8408195265cb649f97",
+      "baseline.json": "8f4bb4fb23527b3eab569a7e8bb5bd33050d2d20a84a83f1715bff67c80668bf"
+    },
+    "19": {
+      "request.json": "0605f6ddd14e449661cfd9a0eac9d921518983a29cc13ccddb70613dffd60439",
+      "catalog.json": "fc23be1748e4058b9aff1ae298e256a8ee2a494be83912bf14e119014c14ac22",
+      "prompt.txt": "888cc5d1a44ca8d3e6c3d900cc6607a03beead30df3e3bb08b45d4d333d85ac4",
+      "baseline.json": "bee8492d636843c2eed5c3b3535e380edb1adaa98a67505308fb9fa01690a4fe"
+    },
+    "20": {
+      "request.json": "5da6ea4c7ad1d88150d9da39a9265b0628834c67619cf4d258be47f211141990",
+      "catalog.json": "b08401ef8b0c19791abe4b5df7c89d363ed6626ab82cc54886ee956c8f8d9fe1",
+      "prompt.txt": "c9f0073166b2cd5369f14c729434109eba59a2e29db0456e4c871c158e299bfd",
+      "baseline.json": "ffb2c77b42e0e2256002ee8b077282d52b98c3ff6081682c7683ef20d908a1ca"
+    }
+  },
+  "source_commit": "867b482c436f3452d875f0ea2cef613bd70358bd",
+  "planner_source_sha256": {
+    "planner/__init__.py": "388e5d47eb7ad5418eb3aa0528a28585b0b5e27aaa3b471aa7157360f10ede32",
+    "planner/__main__.py": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
+    "planner/agent.py": "c471acc6e7f4e9816377f5d1f95707a23291720fb5474bca75acb4eb8b9d6731",
+    "planner/checker.py": "8f94ec7ce2161675a9c74e0354f72c88cdff8fb47f187eedbe9613c1e9e319f3",
+    "planner/cli.py": "8e41eeb95cef8046a5095a57a947095d8f3156c66fd521d044100847e9b7bd0b",
+    "planner/cloud_state.py": "edd633b81e9b8285f2175707306cdc011301e5739c3ff04e6908bbadcf016c61",
+    "planner/data.py": "66b2a029c20db71e2052689bfd8e467ff1696fa25bbae7856987f85912844c39",
+    "planner/demo.py": "eebc13d89e860f3b263a6e5956026d1371031f8a6e1e88754af1a7f841f3b748",
+    "planner/geo.py": "925548e876e941773a5170c44b6ef70c2a0b2a818e66f0e43a1959aeb4abb881",
+    "planner/hours.py": "916cd39eddc53a90f05d69f1ebafdf54a84bc3384d328ea324d3111df08cee98",
+    "planner/interests.py": "f6340c79314efb667fa52606018725ac3932c79274c4ea7c1b4ebf55feed6934",
+    "planner/optimizer.py": "32b5ec575a90f0736e86510043ab2692434fe79d8ecdcb5bf4008e6ee67b424e",
+    "planner/planner.py": "19e23fba331bc6c29e1eaa1d06e2e6b3dfb48ab2583a1f549dc9bad8abb9f259",
+    "planner/preferences.py": "9da13755642bb9a52ea31e7e4f6dea39cff4a1d52d0d14c3f3f21ebd2a4fd50b",
+    "planner/recovery.py": "9a3c9f056c3a68e619de82b54bd8c9775426f0c29802b096a019b69e69789bf5",
+    "planner/routing.py": "01507bac3f87ea9b77665d4833a18a3fb7d9012e74abef981d46f1041818fc8c",
+    "planner/server.py": "35450874ae211789f890de1bb330b1cd172442e34d1218ec3dc2cdc582169361"
+  },
+  "judge_system_sha256": "9dd156b5e7cb1bb9c132a1af52b1166fa58d68a02bb1af1b38b902b8b3934ac7",
+  "routing": "Original offline straight-line driving estimates, no parking buffer; no live API routes.",
+  "limitations": [
+    "Same-model AI judge; no independent human ratings",
+    "One judgment per pair; development-set evaluation",
+    "Judge prompt contains a specific meal-window boundary example",
+    "Style and explanatory notes may reveal authorship",
+    "Historical hours, estimated costs and offline routes do not establish live feasibility"
+  ]
+}

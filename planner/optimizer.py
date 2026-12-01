@@ -3,7 +3,7 @@ from dataclasses import replace
 import math
 from .geo import haversine_km
 from .hours import earliest_start, parse_day_hours
-from .interests import meal_options, visit_minutes
+from .interests import food_options, visit_minutes, activity_start
 from .planner import Itinerary, travel_lookup
 
 
@@ -19,13 +19,14 @@ def schedule(order, req, router):
         parsed = parse_day_hours(b.hours.get(req.day))
         duration = visit_minutes(old.interest)
         if old.interest == 'food':
-            window = next(((lo, hi) for name, lo, hi in meal_options(b, meals) if name == old.meal), None)
+            window = next(((lo, hi) for name, lo, hi in food_options(b, meals) if name == old.meal), None)
             if not window: return None
             start = earliest_start(parsed, max(arrival, window[0]), duration)
             if start is None or start + duration > window[1]: return None
-            meals.add(old.meal)
+            if old.meal:
+                meals.add(old.meal)
         else:
-            start = earliest_start(parsed, arrival, duration)
+            start = earliest_start(parsed, activity_start(old.interest, arrival), duration)
         if start is None or start + duration > req.end_min: return None
         stops.append(replace(old, arrival_min=arrival, start_min=start, end_min=start+duration,
                              travel_min=travel, travel_source=source))

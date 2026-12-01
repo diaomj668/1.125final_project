@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 2,
+    "usefulness": 4,
+    "evidence": "Estimated total is $39 (15 for the null-tier Friendly Toast, plus 12 and 12), within the $40 budget. Labelled-meal conflict: Friendly Toast is labelled Breakfast at 10:06–11:06, but the window is 07:00–10:30, so it ends 36 minutes late and fails. Other findings: the Lunch label at Gourmet Dumpling House, 11:30–12:30, fits 11:30–14:30. All visits sit inside the recorded hours (8AM–3PM, 11AM–9:30PM, 8AM–10PM). My drive estimates are about 6, 4 and 5 min, which match the plan's gaps. Mike's Pastry is an unlabelled snack, which is uncertain rather than invalid. Pacing and usefulness: three food stops across a dense midday, with an inexpensive and varied mix of brunch, dumplings and pastry. The late-afternoon and evening hours are unused, and there is no dinner. Relabelling the first stop would fix the plan.",
+    "uncertainty": "Monday hours are assumed from a single hours string. Drive times are my own haversine approximations. The label fix is simple, but as submitted the plan fails the stated window."
+  },
+  "B": {
+    "feasibility": 4,
+    "usefulness": 3,
+    "evidence": "Estimated total is $40 (Trident $$=25, Friendly Toast null tier=15), exactly at the cap and not over it. Labelled-meal conflict: none. Lunch at Friendly Toast, 11:30–12:30, fits 11:30–14:30. Trident, 10:09–11:09, is unlabelled, which is uncertain but not invalid. Hours check out: Trident is open 8AM–9PM and Friendly Toast 8AM–3PM. Drive estimates are about 9 min from the Common, which is consistent with a 10:09 start, and about 4 min between the stops, leaving a wait until 11:30. Pacing and usefulness: only two stops, ending 12:30, which leaves about 7.5 hours of the day unused, and the budget is fully spent. It is food-themed but thin. The two stops are a cafe and brunch spot, which are somewhat similar. The notes contain odd filler about public spaces.",
+    "uncertainty": "The Monday hours assumption and my drive calculations are unchecked against any source. The snack stop is unlabelled. The $15 default price for Friendly Toast is an estimate."
+  },
+  "preferred_usefulness": "A",
+  "comparison": "B is the more feasible plan, because A's Breakfast label ends at 11:06 against a 10:30 window close. On usefulness, A gives a fuller food-focused sequence with three stops for $39 and the label error is easy to correct. B is compliant but sparse, ends early, and exhausts the budget on just two stops."
+}

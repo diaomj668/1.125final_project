@@ -1,41 +1,63 @@
-# Final presentation speaking outline
+# Four-minute presentation script
 
-This outline accompanies the seven-slide **Massachusetts Trip Planner — Final Demonstration** saved in Spaces. Suggested pacing is approximately five to six minutes; this is a rehearsal suggestion, not an instructor-specified final duration.
+This script accompanies the seven-slide **Massachusetts Trip Planner — Final Demonstration** in Spaces. It follows the supplied seven-part video rubric. The requested segment lengths sum to **4 minutes 10 seconds (250 seconds)**. The narration is approximately 515 words; rehearse with the screen actions included. Recording cues and sources are not spoken.
 
-## 1. Massachusetts Trip Planner
+## 1. Introduction — 0:00–0:10 · 10 seconds
 
-I built a Massachusetts itinerary planner that turns a trip request into a route that code can check. The project’s main contribution is the separation between generating a plan, checking constraints and recovering when the plan becomes invalid. Claude extracts parameters from natural language. Python chooses actual places from the historical catalog.
+Hi, I’m Mingjiao Diao. This is Massachusetts Trip Planner, my individual MIT 1.125 project for building, checking and repairing travel itineraries.
 
-## 2. How the planner checks a trip
+**Recording cue:** Show slide 1. Introduce yourself and the project; do not read the date.
 
-A trip request makes the budget, time window, interests and required meals explicit. The planner searches the catalog and the checker rechecks the proposed itinerary against records and constraints. A failed stop can be excluded before rebuilding. The checker shares some parsing, routing and cost helpers with the planner, which is why a separate check alone does not establish correctness or usefulness.
+**Sources:** https://github.com/diaomj668/1.125final_project
 
-## 3. Recovery after a reported closure
+## 2. Pitch — 0:10–0:40 · 30 seconds
 
-In this demonstration, two visits including lunch are complete. Their estimated cost is $40, leaving $40 from the original $80 budget. I deliberately report the next planned stop, New England Aquarium, as closed. This is a simulated user report, not a claim about its actual availability. The checker flags unavailable, completed visits remain fixed, and the remaining itinerary changes to Boston Common and Cheers. The end time and transportation assumptions remain unchanged. If the search finds no checked continuation, it says so rather than silently relaxing constraints.
+Visitors planning a Massachusetts day trip have to coordinate places, opening hours, travel, meals and a budget. A convincing itinerary can still fail one of those constraints, and a closure creates more work. My planner makes the requirements explicit, checks a proposed route against a historical catalog, and explains what failed. It can then rebuild the remaining day while keeping the original limits.
 
-## 4. Matched evaluation design
+**Recording cue:** Show slide 2. Explain the traveler’s problem before describing the solution. ‘Checked’ refers to historical records and explicit assumptions.
 
-I evaluated the original 20 requests under two information conditions using claude-sonnet-5-5. In the request-only condition, Claude has no venue catalog. In the controlled condition, both systems use the same shortlist, selected before either runs. Both use the same budget estimates, duration rules, day windows and offline driving assumptions. Raw model outputs, usage and latency are saved. There is one generation per request, so this experiment does not estimate response variability.
+**Sources:** README.md; planner/checker.py; planner/recovery.py
 
-## 5. Recovery and rejection tests
+## 3. Technology — 0:40–1:10 · 30 seconds
 
-The project now passes 70 automated tests and nine separate synthetic disruption cases. These exercise closure recovery, late starts, impossible budget or required-meal timing, unreachable routes, service outages and rejection of a stale draft before rebuilding. Synthetic cases provide reproducible behavior evidence, not real-world success-rate estimates. The earlier 59-test version was verified in a fresh virtual environment and Docker Python 3.12. The current 70-test suite passed locally after adding cloud-state and recovery tests.
+Claude Sonnet 5.5 translates the user’s request into structured parameters. Python chooses actual places and checks the itinerary. The catalog is Google Local business data for Massachusetts, captured in September 2021. Google Routes supplies travel estimates, while Leaflet displays catalog locations on OpenStreetMap. Docker runs the application on Google Cloud Run, with secrets in Secret Manager and temporary sessions in private Cloud Storage.
 
-## 6. Shared-catalog results
+**Recording cue:** Show slide 3. Distinguish language parsing from venue selection and validation. Keep infrastructure to one sentence.
 
-The planner generates checked itineraries for all 20 requests. With the same venue catalog, Claude also generates 20 itineraries, of which 12 pass the project checker. Flags include meal timing, assumed costs, recorded hours and budget. Some internal category/URL policies were not fully included in the prompt, so the report includes a post-hoc sensitivity check that leaves unlabeled snack/food interpretation unverified; that weaker check gives 15/20. The primary strict-check result remains 12/20, and five plans have unlabeled food stops needing independent interpretation. In the request-only condition, Claude declines all 20 requests because it lacks records. That is cautious behavior, not a hallucination finding or a controlled architectural win.
+**Sources:** README.md; planner/server.py; planner/planner.py; planner/checker.py; planner/routing.py; https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/; https://docs.cloud.google.com/run/docs
 
-Passing constraints does not prove a trip is enjoyable or useful. Independent reviewers still need to rate anonymous A/B plans for feasibility and usefulness. The forms are ready, and no human scores are filled in.
+## 4. Code — 1:10–2:10 · 60 seconds
 
-## 7. AI review and limits
+The key control loop is plan_with_checks in planner slash agent dot py. It builds a draft from catalog records, improves its route, and sends the result to check_itinerary. The checker tests recorded hours, travel, required meals, budget and the end deadline. A passing itinerary is returned with its attempt log. When a violation identifies a stop, the loop excludes that place and tries again, with at most five attempts. Whole-plan failures can stop the search. Recovery adds another layer in recovery dot py. Completed visits stay fixed, their costs are subtracted, and the remaining request starts from the reported time and position. A checked continuation is then sought without silently relaxing obligations. Failure to find one does not prove none exists.
 
-The catalog is from September 2021. Hours and closures may be stale. Prices are explicit estimates and exclude transport, parking, tax and tip. The search is bounded and does not guarantee an optimal route. A no-plan result is not proof that no feasible itinerary exists. I prioritized the closure workflow, difficult cases and evaluation over taste personalization and joint multi-day clustering, following the midpoint feedback.
+**Recording cue:** 0–20 sec: show slide 4 and open planner/agent.py at plan_with_checks. 20–40 sec: open planner/checker.py at check_itinerary; point to actual checks. 40–60 sec: show planner/recovery.py where completed visits, remaining budget and remaining request are constructed. Slide excerpt is abridged and comments mark omissions.
 
-Before submitting, independent reviewers should fill the provided forms, and I should update the final report with their actual scores. The public demo now runs on Google Cloud Run independently of the author’s computer. Docker and a no-key synthetic fallback remain available.
+**Sources:** planner/agent.py:46–66; planner/checker.py:check_itinerary; planner/recovery.py:replan_remaining
 
-## Additional blinded AI review
+## 5. Demo — 2:10–3:10 · 60 seconds
 
-A separate Claude API judge reviewed all 20 anonymous shared-catalog pairs with the full frozen shortlist and no project-checker verdicts or identity mapping. On a 1–5 scale, planner feasibility averaged 4.60 and usefulness 2.70; baseline Claude feasibility averaged 4.20 and usefulness 3.70. It preferred baseline Claude in 16 pairs, planner in 2, with 2 ties. Do not claim the planner is more useful from the original checker pass rates. AI comments often value fuller plans, pacing and explanation, which the checker does not measure. These are descriptive results from one judge call per pair, not human judgments or a reliable estimate of real-world feasibility.
+Here is the application running the evaluated source. I request a Saturday walking trip from Harvard Square to Fenway Park, with a seventy-dollar place budget and required lunch. I build the plan and inspect the stops, map, source records and estimates. Then I mark visits completed and report a future stop as closed. This is a simulated user report, not a verified closure. The panel shows the original route, the checker finding and the revised route. Completed visits stay fixed, while remaining meals, budget and the deadline are checked. I describe the actual revised stops and costs on screen. Finally, I change the time range so a required meal cannot fit, and show the explicit conflict without an old success badge.
 
-The judge uses the same model ID as the baseline. Labels were hidden, but authorship may still be inferred from style; baseline notes provide more explanation than planner packets. The current prompt explicitly checks both meal start and end, separates feasibility from pacing and avoids rewarding prose length. It includes the known 10:06–11:06 breakfast example, so this is exploratory AI assessment, not a held-out judge validation. Human ratings remain uncollected. The review evaluates the frozen original benchmark, not the later recovery changes. Sources: evaluation/ai_review_grounded_v2/REPORT.md, raw rating.json files and AUDIT_NOTES.md.
+**Recording cue:** Use the evaluated local source; do not claim the public service is this source until deployed. Record the map/cards and actual returned values. Show Original → Checker findings → Revised. Pick a future venue actually present in the plan rather than promising a particular restaurant. Closure is simulated. Finish with the meal/time conflict.
+
+**Sources:** FINAL_DEMO.md; planner/recovery.py; planner/server.py; web/index.html
+
+## 6. Risks — 3:10–3:40 · 30 seconds
+
+The catalog is from 2021, and costs are price-tier estimates. Travelers must confirm current details. The final AI review gives Planner feasibility and usefulness 4.80 and 3.30, versus Claude 4.35 and 3.85. Claude is preferred for usefulness in seventeen of twenty pairs. This is one same-model judge on development requests, not human validation. Bounded search and external routing remain limitations.
+
+**Recording cue:** Show slide 6. Use only the final retained twenty-pair result. Explain the feasibility/usefulness distinction; do not claim current-world success or a usefulness advantage.
+
+**Sources:** evaluation/final_report.md; evaluation/final/summary.json; evaluation/PROTOCOL.md
+
+## 7. Next steps — 3:40–4:10 · 30 seconds
+
+Before submission, I will collect independent anonymous ratings of feasibility and usefulness, and use that feedback to improve pacing and preserve useful stops after disruptions. I will rehearse and record the code walkthrough, the closure recovery and a rejection case. Finally, I will verify the public link and local setup, then package the source, README, resource citations, evaluation evidence and an accessible video link for submission.
+
+**Recording cue:** Show slide 7. State future work honestly. Closure recovery, cloud hosting and difficult-case tests already exist; human review and the final recorded video are pending. Finish at approximately 4:10.
+
+**Sources:** https://github.com/onexi/ps06; deliverables/README.md; evaluation/final_report.md
+
+## Evidence reference for questions
+
+The final retained AI review contains twenty complete anonymous pairs. Planner feasibility/usefulness means are 4.80/3.30 and Claude 4.35/3.85 (/5); usefulness preferences are 2 Planner, 17 Claude, 1 tie. Score totals are 96/66 and 87/77, divided by twenty. The same-model judge, development-set design, specific meal-boundary example and style differences limit interpretation. Human completed pairs remain zero. Current project-checker diagnostics are 20/20 Planner and 12/20 Claude, with internal-policy and shared-helper caveats; they do not establish architectural superiority. The code has 94 passing offline tests and 9/9 synthetic fault cases, which do not establish live reliability. Sources: evaluation/final_report.md and evaluation/final/.

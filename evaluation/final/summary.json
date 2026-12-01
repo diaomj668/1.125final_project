@@ -1,0 +1,50 @@
+{
+  "kind": "FINAL AI EVALUATION",
+  "completed_pairs": 20,
+  "expected_pairs": 20,
+  "missing_pairs": 0,
+  "means": {
+    "planner": {
+      "feasibility": 4.8,
+      "usefulness": 3.3
+    },
+    "baseline": {
+      "feasibility": 4.35,
+      "usefulness": 3.85
+    }
+  },
+  "score_totals": {
+    "planner": {
+      "feasibility": 96,
+      "usefulness": 66
+    },
+    "baseline": {
+      "feasibility": 87,
+      "usefulness": 77
+    }
+  },
+  "preferred_usefulness": {
+    "planner": 2,
+    "baseline": 17,
+    "tie": 1
+  },
+  "completion_status": "complete",
+  "human_completed_pairs": 0,
+  "baseline_reused": true,
+  "judge": "claude-sonnet-5-5",
+  "strict_project_checker_passes": {
+    "planner": 20,
+    "baseline": 12
+  },
+  "usage": {
+    "input_tokens": 280004,
+    "output_tokens": 53916
+  },
+  "planner_metrics": {
+    "stops": 64,
+    "waiting_min": 1458,
+    "travel_min": 374,
+    "visit_min": 4305
+  },
+  "aggregation_script_sha256": "cf11be4616cee6039594d54d7d0c87ba4326ed3f62d6a60d958e704406a58448"
+}

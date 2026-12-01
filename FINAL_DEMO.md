@@ -1,52 +1,47 @@
 # Final demonstration guide
 
-## Reliable local fallback
+The presentation has seven parts: Introduction 10 seconds, Pitch 30 seconds, Technology 30 seconds, Code 60 seconds, Demo 60 seconds, Risks 30 seconds and Next steps 30 seconds. Total: approximately 4 minutes 10 seconds. The timed narration is in deliverables/PRESENTATION_NOTES.md.
 
-No dataset, API keys or paid services are required for the synthetic fallback:
+## Reproducible fallback
 
 ```bash
 python3 -m planner.server --demo --port 8001
 ```
 
-Open http://127.0.0.1:8001. Venues are fictional and prominently labelled SYNTHETIC DEMO. Server-side geocoding is limited to the fixed Boston demo anchor; routing is deterministic and offline. Chat and transit are intentionally unavailable in this mode. Optional map tiles/Leaflet CDN still need internet; the itinerary, form and checker work without a map. Do not present synthetic outputs as real trip recommendations or real-data evaluation.
+Open http://127.0.0.1:8001. Fictional venues and deterministic routes are labelled SYNTHETIC DEMO. No dataset, Claude key or paid routing service is needed. Chat/transit are unavailable. Map tiles need internet; the itinerary and checker can work without the map. Do not present synthetic venues as real recommendations.
 
-For the real dataset, place the Massachusetts metadata file in `data/raw/` following README, or supply an external path:
+For real data, obtain the Massachusetts metadata following README and run:
 
 ```bash
-python3 -m planner.server --data ../data/raw
+python3 -m planner.server --data data/raw
 ```
 
-Form-based planning requires no Claude key. Transit and Google maps/routes require the separately documented keys. The public demo runs on Google Cloud Run and is independent of the author’s computer. Docker remains a local fallback. Verify the intended mode and credentials before class.
+Form planning needs no Claude key. Internet supports geocoding and optional maps/routes/chat. The public Cloud Run demo is independent of the author's computer, but the evaluated local source must be deployed before claiming that the hosted demo is this source revision.
 
-## Suggested demonstration sequence
+## Recording sequence
 
-This is a suggested sequence, not an instructor-specified final presentation length.
+1. State the problem: plausible itineraries can miss constraints. Explain natural language → structured parameters → catalog planning → checker → bounded rebuilding.
+2. Build one day with explicit start/end, interests, estimated budget and required Lunch. Show the historical-data notice, source records and price assumptions.
+3. Inspect the map and cards. Show one factual note about a compact plan, default price or evening start. Optional bakery/cafe visits do not replace required meals.
+4. Mark a chronological prefix completed and report a future stop closed. Show Original, checker finding and Revised, preserving completed visits and estimated spending. This is a simulation, not live closure discovery. Describe the actual result on screen rather than promising fixed venue names or costs.
+5. Briefly show a required-meal/time conflict or a nightlife window ending before an evening visit can fit. The failed request must clear the previous pass badge/cards and explain an explicit edit.
+6. State the final AI results: Planner feasibility/usefulness 4.80/3.30, Claude 4.35/3.85; usefulness preferences 2 Planner / 17 Claude / 1 tie. Explain that AI scoring is exploratory and human ratings are uncollected.
+7. Close with limits and next steps: historical records, estimated costs, bounded search, independent user feedback and recording/submission completion.
 
-1. State the problem: plausible-looking travel plans can violate constraints. Explain LLM parameter extraction → catalog planner → checker → bounded rebuild.
-2. Build one Boston day with Food and Culture, $80, 10:00–20:00, four stops, required Lunch. Show record links, estimated costs and historical data notice.
-3. Mark the first visit completed using the chronological prefix selector. Use its end time as current time. Report a later stop closed and click **Check original and replan**.
-4. Show the original itinerary, `[unavailable]` finding, unchanged completed card, remaining budget and replacement itinerary/map. Closures are user reports or simulations, not live API discoveries.
-5. Select required Lunch with a compatible time range, then change the range to 15:00–17:00. Show the new pre-submit conflict warning, which preserves the obligation and asks for an explicit edit. Show server-side rejection and route outage/no-plan behavior from saved synthetic evidence without implying live outages.
-6. Present the real 20-request planner results separately from synthetic recovery results. Show the collected matched Claude outputs: shared-catalog project checks pass 20/20 planner and 12/20 Claude. Explain that request-only Claude declined without records. Independent human ratings remain pending. Separately show the AI review: 20 pairs, mean feasibility 4.60/5 planner versus 4.20/5 Claude and mean usefulness 2.70/5 versus 3.70/5, preference 2 planner / 16 Claude / 2 ties. Disclose same-model bias and the known-example judging instructions.
-7. Explain limits: 2021 records, assumed price tiers, shared checker helpers, bounded search and no guaranteed optimality. Taste personalization and joint multi-day clustering are deferred in favor of recovery and evidence.
+For a code walkthrough, show planner/agent.py, planner/checker.py and planner/recovery.py. Explain the separation of responsibilities, failed-stop exclusion, immutable completed prefix, remaining budget and deadline. Do not spend the short video demonstrating every feature.
 
-## Replanning contract
+## Recovery contract
 
-- On Cloud Run, private Cloud Storage snapshots preserve saved plans for two hours across restarts. Local mode without GCS_SESSION_BUCKET keeps up to 100 snapshots in memory and loses them on restart. The returned random plan ID is needed to replan.
-- Completed stops are a chronological prefix. The server uses its saved stops/costs, not client-provided itineraries. Previously completed stops cannot be undone within a revised snapshot.
-- Current position defaults to the last completed place or original anchor. Optional entered coordinates must fall in the Massachusetts demo bounds. Time must follow completed visits and not exceed the original deadline.
-- Remaining estimated budget is the original place budget minus completed estimated place costs. Actual spending edits are not yet supported.
-- Closed and previously visited places are excluded. Stops assigned to other days remain reserved. Required meals already completed count toward the daily obligation.
-- Search radius remains centered on the original anchor even when current position changes. Endpoint, city, mode and deadline are retained.
-- A failed recovery shows completed visits and a clear no-checked-continuation result; it does not show the invalid original as a checked plan. The original saved snapshot remains available for another attempt. Explicit request edits require building a new plan.
-- Reports show the latest event; automated evidence JSON preserves per-scenario before/after data. Sessions are not durable trip storage.
+- Completed stops are a chronological prefix. Server-side snapshots, not client-provided itineraries, determine completed places and costs.
+- On Cloud Run, private Cloud Storage snapshots expire in the app after two hours. Local in-memory sessions disappear on restart. Neither is a durable trip account.
+- Current position defaults to the last completed stop or original anchor. Entered coordinates must be inside the supported Massachusetts bounds. Current time must follow completed visits and precede the deadline.
+- Remaining estimated budget equals original estimated place budget minus completed costs. Actual-spending edits are not supported.
+- Closed/completed places are excluded. Other days' reserved stops remain excluded. Completed required meals count toward obligations.
+- The original search area, city, mode, endpoint and end time remain in force. No-plan means bounded search found no checked continuation, not proof of mathematical infeasibility.
+- On success, notes consider completed visits together with the suffix. On failure, completed cards remain, the invalid suffix is not shown as checked, and the user can explicitly revise the request.
 
-## Presentation and supporting deliverables
+## Evidence and delivery
 
-The seven-slide final presentation is saved in the project owner’s Spaces library as **Massachusetts Trip Planner — Final Demonstration**. It covers architecture, the closure workflow, matched methods, reliability, actual automated comparison results and limitations. It can be exported to PowerPoint from its viewer. The English speaking outline is in `deliverables/PRESENTATION_NOTES.md`.
+Use evaluation/final_report.md for the final study and evaluation/final/ for its raw evidence. The same-model AI judge is distinct from the project checker and from independent human review. Synthetic fault evidence remains in evaluation/recovery.md. The anonymous human bundle is deliverables/review-final.zip and contains blank scores.
 
-Reviewer bundles in `deliverables/` contain anonymous offline HTML forms and blank score sheets. Give these to independent reviewers and import only CSVs actually returned by them. No human scores have been generated.
-
-## Additional verified recovery example
-
-Harvard Square to Fenway Park, Saturday, 10:00–20:00, walking, $70, required Lunch. Simulate Border Cafe closed with no visits completed. The updated bounded recovery compares restaurant alternatives rather than accepting the first short valid itinerary: Harvard Square → Russell House Tavern → Harvard Yard → Pinocchio’s Pizza & Subs, $67 estimated, then the fixed Fenway endpoint. Record hours remain historical and closures are explicitly simulated.
+The seven-slide Spaces deck is Massachusetts Trip Planner — Final Demonstration. Export it from its viewer if a PDF/PPTX is needed. Verify the final video and repository links are accessible before course submission.

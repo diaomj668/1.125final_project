@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Total estimated cost is $55 ($15 + $25 + $15), within the $60 budget. The only labelled meal is Lunch 11:34–12:34, which fits the 11:30–14:30 window, so there is no meal-end conflict. My drive estimates match the plan: about 2, 2 and 4 min, giving 10:02, 11:34 and 12:38 starts. Paul Revere House (10AM–4:30PM), Union Oyster House (11AM–9PM) and Tea Party Ships (10AM–4PM) all contain their visits. Ratings are at least 4.4 with thousands of reviews. All stops are within about 1.5 km of the start. Pacing: a compact, walkable historic-Boston cluster with an iconic seafood lunch, a good fit for food plus culture. The day ends at 14:08, leaving a long evening unused, but the budget is nearly spent.",
+    "uncertainty": "Actual ticket prices and timed-entry rules are unknown. The $15 figures are the missing-tier default. Hours are a single catalog range per place."
+  },
+  "B": {
+    "feasibility": 5,
+    "usefulness": 4,
+    "evidence": "Total estimated cost is $55 ($15 + $25 + $15), within the $60 budget. The only labelled meal is Lunch 11:39–12:39, which fits the 11:30–14:30 window, so there is no meal-end conflict. My drive estimates are about 5, 4 and 3 min, matching the 10:05, 11:39 and 12:42 starts. Museum of Science (9AM–5PM), Regina Pizzeria (11AM–10PM) and USS Constitution Museum (10AM–5PM) all contain their visits. Ratings are 4.6–4.7 with thousands of reviews. All stops are within 20 km. Pacing: a good mix of a science museum, a well-rated pizzeria and naval history, but the stops are less thematically linked and spread across the city. The day ends at 14:12, leaving the evening unused. The notes say little about travel times.",
+    "uncertainty": "Real admission prices (especially Museum of Science) are unverified and use the $15 default. Timed-entry rules are unknown. The science museum may count as culture only loosely."
+  },
+  "preferred_usefulness": "A",
+  "comparison": "Both plans are feasible: cost $55 each, lunch fits its window, hours fit and drive times check out. A is slightly more useful because its heritage theme and Union Oyster House lunch fit food plus culture more tightly and its travel is shorter. A also documents its assumptions and budget reasoning more clearly. B is solid but less cohesive."
+}

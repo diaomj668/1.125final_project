@@ -27,10 +27,11 @@ from pathlib import Path
 
 from .agent import plan_trip
 from .data import load_businesses, address_city
-from .interests import INTEREST_NAMES
+from .interests import INTEREST_NAMES, MEAL_WINDOWS
 from .planner import BOSTON_ANCHOR, DAYS, Request, Itinerary
 from .agent import PlanResult
 from .recovery import replan_remaining
+from .preferences import planning_notes
 from dataclasses import replace
 import secrets
 from collections import OrderedDict
@@ -293,6 +294,21 @@ def fmt(minutes):
     return f"{(int(minutes) // 60) % 24:02d}:{int(minutes) % 60:02d}"
 
 
+def waiting_explanation(stop, required_meals):
+    if stop.start_min <= stop.arrival_min:
+        return ""
+    if stop.interest == "nightlife" and stop.arrival_min < 17*60:
+        return "Nightlife starts from 17:00. Daytime before this evening visit is unplanned; consider a later start time."
+    window = next(((lo, hi) for name, lo, hi in MEAL_WINDOWS if name == stop.meal), None)
+    if window and stop.arrival_min < window[0]:
+        required = "required " if stop.meal in required_meals else ""
+        reason = f"Waiting for the {required}{stop.meal.lower()} window."
+        if stop.start_min > window[0]:
+            reason += " Recorded opening hours also delay the visit."
+        return reason
+    return "Waiting for recorded opening hours."
+
+
 def serialize_plan(trip, req, start, end, router, day_count):
     days = []
     total = 0.0
@@ -311,10 +327,13 @@ def serialize_plan(trip, req, start, end, router, day_count):
                 total += s.cost
                 stops.append({
                     "dataset_id": b.gmap_id,
-                    "recommendation_reason": f"{b.n_reviews:,} dataset reviews · {b.rating:.1f} stars; selected for popularity, quality, interests and distance",
+                    "recommendation_reason": f"{b.n_reviews:,} dataset reviews · {b.rating:.1f} stars; selected for theme relevance, variety, rating, popularity and travel effort",
                     "name": b.name, "address": b.address, "lat": b.lat, "lon": b.lon,
                     "interest": s.interest, "meal": s.meal, "start": fmt(s.start_min), "end": fmt(s.end_min),
+                    "food_role": "Snack / cafe visit" if s.interest == "food" and not s.meal else "",
                     "start_min": s.start_min, "end_min": s.end_min,
+                    "arrival_min": s.arrival_min, "waiting_min": s.start_min-s.arrival_min,
+                    "waiting_reason": waiting_explanation(s, result.itinerary.request.required_meals),
                     "travel_min": s.travel_min, "travel_source": s.travel_source,
                     "cost": s.cost, "cost_source": s.cost_source,
                     "rating": b.rating, "reviews": b.n_reviews, "hours": b.hours.get(day),
@@ -327,7 +346,8 @@ def serialize_plan(trip, req, start, end, router, day_count):
             end_leg = {"travel_min": minutes, "travel_source": source, "arrival": fmt(last.end_min + minutes)}
         travel_total = sum(s["travel_min"] for s in stops) + (end_leg["travel_min"] if end_leg else 0)
         waiting_total = sum(s.start_min - s.arrival_min for s in result.itinerary.stops) if result.itinerary else 0
-        days.append({"travel_total_min": travel_total, "waiting_total_min": waiting_total, "end_leg": end_leg, "trip_date": result.itinerary.request.trip_date if result.itinerary else None, "day": day, "planned": result.itinerary is not None, "stops": stops, "attempts": attempts})
+        notes = planning_notes(result.itinerary, result.itinerary.request if result.itinerary else req)
+        days.append({"planning_notes": notes, "travel_total_min": travel_total, "waiting_total_min": waiting_total, "end_leg": end_leg, "trip_date": result.itinerary.request.trip_date if result.itinerary else None, "day": day, "planned": result.itinerary is not None, "stops": stops, "attempts": attempts})
     return {
         "start": {"lat": start["lat"], "lon": start["lon"], "label": start["label"]},
         "end": {"lat": end["lat"], "lon": end["lon"], "label": end["label"]} if end else None,
@@ -452,6 +472,12 @@ class App:
                 card["completed"] = True
             revised["stops"] = done_cards + revised["stops"]
             revised["completed_count"] = count
+            if recovery.result.itinerary is not None:
+                revised["planning_notes"] = planning_notes(
+                    Itinerary(original.itinerary.request, recovery.completed + recovery.result.itinerary.stops),
+                    original.itinerary.request)
+            else:
+                revised["planning_notes"] = planning_notes(None, original.itinerary.request)
             revised["travel_total_min"] += sum(s.travel_min for s in recovery.completed)
             revised["waiting_total_min"] += sum(s.start_min-s.arrival_min for s in recovery.completed)
             if recovery.status == "finished" and end:

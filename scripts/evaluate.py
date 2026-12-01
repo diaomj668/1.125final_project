@@ -6,7 +6,7 @@ Targets from the proposal:
 
 Usage:
     python scripts/evaluate.py --data data/raw
-Writes evaluation/results.md.
+Writes evaluation/planner_checks.md.
 """
 import argparse
 import sys
@@ -48,7 +48,7 @@ def clashes(stops):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data", default="data/raw")
-    p.add_argument("--out", default=str(ROOT / "evaluation" / "results.md"))
+    p.add_argument("--out", default=str(ROOT / "evaluation" / "planner_checks.md"))
     args = p.parse_args()
 
     businesses, stats = load_businesses(args.data)

@@ -1,6 +1,6 @@
 # Code and content review — November 30, 2026
 
-Scope: planner/checker/recovery, HTTP and cloud state, browser interface, configuration and deployment helpers, evaluation/reviewer scripts, documentation, tracked credentials and commit attribution. The frozen benchmark and AI judgments were not rerun or rescored.
+Scope: planner/checker/recovery, HTTP and cloud state, browser interface, configuration and deployment helpers, evaluation/reviewer scripts, documentation, tracked credentials and commit attribution. The retained final evaluation has twenty complete actual AI judgments; scoring arithmetic and raw-response integrity are verified.
 
 ## Corrections
 
@@ -15,17 +15,17 @@ Scope: planner/checker/recovery, HTTP and cloud state, browser interface, config
 
 ## Verification
 
-70 offline regression tests pass, including new configuration, CLI and reviewer-evidence regressions. Nine synthetic recovery scenarios pass. Python compilation and deployment-shell syntax checks pass. Browser validation confirms that an invalid required meal no longer shows the prior pass badge or itinerary. Credential-pattern checks cover tracked text and history without printing secrets.
+94 offline regression tests pass, including new configuration, CLI and reviewer-evidence regressions. Nine synthetic recovery scenarios pass. Python compilation and deployment-shell syntax checks pass. Browser validation confirms that an invalid required meal no longer shows the prior pass badge or itinerary. Credential-pattern checks cover tracked text and history without printing secrets.
 
 ## Remaining limits
 
 - This is a bounded greedy search with up to two additional restaurant-exclusion recovery alternatives, not a globally optimal route or usefulness guarantee.
 - The historical September 2021 hours and price-tier assumptions do not establish current availability or actual spending.
-- The same-model AI review is exploratory, includes a known boundary example, and is not independent human validation. Human score sheets remain blank.
+- The final same-model AI review is exploratory, includes a specific boundary example, and is not independent human validation. Human score sheets remain blank. See evaluation/final_report.md.
 - Google map display authorization for the Cloud Run hostname is still absent; the documented OpenStreetMap catalog fallback works. Google Routes and external Google directions remain available.
 - The persistent Claude cap limits requests, not dollars. Routes have no persistent global daily cap. Per-client limits are in memory and rely on forwarded client addresses, so they are not a robust anti-abuse boundary. The public demo is not a hardened production service.
 - Native Cloud Run lifecycle cleanup is asynchronous; a two-hour session expiry is not a promise of immediate physical deletion.
 
 This review finds and fixes specific defects; passing tests does not establish the absence of other defects.
 
-The corrections are published on GitHub and deployed as Cloud Run revision `massachusetts-trip-planner-00003-5dc`. Public HTTP checks verified the updated privacy page and frontend. Browser verification confirmed an invalid selected breakfast clears the old pass badge and itinerary. GitHub Actions passed on the audited code commit.
+The evaluated source, final report and documentation changes remain local and have not yet been pushed or deployed. The public Cloud Run service is separate from this source verification.

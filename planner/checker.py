@@ -18,7 +18,7 @@ from typing import Optional
 from .data import address_city
 from .geo import haversine_km
 from .hours import is_open, parse_day_hours
-from .interests import visit_minutes, meal_options, interests_for
+from .interests import visit_minutes, food_options, interests_for
 from .planner import estimate_cost, travel_lookup
 
 
@@ -55,13 +55,12 @@ def check_itinerary(itin, catalog, router=None):
             out.append(Violation(i, "radius", "Stop is outside the search radius"))
         if b.rating < req.min_rating or b.n_reviews < req.min_reviews:
             out.append(Violation(i, "quality", "Stop fails the dataset quality threshold"))
-        if s.interest == "food" and not s.meal:
-            out.append(Violation(i, "meal_time", "Food stop has no meal type"))
-        if s.interest == "food" and s.meal:
-            valid = any(name == s.meal and opening <= s.start_min and s.end_min <= closing for name, opening, closing in meal_options(b, used_meals))
+        if s.interest == "food":
+            valid = any(name == s.meal and opening <= s.start_min and s.end_min <= closing for name, opening, closing in food_options(b, used_meals))
             if not valid:
-                out.append(Violation(i, "meal_time", "Meal type, time or repetition is invalid"))
-            used_meals.add(s.meal)
+                out.append(Violation(i, "meal_time", "Meal/snack category, time or repetition is invalid"))
+            if s.meal:
+                used_meals.add(s.meal)
         if b.gmap_id in seen:
             out.append(Violation(i, "duplicate", f"{b.name!r} is visited twice"))
         seen.add(b.gmap_id)

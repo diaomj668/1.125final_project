@@ -1,0 +1,16 @@
+{
+  "A": {
+    "feasibility": 2,
+    "usefulness": 3,
+    "evidence": "Estimated cost is $36 (3 stops at $12 each), within the $40 budget. Labelled-meal end-time conflict: none on the end side. Gourmet Dumpling House Lunch runs 10:55–11:55, which ends inside the 11:30–14:30 window, but it starts at 10:55, before the window opens, so the meal does not fit entirely in its window. That visit also starts before the recorded 11AM opening, so it fails the opening-hours rule. Primark (10:02–10:47, hours 10AM–8PM) and Mike's Pastry (12:00–13:00, hours 8AM–10PM) fit their hours. Drive times of about 2 and 5 min look consistent with the stated formula. Distance is under 20 km and there are 3 stops.",
+    "uncertainty": "Tuesday-specific hours are assumed from the single daily string. Distances were estimated by hand, not run through a checker."
+  },
+  "B": {
+    "feasibility": 4,
+    "usefulness": 4,
+    "evidence": "Estimated cost is $39: Primark $12, CambridgeSide $15 (missing tier defaults to $15), Gourmet Dumpling House $12. That is within $40, leaving $1. Labelled-meal end-time conflict: none. Lunch 11:53–12:53 lies inside 11:30–14:30. Hours are met: Primark 10AM–8PM, CambridgeSide 11AM–7PM (11:00–11:45), Gourmet Dumpling House 11AM–9:30PM. Hand-estimated drives are about 7 min Primark to CambridgeSide (arrive 10:54, start 11:00) and about 8 min CambridgeSide to Gourmet Dumpling House (11:45+8=11:53). Both fit. All stops are within 20 km, with 3 stops. Pacing: two shopping stops plus one food stop match both interests. The plan ends at 12:53, leaving the afternoon and evening unused, and the notes are brief and honest.",
+    "uncertainty": "Tuesday-specific hours are unverified. Drive times were hand-calculated. The 8-minute leg is very tight against its estimate. CambridgeSide's price is a default, not a recorded price."
+  },
+  "preferred_usefulness": "B",
+  "comparison": "B fits all hard constraints on the supplied evidence. A schedules lunch before the Lunch window opens and before the restaurant's recorded opening time, and its notes are contradictory about T.J. Maxx and the $48 total. B's day ends early, but it is the plan that can actually be used."
+}

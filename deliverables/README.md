@@ -1,12 +1,11 @@
 # Final deliverables
 
-- `review-grounded.zip`: priority independent-review bundle, 20 anonymous pairs with equal catalog access.
-- `review-plain.zip`: 20 request-only pairs. Claude declined to invent plans without records; this is a different information condition.
-- `PRESENTATION_NOTES.md`: English speaking outline for the seven-slide final presentation saved in the owner's Spaces library.
-- `../evaluation/final_report.md`: actual automated comparison findings, limitations and usage.
+- `../evaluation/final_report.md`: the single final evaluation report.
+- `../evaluation/final/`: retained inputs, itineraries, Claude responses, actual AI judgments, source/data hashes and score arithmetic.
+- `review-final.zip`: twenty anonymous shared-catalog pairs, a local HTML rating form and blank human score sheet.
+- `PRESENTATION_NOTES.md`: timed English narration for the seven-slide presentation in Spaces.
+- `../FINAL_DEMO.md`: recording workflow and reproducible fallback.
 
-Each reviewer ZIP includes `index.html`, anonymous Markdown packets and an empty score sheet. Open the HTML locally, enter a reviewer alias, rate feasibility and usefulness, add evidence, then download CSV before closing. It sends nothing to a server and does not preserve unsaved edits after closing.
+AI ratings are not human ratings. Human completed pairs remain zero. Give reviewers only the anonymous bundle, not the identity key or named/AI-rated outputs. The identity key stays private and is ignored by Git. Return real exported CSVs for import; no human scores are prefilled.
 
-Give reviewers only the anonymous bundle and rating protocol, not the named system outputs or private identity key. Human ratings are still pending and must come from independent people. The private A/B keys remain on the project owner's computer and are ignored by Git.
-
-Return actual CSVs to the owner, then import them using scripts/import_scores.py and regenerate summaries as documented in evaluation/PROTOCOL.md. No scores are prefilled.
+The evaluated local source and report have not yet been pushed or deployed. The final video and course submission still require completion.
