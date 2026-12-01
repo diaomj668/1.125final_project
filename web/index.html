@@ -122,6 +122,10 @@
   .stop-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
   .time { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); }
   .stop-name { font-weight: 700; font-size: 16px; margin: 2px 0; }
+  .chip { display: inline-block; font-size: 12px; padding: 3px 8px; margin: 2px 4px 2px 0; border-radius: 6px; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .chip b { text-transform: uppercase; font-size: 10px; letter-spacing: .06em; margin-right: 4px; }
+  .chip.verified b { color: var(--ok); } .chip.estimated b { color: var(--muted); } .chip.unknown b { color: var(--bad); }
+  .legend { font-size: 13px; color: var(--muted); margin: 8px 0; }
   .tag { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: 3px 8px; border-radius: 6px;
          background: var(--accent-soft); color: var(--accent); font-weight: 700; }
   .meta { font-size: 13px; color: var(--muted); display: grid; gap: 3px; margin-top: 4px; }
@@ -150,6 +154,7 @@
     <p class="eyebrow">Trip planner · Massachusetts</p>
     <h1>Tell it what you want, get a checked plan</h1>
     <p>Describe your trip in the chat, or fill in the fields. Every stop is checked against recorded hours, travel estimates and estimated place costs.</p>
+    <p class="legend"><b>Verified</b> = matches the 2021 record only · <b>Estimated</b> = calculated from an assumption · <b>Unknown</b> = not in the data.</p>
   </div>
 </header>
 
@@ -644,6 +649,20 @@
       (r.search_notes || []).map(function (note) { return '<p>' + esc(note) + '</p>'; }).join('') +
       (r.removed_places && r.removed_places.length ? '<p><b>Other original stops not retained:</b> ' + esc(r.removed_places.join(', ')) + '. Revised estimated place cost: $' + esc(r.revised_cost) + '. The remaining day was rebuilt under the original budget, hours and deadline. This bounded search does not prove a longer plan is impossible.</p>' : '') + '</section>';
   }
+  // Labels for each stop: Verified = matches the 2021 record only; Estimated = computed assumption; Unknown = not in the data.
+  function statusChips(s) {
+    var chips = [];
+    var hoursText = s.hours ? 'recorded 2021 hours checked for this visit' : 'no recorded hours';
+    chips.push(s.hours ? ['verified', 'Verified', hoursText] : ['unknown', 'Unknown', hoursText]);
+    var src = s.travel_source || '';
+    var travelText = src === 'google' ? 'Google Routes time, no live traffic' : src === 'road' ? 'road time (OSRM), no live traffic' : src === 'demo-estimate' ? 'synthetic demo distance' : src === 'walking-estimate' ? 'distance-based, not a walking route' : 'straight-line distance estimate';
+    chips.push(['estimated', 'Estimated', 'travel: ' + travelText]);
+    var noPrice = /no price recorded/i.test(s.cost_source || '');
+    chips.push(noPrice ? ['unknown', 'Unknown', 'price not recorded; $' + s.cost + ' default assumed'] : ['estimated', 'Estimated', 'cost from price tier, not a current quote']);
+    chips.push(['unknown', 'Unknown', 'today\'s closures, events and current hours']);
+    return '<div class="status-row">' + chips.map(function (c) { return '<span class="chip ' + c[0] + '"><b>' + c[1] + '</b>' + esc(c[2]) + '</span>'; }).join('') + '</div>';
+  }
+
   function render(data) {
     activePlan = data;
     showRecovery(data);
@@ -701,7 +720,7 @@
           "<div>★ " + s.rating + " · " + s.reviews + " reviews · Recorded hours (2021): " + esc(s.hours) + "</div>" +
           '<div><a href="' + esc(s.url) + '" target="_blank" rel="noopener">Google Maps record →</a></div></div>' +
           '<div class="hint">From ' + from + ': ' + esc(sourceLabel) + (data.travel_mode === 'driving' ? ' · includes ' + data.parking_buffer_min + ' min buffer' : '') + ' · <a target="_blank" rel="noopener" href="' + esc(routeLink) + '">Check route in Google Maps</a></div>' +
-          '<div class="stats"><div class="stat"><small>' + esc(cap(data.travel_mode)) + '</small><b>' + travel + '</b></div>' +
+          statusChips(s) + '<div class="stats"><div class="stat"><small>' + esc(cap(data.travel_mode)) + '</small><b>' + travel + '</b></div>' +
           '<div class="stat"><small>Est. place cost</small><b>$' + s.cost + '</b></div>' +
           '<div class="stat"><small>Visit</small><b>' + (s.end_min - s.start_min) + ' min</b></div></div>' +
           (s.waiting_min > 0 ? '<p class="hint"><strong>Wait ' + esc(s.waiting_min) + ' min.</strong> ' + esc(s.waiting_reason) + '</p>' : '') +
