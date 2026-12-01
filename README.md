@@ -53,6 +53,8 @@ Usefulness preferences: **Planner 2, Claude 17, ties 1**. Planner has the higher
 
 [Read the final report](evaluation/final_report.md), [inspect the retained evidence](evaluation/final/README.md), or [use the anonymous reviewer bundle](deliverables/README.md). The code has 94 passing offline tests and 9/9 saved synthetic disruption cases. Synthetic tests demonstrate specific behaviors, not real-world success rates.
 
+Four real-catalog hard cases (in [hard_cases.md](evaluation/hard_cases.md)) use the saved metadata with straight-line travel estimates: a real closure replan that drops a reported-closed lunch venue and rebuilds from checked alternatives, and three rejections (impossible $3 budget, breakfast after the window, a sparse 5 km nightlife area). The budget rejection reports the missing lunch it causes, not the budget itself.
+
 ## Install and run
 
 Use Python 3.10 or newer; runtime Python code uses only the standard library. Docker uses Python 3.12.
@@ -97,6 +99,7 @@ See [Docker/local setup](DEPLOYMENT.md) and [Cloud Run deployment](deploy/CLOUD_
 
 ```bash
 python3 -m unittest discover -s tests -v
+python3 scripts/hard_cases.py   # needs data/raw; writes evaluation/hard_cases.json
 python3 scripts/evaluate_recovery.py --out /tmp/recovery.json
 ```
 
