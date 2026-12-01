@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import statistics
 import sys
 
@@ -40,9 +41,35 @@ def current_metrics(folder):
         waiting_min=wait,visit_min=active,estimated_cost=sum(s['cost'] for s in plan['stops']))
 
 
+def systems_for_case(case_dir, judge_input):
+    """Recover completed AI labels from public outputs; never read the human review key."""
+    try:
+        content = judge_input['messages'][0]['content']
+    except (KeyError, IndexError, TypeError) as exc:
+        raise ValueError('Judge packet has no anonymous itinerary content') from exc
+    if not isinstance(content, str):
+        raise ValueError('Judge packet itinerary content must be text')
+    packet = content.split('\nHistorical catalog evidence (', 1)[0]
+    parts = re.split(r'\n## ([AB])\n\n', packet)
+    if len(parts) != 5 or parts[1] != 'A' or parts[3] != 'B':
+        raise ValueError('Judge packet must contain exactly one A and one B itinerary')
+    named = {
+        'planner': compare.display(json.loads((case_dir/'planner.json').read_text())).strip(),
+        'baseline': compare.display(compare.parse_output(json.loads((case_dir/'baseline.json').read_text()))).strip(),
+    }
+    mapping = {}
+    for index in (1, 3):
+        matches = [system for system, text in named.items() if text == parts[index+1].strip()]
+        if len(matches) != 1:
+            raise ValueError(f'Cannot resolve case {case_dir.name} option {parts[index]}: expected one exact public output match, found {len(matches)}')
+        mapping[parts[index]] = matches[0]
+    if set(mapping.values()) != {'planner', 'baseline'}:
+        raise ValueError('Judge packet does not contain both systems')
+    return mapping
+
+
 def summarize(args):
     run,judge=args.out/'benchmark',args.out/'ai_review'
-    mapping=json.loads((run/'review_key_private.json').read_text())
     manifest_path=args.out/'manifest.json'
     manifest=json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
     frozen=json.loads((judge/'manifest.json').read_text())
@@ -53,6 +80,7 @@ def summarize(args):
         saved=json.loads((folder/'response.json').read_text())
         if saved['input_sha256']!=digest(folder/'input.json') or digest(folder/'input.json')!=expected[folder.name]:
             raise ValueError('Judge input hash mismatch')
+        mapping=systems_for_case(run/folder.name,json.loads((folder/'input.json').read_text()))
         rating=json.loads((folder/'rating.json').read_text());raw=saved['response']
         text='\n'.join(c['text'] for c in raw.get('content',[]) if c['type']=='text').strip()
         if text.startswith('```'):text=text.split('\n',1)[1].rsplit('```',1)[0].strip()
@@ -69,8 +97,8 @@ def summarize(args):
         for label in ['A','B']:
             for field in ['feasibility','usefulness']:
                 if type(rating[label][field]) is not int or not 1<=rating[label][field]<=5:raise ValueError('Invalid score')
-            rows.append(dict(case=folder.name,system=mapping[folder.name][label],**rating[label]))
-        preferred=rating['preferred_usefulness'];wins['tie' if preferred=='tie' else mapping[folder.name][preferred]]+=1
+            rows.append(dict(case=folder.name,system=mapping[label],**rating[label]))
+        preferred=rating['preferred_usefulness'];wins['tie' if preferred=='tie' else mapping[preferred]]+=1
     totals={s:{k:sum(r[k] for r in rows if r['system']==s) for k in ['feasibility','usefulness']} for s in ['planner','baseline']}
     means={s:{k:statistics.mean(r[k] for r in rows if r['system']==s) if rows else None for k in ['feasibility','usefulness']} for s in ['planner','baseline']}
     checks_path=run/'summary.json'
@@ -137,7 +165,7 @@ def summarize(args):
         'Therefore these counts cannot by themselves establish an architectural advantage or independent correctness.','',
         'Required Breakfast/Lunch/Dinner remain explicit obligations. An unlabelled snack must have a supported primary bakery/cafe category, fit 10:00–17:30 and last the standard 60 minutes; it never satisfies a required meal. '
         'Time limits, recorded hours, budget, venue identity, duplicates and endpoint reachability are still checked.','',
-        'The combined codebase has 97 passing offline regression and saved-evidence tests and 9/9 saved synthetic disruption scenarios. '
+        'The combined codebase has 102 passing offline regression and saved-evidence tests and 9/9 saved synthetic disruption scenarios. '
         'The fault cases exercise closure recovery, late starts, impossible budgets or meal timing, unreachable routes, service errors and rejecting/rebuilding a stale draft. '
         'Synthetic scenarios are reproducible behavior evidence, not real-world success-rate estimates.','',
         'Four additional [real-catalog hard cases](hard_cases.md) use the historical metadata with offline travel estimates: one simulated reported-closure replan, an impossible-budget rejection, a breakfast-window conflict and a sparse-area no-plan result. These are controlled disruptions, not observed live closures or additional AI comparison pairs.','',
@@ -157,7 +185,10 @@ def summarize(args):
         '- The twenty paired requests do not directly evaluate interactive closure recovery or explicit required-dinner stress cases; the separate synthetic tests exercise those paths.',
         '- The evaluated source is identified by hashes. Hosted revision, pinned image and separate public smoke checks are recorded in [deployment evidence](deployment.json); the offline AI benchmark does not evaluate live routing.','',
         '## Reproduce and inspect','',
-        'Recompute this report and its arithmetic from retained raw responses, without API calls:','',
+        'Recompute this report and its arithmetic from the public checkout, without API calls, credentials or the original metadata download. '
+        'A/B identities are recovered by exact matching of the frozen anonymous itinerary text to the published named Planner and Claude outputs. '
+        'Missing, altered or ambiguous matches are rejected; the private human-review key is not used. '
+        'This identifies completed AI evidence after judging, without changing the original anonymous inputs or judgments.','',
         '```bash','python3 scripts/final_evaluation.py summarize','python3 -m unittest discover -s tests -v','```','',
         '- [Retained summary](final/summary.json) and [AI-only score CSV](final/scores_AI_ONLY.csv).',
         '- [Frozen manifest](final/manifest.json), [evidence hashes](final/evidence_hashes.json) and [case records](final/benchmark/).',

@@ -1,5 +1,7 @@
 # Final demonstration guide
 
+[Recorded demonstration (3:26)](https://www.youtube.com/watch?v=1ET_marv_z4). The guide below is a suggested seven-part rehearsal structure, not a transcript of that recording. The recording already shows the app and a simulated closure replan; a Next steps segment and clearer code-page layout remain suggested revisions.
+
 The presentation has seven parts: Introduction 10 seconds, Pitch 30 seconds, Technology 30 seconds, Code 60 seconds, Demo 60 seconds, Risks 30 seconds and Next steps 30 seconds. Total: approximately 4 minutes 10 seconds. The timed narration is in deliverables/PRESENTATION_NOTES.md.
 
 ## Reproducible fallback
@@ -44,4 +46,4 @@ For a code walkthrough, show planner/agent.py, planner/checker.py and planner/re
 
 Use evaluation/final_report.md for the final study and evaluation/final/ for its raw evidence. The same-model AI judge is distinct from the project checker and from independent human review. Synthetic fault evidence remains in evaluation/recovery.md. The anonymous human bundle is deliverables/review-final.zip and contains blank scores.
 
-The seven-slide Spaces deck is Massachusetts Trip Planner — Final Demonstration. Export it from its viewer if a PDF/PPTX is needed. Verify the final video and repository links are accessible before course submission.
+The presentation notes are a rehearsal resource for refining the linked recording. Provide a separate slide export only if the chosen course submission format requires it. Verify the video and repository links are accessible before course submission.

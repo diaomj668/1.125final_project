@@ -16,7 +16,7 @@ For an external dataset directory, set `PLANNER_DATA_DIR` to that directory befo
 
 ## Update the existing demo
 
-The deployment helper reuses an explicitly named existing planner container's service settings in memory, builds this checkout, updates the running services and verifies the new public page. It refreshes the README URL and writes a non-secret deployment receipt.
+The deployment helper reuses an explicitly named existing planner container's service settings in memory, builds this checkout, updates the running services and verifies the new public page. It refreshes an existing temporary-tunnel README URL and writes a non-secret receipt to `evaluation/local_deployment.json`. The primary Cloud Run record at `evaluation/deployment.json` is preserved.
 
 ```bash
 python3 scripts/deploy_local.py --data ../data/raw --reuse-container mit125-trip-planner-planner-1

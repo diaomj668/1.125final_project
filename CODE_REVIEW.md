@@ -4,6 +4,9 @@ Scope: planner/checker/recovery, HTTP and cloud state, browser interface, config
 
 ## Corrections
 
+- Public AI report regeneration now derives A/B identities from exact matches between frozen anonymous text and the published named outputs, without reading or publishing the private human-review key. Changed or ambiguous source matches are rejected.
+- Local temporary-tunnel deployment writes its own receipt and preserves the Cloud Run deployment evidence.
+
 - Local Google-key helpers now preserve the existing Compose project and external metadata mount, preserve the other configured keys, and support form-only deployments without a Claude key. They refuse to recreate an unidentified service.
 - CLI inputs reject nonfinite/negative budgets, invalid times or coordinates, reversed day windows and invalid stop/radius limits before loading data or calling services. Interests are deduplicated.
 - A required-meal time conflict clears the previous itinerary and pass badge rather than leaving a stale successful result on screen.
@@ -15,7 +18,7 @@ Scope: planner/checker/recovery, HTTP and cloud state, browser interface, config
 
 ## Verification
 
-97 offline regression and saved-evidence tests pass, including new configuration, CLI and reviewer-evidence regressions. Nine synthetic recovery scenarios and four controlled real-catalog hard cases pass. The real-catalog closures are simulated, not observed live closures. Python compilation and deployment-shell syntax checks pass. Browser validation confirms that an invalid required meal no longer shows the prior pass badge or itinerary. Credential-pattern checks cover tracked text and history without printing secrets.
+102 offline regression and saved-evidence tests pass, including new configuration, CLI and reviewer-evidence regressions. Nine synthetic recovery scenarios and four controlled real-catalog hard cases pass. The real-catalog closures are simulated, not observed live closures. Python compilation and deployment-shell syntax checks pass. Browser validation confirms that an invalid required meal no longer shows the prior pass badge or itinerary. Credential-pattern checks cover tracked text and history without printing secrets.
 
 ## Remaining limits
 

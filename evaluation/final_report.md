@@ -36,7 +36,7 @@ The retained outputs pass the current project checker on Planner **20/20** and C
 
 Required Breakfast/Lunch/Dinner remain explicit obligations. An unlabelled snack must have a supported primary bakery/cafe category, fit 10:00–17:30 and last the standard 60 minutes; it never satisfies a required meal. Time limits, recorded hours, budget, venue identity, duplicates and endpoint reachability are still checked.
 
-The combined codebase has 97 passing offline regression and saved-evidence tests and 9/9 saved synthetic disruption scenarios. The fault cases exercise closure recovery, late starts, impossible budgets or meal timing, unreachable routes, service errors and rejecting/rebuilding a stale draft. Synthetic scenarios are reproducible behavior evidence, not real-world success-rate estimates.
+The combined codebase has 102 passing offline regression and saved-evidence tests and 9/9 saved synthetic disruption scenarios. The fault cases exercise closure recovery, late starts, impossible budgets or meal timing, unreachable routes, service errors and rejecting/rebuilding a stale draft. Synthetic scenarios are reproducible behavior evidence, not real-world success-rate estimates.
 
 Four additional [real-catalog hard cases](hard_cases.md) use the historical metadata with offline travel estimates: one simulated reported-closure replan, an impossible-budget rejection, a breakfast-window conflict and a sparse-area no-plan result. These are controlled disruptions, not observed live closures or additional AI comparison pairs.
 
@@ -57,7 +57,7 @@ Across the retained Planner itineraries there are 64 visits, 1458 minutes of arr
 
 ## Reproduce and inspect
 
-Recompute this report and its arithmetic from retained raw responses, without API calls:
+Recompute this report and its arithmetic from the public checkout, without API calls, credentials or the original metadata download. A/B identities are recovered by exact matching of the frozen anonymous itinerary text to the published named Planner and Claude outputs. Missing, altered or ambiguous matches are rejected; the private human-review key is not used. This identifies completed AI evidence after judging, without changing the original anonymous inputs or judgments.
 
 ```bash
 python3 scripts/final_evaluation.py summarize

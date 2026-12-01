@@ -17,3 +17,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Verify synthetic recovery evidence
         run: python scripts/evaluate_recovery.py --out /tmp/recovery.json
+      - name: Reproduce retained AI report from public evidence
+        run: |
+          python scripts/final_evaluation.py summarize
+          git diff --exit-code -- evaluation/final_report.md evaluation/final/summary.json evaluation/final/scores_AI_ONLY.csv

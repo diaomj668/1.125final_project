@@ -6,6 +6,8 @@ An individual MIT 1.125 Agentic Engineering project for planning Massachusetts t
 
 [Open Massachusetts Trip Planner](https://massachusetts-trip-planner-687668765244.us-east1.run.app/)
 
+[Watch the recorded project demonstration (3:26)](https://www.youtube.com/watch?v=1ET_marv_z4) — project overview, checker/rebuild code, live app interaction, simulated closure recovery and results/limitations.
+
 The demo runs on Google Cloud Run independently of the author's computer. No personal API key or installation is required. A cold start may take longer. Public chat is limited to 20 Claude calls per UTC day; form planning remains available when that allowance is exhausted. The evaluated source is identified by hashes in the final evidence. Cloud Run revision `massachusetts-trip-planner-00005-cf4` serves that runtime source; deployment provenance and public smoke checks are recorded in [deployment evidence](evaluation/deployment.json).
 
 **Data notice:** venues and recorded hours come from September 2021. Costs are assumptions derived from price tiers, not current quotes. Confirm hours, closures and prices before visiting.
@@ -51,7 +53,7 @@ Twenty shared-catalog requests received twenty complete anonymous AI judgments u
 
 Usefulness preferences: **Planner 2, Claude 17, ties 1**. Planner has the higher mean AI feasibility score; Claude has the higher mean usefulness score. These are exploratory model judgments, not human ratings or verified current-world feasibility. The judge shares the baseline model, the requests informed development, and explanation/style may influence ratings. Independent human ratings remain uncollected.
 
-[Read the final report](evaluation/final_report.md), [inspect the retained evidence](evaluation/final/README.md), or [use the anonymous reviewer bundle](deliverables/README.md). The code has 97 passing offline tests and 9/9 saved synthetic disruption cases. Synthetic tests demonstrate specific behaviors, not real-world success rates.
+[Read the final report](evaluation/final_report.md), [inspect the retained evidence](evaluation/final/README.md), or [use the anonymous reviewer bundle](deliverables/README.md). The code has 102 passing offline tests and 9/9 saved synthetic disruption cases. Synthetic tests demonstrate specific behaviors, not real-world success rates.
 
 Four real-catalog hard cases (in [hard_cases.md](evaluation/hard_cases.md)) use the saved metadata with straight-line travel estimates: a simulated closure of a catalog venue that drops the reported-closed lunch stop and rebuilds from checked alternatives, and three rejection cases (impossible $3 budget, breakfast after the window, a sparse 5 km nightlife area). These are controlled disruptions, not observed live closures. The budget rejection reports the missing lunch it causes, not the budget itself.
 
@@ -112,13 +114,13 @@ python3 scripts/hard_cases.py --data data/raw --out /tmp/hard_cases.json
 
 For the retained AI study, inspect the [score CSV](evaluation/final/scores_AI_ONLY.csv), [summary](evaluation/final/summary.json), [raw anonymous judgments](evaluation/final/ai_review/) and [evidence hashes](evaluation/final/evidence_hashes.json). [The protocol](evaluation/PROTOCOL.md) explains inputs, score anchors and limits. Twenty scores per system produce the reported means; the report also shows each case and the score totals.
 
-Maintainer-only report regeneration:
+Recompute the retained AI report from the public checkout:
 
 ```bash
 python3 scripts/final_evaluation.py summarize
 ```
 
-This command verifies saved scores against raw responses and makes no API calls, but requires `evaluation/final/benchmark/review_key_private.json`. That identity mapping is intentionally excluded from Git and anonymous reviewer packets; a fresh public clone cannot run the command without it. It regenerates the report and summary, not new Planner or Claude answers. The application and synthetic checks do not require this private file. This is a reproducibility limitation of the named-score aggregation, separate from running the application.
+This command works without the original metadata file, service credentials or the private human-review key. It verifies frozen input hashes and saved scores against raw model responses, then identifies A/B options by exact matching to the already-published named itinerary outputs. Missing or ambiguous matches fail explicitly. It regenerates the report, summary and AI-only score CSV; it does not generate new itineraries or ratings. The anonymous human-review bundle still excludes identities and AI scores; reviewers should use that bundle without inspecting named outputs or this repository.
 
 A legacy CLI is also available with fewer options than the web app:
 
@@ -167,4 +169,4 @@ External resources include [UCSD McAuley Lab Google Local data](https://mcauleyl
 - Cloud Run uses private two-hour snapshots; local mode uses memory and loses sessions on restart. These are not durable user trip accounts.
 - The HTTP server and abuse controls are demo infrastructure; there is no persistent global Routes spending cap.
 
-See [final demo guide](FINAL_DEMO.md), [requirements status](REQUIREMENTS_AUDIT.md), and [code/content review](CODE_REVIEW.md). Remaining submission work includes independent user feedback, the recorded demonstration and final delivery. The evaluated runtime source is deployed to the public service; the final video and course submission remain pending.
+See [final demo guide](FINAL_DEMO.md), [requirements status](REQUIREMENTS_AUDIT.md), and [code/content review](CODE_REVIEW.md). The recorded demonstration is linked above, and the evaluated runtime source is deployed to the public service. Independent user feedback, any presentation refinements and final course submission remain pending; publication here does not establish course submission.

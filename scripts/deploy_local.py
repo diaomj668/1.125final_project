@@ -54,7 +54,7 @@ def main():
     report = dict(public_url=url, local_url='http://127.0.0.1:8000',
                   source='This checkout, built into Docker image', credentials='Inherited in memory; no secrets saved to this report',
                   temporary_url=True)
-    (ROOT/'evaluation/deployment.json').write_text(json.dumps(report,indent=2)+'\n')
+    (ROOT/'evaluation/local_deployment.json').write_text(json.dumps(report,indent=2)+'\n')
     print('Verified current public demo:',url)
     print('Local demo: http://127.0.0.1:8000')
 

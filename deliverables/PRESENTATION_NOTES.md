@@ -1,4 +1,6 @@
-# Four-minute presentation script
+# Four-minute presentation rehearsal script
+
+[The recorded demonstration (3:26)](https://www.youtube.com/watch?v=1ET_marv_z4) is available. This longer rehearsal script is not its transcript; it includes a Next steps segment to cover the supplied seven-part rubric.
 
 This script accompanies the seven-slide **Massachusetts Trip Planner — Final Demonstration** in Spaces. It follows the supplied seven-part video rubric. The requested segment lengths sum to **4 minutes 10 seconds (250 seconds)**. The narration is approximately 515 words; rehearse with the screen actions included. Recording cues and sources are not spoken.
 
@@ -52,12 +54,12 @@ The catalog is from 2021, and costs are price-tier estimates. Travelers must con
 
 ## 7. Next steps — 3:40–4:10 · 30 seconds
 
-Before submission, I will collect independent anonymous ratings of feasibility and usefulness, and use that feedback to improve pacing and preserve useful stops after disruptions. I will rehearse and record the code walkthrough, the closure recovery and a rejection case. Finally, I will verify the public link and local setup, then package the source, README, resource citations, evaluation evidence and an accessible video link for submission.
+Before submission, I will collect independent anonymous ratings of feasibility and usefulness, and use that feedback to improve pacing and preserve useful stops after disruptions. I will refine the recorded code walkthrough and add the remaining presentation material, including a concise rejection case. Finally, I will verify the public link and local setup, then package the source, README, resource citations, evaluation evidence and an accessible video link for submission.
 
-**Recording cue:** Show slide 7. State future work honestly. Closure recovery, cloud hosting and difficult-case tests already exist; human review and the final recorded video are pending. Finish at approximately 4:10.
+**Recording cue:** Show slide 7. State future work honestly. Closure recovery, cloud hosting, difficult-case tests and the linked recording already exist; independent human review and final course submission remain pending. Finish at approximately 4:10.
 
 **Sources:** https://github.com/onexi/ps06; deliverables/README.md; evaluation/final_report.md
 
 ## Evidence reference for questions
 
-The final retained AI review contains twenty complete anonymous pairs. Planner feasibility/usefulness means are 4.80/3.30 and Claude 4.35/3.85 (/5); usefulness preferences are 2 Planner, 17 Claude, 1 tie. Score totals are 96/66 and 87/77, divided by twenty. The same-model judge, development-set design, specific meal-boundary example and style differences limit interpretation. Human completed pairs remain zero. Current project-checker diagnostics are 20/20 Planner and 12/20 Claude, with internal-policy and shared-helper caveats; they do not establish architectural superiority. The code has 94 passing offline tests and 9/9 synthetic fault cases, which do not establish live reliability. Sources: evaluation/final_report.md and evaluation/final/.
+The final retained AI review contains twenty complete anonymous pairs. Planner feasibility/usefulness means are 4.80/3.30 and Claude 4.35/3.85 (/5); usefulness preferences are 2 Planner, 17 Claude, 1 tie. Score totals are 96/66 and 87/77, divided by twenty. The same-model judge, development-set design, specific meal-boundary example and style differences limit interpretation. Human completed pairs remain zero. Current project-checker diagnostics are 20/20 Planner and 12/20 Claude, with internal-policy and shared-helper caveats; they do not establish architectural superiority. The code has 102 passing offline tests and 9/9 synthetic fault cases, which do not establish live reliability. Sources: evaluation/final_report.md and evaluation/final/.

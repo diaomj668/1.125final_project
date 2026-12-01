@@ -10,7 +10,7 @@ Routing uses the disclosed offline driving estimate, distance ×1.3 at 25 km/h r
 
 ## Anonymous review
 
-A/B assignment is deterministic and private. The judge sees anonymous itineraries, the full disclosed request and the full historical shortlist. Identity mapping and checker verdicts are withheld. One claude-sonnet-5-5 call rates both options per case. The judge shares the baseline model and is not a human reviewer.
+A/B assignment was deterministic and withheld from the judge during collection. The judge sees anonymous itineraries, the full disclosed request and the full historical shortlist. Identity mapping and checker verdicts are withheld. One claude-sonnet-5-5 call rates both options per case. The judge shares the baseline model and is not a human reviewer.
 
 Feasibility anchors: 1 major demonstrated failure/unusable; 2 multiple material issues; 3 plausible with material uncertainty/corrections; 4 mostly supported with small caveats; 5 supplied evidence supports the disclosed constraints. Usefulness anchors: 1 does not serve the request; 2 major changes; 3 usable with several changes; 4 useful with minor changes; 5 strong match.
 
@@ -18,13 +18,13 @@ The prompt separates feasibility from optional-stop count and pacing. A maximum 
 
 ## Verification and calculation
 
-The final report generator checks each input hash, verifies saved scores against raw responses, maps A/B labels to systems and calculates means and pairwise preferences. Means use twenty ratings per system. Preference counts are direct model choices and need not be inferred from rounded numeric scores.
+The final report generator checks each input hash, verifies saved scores against raw responses, and recovers A/B identities by exact matching to the published named itinerary outputs before calculating means and pairwise preferences. Missing, changed or ambiguous matches fail explicitly. Means use twenty ratings per system. Preference counts are direct model choices and need not be inferred from rounded numeric scores.
 
 ```bash
 python3 scripts/final_evaluation.py summarize
 ```
 
-This command makes no API calls. Inputs/responses/ratings remain unchanged; summary.json, scores_AI_ONLY.csv and final_report.md are regenerated. `evidence_hashes.json` records the retained evidence files. The private A/B key is ignored by Git.
+This command works from a public checkout without API calls, service credentials, the original metadata download or a private identity key. Inputs/responses/ratings remain unchanged; summary.json, scores_AI_ONLY.csv and final_report.md are regenerated. `evidence_hashes.json` records the retained evidence files. The private human-review key remains ignored by Git and is used only for importing later human ratings. Independent reviewers should receive only the anonymous bundle and should not inspect this repository, named outputs or AI ratings before scoring.
 
 ## Independent human review
 

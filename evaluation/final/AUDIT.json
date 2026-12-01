@@ -1,5 +1,5 @@
 {
-  "verified_utc": "2026-12-01T21:03:57.772026+00:00",
+  "verified_utc": "2026-12-01T22:27:32.643980+00:00",
   "completion": "COMPLETE",
   "completed_pairs": 20,
   "raw_response_rating_matches": 20,
@@ -33,7 +33,9 @@
   "human_completed_pairs": 0,
   "human_form_rows_blank": 40,
   "planner_source_hashes_match": true,
-  "tests_passed": 97,
-  "aggregation_script_sha256": "c6815a775967c1d78eadaa135c64610cab04927b41e27dcbce5de0829d48f1e7",
-  "controlled_real_catalog_hard_cases_passed": 4
+  "tests_passed": 102,
+  "aggregation_script_sha256": "b8d474aca4e60b3eda2c717ac8dde14aeb8eb0d3db270f833a1c10e43487ac87",
+  "controlled_real_catalog_hard_cases_passed": 4,
+  "public_checkout_report_reproduction_supported": true,
+  "identity_resolution": "Exact frozen anonymous-text matches against published named itinerary outputs; no private key"
 }

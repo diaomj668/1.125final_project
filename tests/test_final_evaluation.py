@@ -9,25 +9,32 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from scripts.final_evaluation import summarize, collect_frozen
+from scripts.final_evaluation import summarize, collect_frozen, systems_for_case
+from scripts import compare
 
 
-class PacingReviewTests(unittest.TestCase):
+class FinalEvaluationTests(unittest.TestCase):
     def fixture(self, root):
         run, judge = root/'benchmark', root/'ai_review'
         run.mkdir(); judge.mkdir()
         mapping = {'01':{'A':'planner','B':'baseline'}, '02':{'A':'baseline','B':'planner'}}
-        (run/'review_key_private.json').write_text(json.dumps(mapping))
         (run/'summary.json').write_text(json.dumps({'cases':[
             {'planner_check':{'passes':True},'baseline':{'passes':i==0}} for i in range(2)]}))
         inputs=[]
         for case, scores in [('01', {'A':(5,3),'B':(4,4)}), ('02', {'A':(3,5),'B':(4,2)})]:
             p=run/case; p.mkdir()
-            metric=dict(stops=2,travel_min=10,waiting_min=20,visit_min=120)
-            (p/'pacing_metrics.json').write_text(json.dumps({'original':metric,'revised':metric}))
+            planner={'stops':[{'name':'Planner fixture '+case,'start':'10:00','end':'11:00','cost':15}]}
+            baseline={'stops':[{'name':'Baseline fixture '+case,'start':'10:00','end':'11:00','cost':12}]}
+            (p/'planner.json').write_text(json.dumps(planner))
+            (p/'baseline.json').write_text(json.dumps({'text':json.dumps(baseline)}))
+            named={'planner':compare.display(planner),'baseline':compare.display(baseline)}
+            packet='# Case '+case+'\n\nSynthetic request\n\n'
+            for label in ('A','B'):
+                packet+='## '+label+'\n\n'+named[mapping[case][label]]+'\n\n'
+            packet+='Historical catalog evidence (synthetic fixture):\n[]'
             p=judge/case; p.mkdir()
-            (p/'input.json').write_text('{}')
-            digest=hashlib.sha256(b'{}').hexdigest(); inputs.append(dict(case=case,sha256=digest))
+            (p/'input.json').write_text(json.dumps({'messages':[{'role':'user','content':packet}]}))
+            digest=hashlib.sha256((p/'input.json').read_bytes()).hexdigest(); inputs.append(dict(case=case,sha256=digest))
             rating={label:dict(feasibility=f,usefulness=u,evidence='Synthetic fixture',uncertainty='Test only')
                 for label,(f,u) in scores.items()}
             rating.update(preferred_usefulness='A',comparison='Synthetic fixture')
@@ -67,6 +74,36 @@ class PacingReviewTests(unittest.TestCase):
             path.write_text(json.dumps(rating))
             with self.assertRaisesRegex(ValueError,'scores differ'):
                 summarize(SimpleNamespace(out=root,report_path=root/"REPORT.md"))
+
+    def test_private_review_key_cannot_change_public_score_assignment(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);self.fixture(root)
+            (root/'benchmark/review_key_private.json').write_text('Invalid and deliberately unused')
+            with contextlib.redirect_stdout(io.StringIO()):
+                summarize(SimpleNamespace(out=root,report_path=root/'REPORT.md'))
+            self.assertEqual(json.loads((root/'summary.json').read_text())['means']['planner']['feasibility'],4.5)
+
+    def test_changed_named_itinerary_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);self.fixture(root)
+            (root/'benchmark/01/planner.json').write_text(json.dumps({'stops':[]}))
+            with self.assertRaisesRegex(ValueError,'exact public output match'):
+                summarize(SimpleNamespace(out=root,report_path=root/'REPORT.md'))
+
+    def test_identical_outputs_are_rejected_as_ambiguous(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);self.fixture(root);case=root/'benchmark/01'
+            planner=json.loads((case/'planner.json').read_text())
+            (case/'baseline.json').write_text(json.dumps({'text':json.dumps(planner)}))
+            packet={'messages':[{'content':'# Case\n\n## A\n\n'+compare.display(planner)+'\n\n## B\n\n'+compare.display(planner)}]}
+            with self.assertRaisesRegex(ValueError,'found 2'):
+                systems_for_case(case,packet)
+
+    def test_missing_variant_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);self.fixture(root)
+            with self.assertRaisesRegex(ValueError,'exactly one A and one B'):
+                systems_for_case(root/'benchmark/01',{'messages':[{'content':'## A\n\nOnly one option'}]})
 
 
 class BoundedCollectionTests(unittest.TestCase):
