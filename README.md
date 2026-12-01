@@ -4,7 +4,7 @@
 
 [Open Massachusetts Trip Planner](https://massachusetts-trip-planner-687668765244.us-east1.run.app/)
 
-The demo runs on Google Cloud Run independently of the author's computer. No personal API key or installation is required. A cold start may take longer. Public chat is limited to 20 Claude calls per UTC day; form planning remains available when that allowance is exhausted. The evaluated local source is identified by hashes in the final evidence; publishing that source to the hosted service is a separate deployment step.
+The demo runs on Google Cloud Run independently of the author's computer. No personal API key or installation is required. A cold start may take longer. Public chat is limited to 20 Claude calls per UTC day; form planning remains available when that allowance is exhausted. The evaluated source is identified by hashes in the final evidence. Cloud Run revision `massachusetts-trip-planner-00004-w5q` serves that runtime source; deployment provenance and public smoke checks are recorded in [deployment evidence](evaluation/deployment.json).
 
 An individual MIT 1.125 Agentic Engineering project. Claude translates a natural-language request into structured parameters. Python selects catalog venues, checks the proposed itinerary and can rebuild the remaining day after a user-reported disruption.
 
@@ -111,4 +111,4 @@ External resources include [UCSD McAuley Lab Google Local data](https://mcauleyl
 - Cloud Run uses private two-hour snapshots; local mode uses memory and loses sessions on restart. These are not durable user trip accounts.
 - The HTTP server and abuse controls are demo infrastructure; there is no persistent global Routes spending cap.
 
-See [final demo guide](FINAL_DEMO.md), [requirements status](REQUIREMENTS_AUDIT.md), and [code/content review](CODE_REVIEW.md). Remaining submission work includes independent user feedback, the recorded demonstration and final delivery. The evaluated local source has not yet been deployed to the public service.
+See [final demo guide](FINAL_DEMO.md), [requirements status](REQUIREMENTS_AUDIT.md), and [code/content review](CODE_REVIEW.md). Remaining submission work includes independent user feedback, the recorded demonstration and final delivery. The evaluated runtime source is deployed to the public service; the final video and course submission remain pending.

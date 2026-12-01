@@ -28,4 +28,4 @@ Scope: planner/checker/recovery, HTTP and cloud state, browser interface, config
 
 This review finds and fixes specific defects; passing tests does not establish the absence of other defects.
 
-The evaluated source, final report and documentation changes remain local and have not yet been pushed or deployed. The public Cloud Run service is separate from this source verification.
+The evaluated source and final report are published on GitHub. Cloud Run revision `massachusetts-trip-planner-00004-w5q` serves the runtime source from commit `d5d70f7`; the pinned image and public verification are recorded in evaluation/deployment.json. Public planning and simulated closure recovery passed smoke checks; these checks do not establish real-world venue availability.

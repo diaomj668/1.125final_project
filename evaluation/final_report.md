@@ -51,7 +51,7 @@ Across the retained Planner itineraries there are 64 visits, 1458 minutes of arr
 - The judging prompt contains a specific breakfast-boundary example. This is exploratory assessment rather than an untouched judge-validation study.
 - No independent human ratings have been collected. AI feasibility does not verify current hours, closures, quoted prices, pedestrian safety or transit service.
 - The twenty paired requests do not directly evaluate interactive closure recovery or explicit required-dinner stress cases; the separate synthetic tests exercise those paths.
-- The evaluated source is identified by hashes. The public demo must be synchronized separately before presenting it as this evaluated version.
+- The evaluated source is identified by hashes. Hosted revision, pinned image and separate public smoke checks are recorded in [deployment evidence](deployment.json); the offline AI benchmark does not evaluate live routing.
 
 ## Reproduce and inspect
 

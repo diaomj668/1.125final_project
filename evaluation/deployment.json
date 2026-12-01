@@ -4,8 +4,8 @@
   "project": "ma-trip-planner-md-2026",
   "region": "us-east1",
   "service": "massachusetts-trip-planner",
-  "revision": "massachusetts-trip-planner-00003-5dc",
-  "image_digest": "sha256:291951c65027dcc6d1a44ee22880dd7c2eb9c36bc79e2e26cc0901143410ead7",
+  "revision": "massachusetts-trip-planner-00004-w5q",
+  "image_digest": "sha256:3b7e930632d9e662bae1ee86a156e037fe5546edf8254452f538c180e3770fa9",
   "temporary_url": false,
   "runtime_identity": "planner-runtime@ma-trip-planner-md-2026.iam.gserviceaccount.com",
   "secrets": "Secret Manager; dedicated runtime accessor on three named secrets",
@@ -18,13 +18,27 @@
     "chat_daily_cap": 20
   },
   "verified": [
-    "Managed image readiness HTTP 200, 87554 businesses loaded",
-    "Public homepage HTTP 200",
-    "Browser Claude request filled form including required lunch",
-    "Cloud plan saved; closure replan preserved two completed visits and $40 spent",
-    "Meal time guidance and impossible-selection feedback verified in browser",
-    "Border Cafe closure: 4 checked stops, $67; retained Harvard Yard; recovery snapshot loaded across deployment",
-    "Audit: live privacy disclosure and escaped tooltips verified; invalid required meal clears stale success/result"
+    "Cloud Build succeeded; deployed image pinned by digest",
+    "Public homepage, terms and privacy pages match evaluated source byte for byte",
+    "Public map configuration responds without exposing backend credentials",
+    "Public walking plan includes required lunch and passes dataset checks",
+    "User-reported restaurant closure rebuilds a checked four-stop itinerary",
+    "Completed first visit and its $15 estimated spending retained; revised total $80 within $120 place budget"
   ],
-  "map": "OpenStreetMap catalog fallback; Google Routes calculations and external directions links remain available"
+  "map": "OpenStreetMap catalog fallback; Google Routes calculations and external directions links remain available",
+  "source_commit": "d5d70f7de3094eae4a79b6a39c21597350d8d352",
+  "build_id": "d85e2b43-d109-4824-8240-1f31690b7e05",
+  "verified_utc": "2026-12-01T03:03:54.309626+00:00",
+  "traffic_percent": 100,
+  "smoke_check": {
+    "homepage_sha256": "4f44a04c79536e8f1b97f04dac37efc953f0d531036d56f287ce7b165d5ba7cc",
+    "source_commit": "d5d70f7de3094eae4a79b6a39c21597350d8d352",
+    "public_home_and_policies_match": true,
+    "plan_checked": true,
+    "required_lunch_present": true,
+    "estimated_budget_retained": true,
+    "closure_replanned": true,
+    "completed_visit_and_spending_retained": true,
+    "google_routes": true
+  }
 }

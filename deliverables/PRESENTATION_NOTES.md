@@ -38,7 +38,7 @@ The key control loop is plan_with_checks in planner slash agent dot py. It build
 
 Here is the application running the evaluated source. I request a Saturday walking trip from Harvard Square to Fenway Park, with a seventy-dollar place budget and required lunch. I build the plan and inspect the stops, map, source records and estimates. Then I mark visits completed and report a future stop as closed. This is a simulated user report, not a verified closure. The panel shows the original route, the checker finding and the revised route. Completed visits stay fixed, while remaining meals, budget and the deadline are checked. I describe the actual revised stops and costs on screen. Finally, I change the time range so a required meal cannot fit, and show the explicit conflict without an old success badge.
 
-**Recording cue:** Use the evaluated local source; do not claim the public service is this source until deployed. Record the map/cards and actual returned values. Show Original → Checker findings → Revised. Pick a future venue actually present in the plan rather than promising a particular restaurant. Closure is simulated. Finish with the meal/time conflict.
+**Recording cue:** Use the verified Cloud Run revision `massachusetts-trip-planner-00004-w5q`, or the evaluated local source; deployment evidence is in evaluation/deployment.json. Record the map/cards and actual returned values. Show Original → Checker findings → Revised. Pick a future venue actually present in the plan rather than promising a particular restaurant. Closure is simulated. Finish with the meal/time conflict.
 
 **Sources:** FINAL_DEMO.md; planner/recovery.py; planner/server.py; web/index.html
 

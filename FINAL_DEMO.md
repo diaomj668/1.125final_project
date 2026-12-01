@@ -16,7 +16,7 @@ For real data, obtain the Massachusetts metadata following README and run:
 python3 -m planner.server --data data/raw
 ```
 
-Form planning needs no Claude key. Internet supports geocoding and optional maps/routes/chat. The public Cloud Run demo is independent of the author's computer, but the evaluated local source must be deployed before claiming that the hosted demo is this source revision.
+Form planning needs no Claude key. Internet supports geocoding and optional maps/routes/chat. The public Cloud Run demo is independent of the author's computer. Revision `massachusetts-trip-planner-00004-w5q` runs the evaluated runtime source from commit `d5d70f7`; see evaluation/deployment.json for the pinned image and public smoke checks.
 
 ## Recording sequence
 

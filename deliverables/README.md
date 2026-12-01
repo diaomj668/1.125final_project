@@ -8,4 +8,4 @@
 
 AI ratings are not human ratings. Human completed pairs remain zero. Give reviewers only the anonymous bundle, not the identity key or named/AI-rated outputs. The identity key stays private and is ignored by Git. Return real exported CSVs for import; no human scores are prefilled.
 
-The evaluated local source and report have not yet been pushed or deployed. The final video and course submission still require completion.
+The evaluated source and report are published on GitHub. Cloud Run revision `massachusetts-trip-planner-00004-w5q` runs the evaluated runtime source; deployment provenance is in `../evaluation/deployment.json`. The final video and course submission still require completion.
