@@ -659,7 +659,6 @@
     chips.push(['estimated', 'Estimated', 'travel: ' + travelText]);
     var noPrice = /no price recorded/i.test(s.cost_source || '');
     chips.push(noPrice ? ['unknown', 'Unknown', 'price not recorded; $' + s.cost + ' default assumed'] : ['estimated', 'Estimated', 'cost from price tier, not a current quote']);
-    chips.push(['unknown', 'Unknown', 'today\'s closures, events and current hours']);
     return '<div class="status-row">' + chips.map(function (c) { return '<span class="chip ' + c[0] + '"><b>' + c[1] + '</b>' + esc(c[2]) + '</span>'; }).join('') + '</div>';
   }
 
@@ -684,6 +683,7 @@
     $("summary").innerHTML += '<span class="pill"><b>' + esc(cap(data.travel_mode)) + '</b> · ' + esc(data.trip_date) + '</span>';
     if (data.scope_city) $("summary").innerHTML += '<span class="pill"><b>' + esc(data.scope_city) + ' only</b></span>';
     if (data.max_leg_min) $("summary").innerHTML += '<span class="pill">Up to ' + data.max_leg_min + ' min walking per stop leg</span>';
+    $("summary").innerHTML += '<span class="pill bad"><b>Unknown for every stop:</b> today\'s closures, events and current hours</span>';
     var recommendationNotice = '<p class="hint">Recommended within your selected area using review popularity, rating, visitor relevance and distance; minimum 4.0 stars. Review counts are from September 2021. Meals use breakfast (7–10:30), lunch (11:30–14:30), and dinner (17:30–20:30) windows. Selected meals remain mandatory. To reduce idle time, optional meals after the first visit are omitted when they require over 30 minutes of waiting. Interests are balanced flexibly; the maximum stop count is a limit, not a target.</p>';
     var routingNotice = '<p class="hint">' + (data.routing_notes || []).map(esc).join(' ') + '</p>';
     if (data.uses_google) {
